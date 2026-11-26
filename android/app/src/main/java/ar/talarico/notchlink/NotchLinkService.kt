@@ -1,0 +1,268 @@
+// Foreground service that keeps the phone visible and ready to receive even when the app is closed: it runs the
+// server and discovery, and posts the notifications (incoming request with Accept/Decline, progress, received).
+// Started by MainActivity and ShareActivity.
+package ar.talarico.notchlink
+
+import android.Manifest
+import android.app.DownloadManager
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.app.Service
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.IntentFilter
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.content.pm.ServiceInfo
+import android.net.ConnectivityManager
+import android.net.Network
+import android.net.NetworkCapabilities
+import android.net.NetworkRequest
+import android.os.Handler
+import android.os.IBinder
+import android.os.Looper
+import android.text.format.Formatter
+import kotlin.concurrent.thread
+
+class NotchLinkService : Service(), Server.Listener {
+    private val handler = Handler(Looper.getMainLooper())
+    private lateinit var server: Server
+    private lateinit var discovery: Discovery
+    private val notifications by lazy { getSystemService(NotificationManager::class.java) }
+
+    private val announceLoop = object : Runnable {
+        override fun run() {
+            // Computers only reply when someone announces: announcing often keeps the list fresh.
+            discovery.announce(NotchLink.me(announce = true))
+            NotchLink.dropStale()
+            // Every 20 s while the app is visible; every 60 s in the background to avoid waking the radio so often.
+            handler.postDelayed(this, if (NotchLink.foreground) 20_000 else 60_000)
+        }
+    }
+
+    /** On plug/unplug, announce right away so the Mac shows the charge state without waiting for the next announcement. */
+    private val power = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) = discovery.announce(NotchLink.me(announce = true))
+    }
+
+    /**
+     * When the phone boots or rejoins Wi-Fi, announce as soon as a network is up. Without this the first announcement
+     * goes out before connecting and the next one a minute later, so the Mac took up to a minute to see the phone.
+     */
+    private val networkUp = object : ConnectivityManager.NetworkCallback() {
+        override fun onAvailable(network: Network) = discovery.announce(NotchLink.me(announce = true))
+    }
+
+    override fun onCreate() {
+        super.onCreate()
+        NotchLink.init(this)
+        createChannels()
+        startForeground(ID_VISIBLE, visibleNotification(), ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE)
+        server = Server(this, this)
+        discovery = Discovery(this) { info, ip -> onAnnouncement(info, ip) }
+        val powerEvents = IntentFilter(Intent.ACTION_POWER_CONNECTED)
+        powerEvents.addAction(Intent.ACTION_POWER_DISCONNECTED)
+        registerReceiver(power, powerEvents, RECEIVER_NOT_EXPORTED)
+        thread {
+            // Port 53317 is LocalSend's: if that app is open on the phone, it holds the port.
+            runCatching { server.start() }.onFailure {
+                NotchLink.onMain { NotchLink.banner = getString(R.string.error_server_port) }
+            }
+            runCatching { discovery.start() }
+            handler.post(announceLoop)
+            // Don't require internet: a hotspot's Wi-Fi or USB tethering may lack it and still work.
+            val request = NetworkRequest.Builder()
+                .removeCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                .build()
+            getSystemService(ConnectivityManager::class.java).registerNetworkCallback(request, networkUp)
+        }
+        NotchLink.onForegroundChange = { visible ->
+            discovery.listen(visible)
+            if (visible) {
+                // Search immediately on open.
+                handler.removeCallbacks(announceLoop)
+                handler.post(announceLoop)
+            }
+        }
+        discovery.listen(NotchLink.foreground)
+    }
+
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        when (intent?.action) {
+            ACTION_ACCEPT -> NotchLink.decide(true)
+            ACTION_ALWAYS -> NotchLink.decide(true, always = true)
+            ACTION_DECLINE -> NotchLink.decide(false)
+            ACTION_STOP -> {
+                stopSelf()
+                return START_NOT_STICKY
+            }
+            ACTION_ANNOUNCE -> discovery.announce(NotchLink.me(announce = true))
+        }
+        return START_STICKY
+    }
+
+    override fun onDestroy() {
+        WirelessAdb.set(this, false)
+        unregisterReceiver(power)
+        runCatching { getSystemService(ConnectivityManager::class.java).unregisterNetworkCallback(networkUp) }  // throws if onCreate never got to register it
+        NotchLink.onForegroundChange = null
+        handler.removeCallbacksAndMessages(null)
+        server.stop()
+        discovery.stop()
+        super.onDestroy()
+    }
+
+    override fun onBind(intent: Intent?): IBinder? = null
+
+    private fun onAnnouncement(info: DeviceInfo, ip: String) {
+        if (info.fingerprint == Identity.fingerprint) return
+        if (NotchLink.privateMode && info.fingerprint !in NotchLink.trusted) return
+        val peer = Peer(info, ip)
+        // In private mode the announcement carries no name: the real details arrive over HTTPS in /register.
+        if (NotchLink.privateMode) NotchLink.touch(peer.id) else NotchLink.seen(peer)
+        if (info.announce != true) return
+        // Reply over HTTP as the protocol requires; if that fails, fall back to multicast.
+        thread {
+            runCatching { NotchLink.seen(Peer(Client.register(NotchLink.me(), peer), ip)) }
+                .onFailure { discovery.announce(NotchLink.me(announce = false)) }
+        }
+    }
+
+    // MARK: Server.Listener
+
+    override fun me() = NotchLink.me()
+    override fun allowed(fingerprint: String) = NotchLink.allowed(fingerprint)
+    override fun peerSeen(peer: Peer) = NotchLink.seen(peer)
+
+    override fun ask(request: Incoming): Boolean =
+        NotchLink.ask(request, notify = { notifyRequest(request) }, clear = { notifications.cancel(ID_REQUEST) })
+
+    override fun text(text: String, from: Peer) {
+        NotchLink.receivedText(text, from)
+        post(ID_RESULT, base(CHANNEL_TRANSFERS)
+            .setContentTitle(getString(R.string.copied_from, from.info.alias))
+            .setContentText(text)
+            .setStyle(Notification.BigTextStyle().bigText(text))
+            .setAutoCancel(true)
+            .build())
+    }
+
+    override fun progress(received: Long, total: Long, from: Peer) {
+        NotchLink.receiving(received, total, from)
+        val percent = if (total > 0) (received * 100 / total).toInt() else 0
+        val receivedText = Formatter.formatShortFileSize(this, received)
+        val totalText = Formatter.formatShortFileSize(this, total)
+        post(ID_PROGRESS, base(CHANNEL_TRANSFERS)
+            .setContentTitle(getString(R.string.notification_receiving_from, from.info.alias))
+            .setContentText(getString(R.string.size_of, receivedText, totalText))
+            .setProgress(100, percent, false)
+            .setOngoing(true)
+            .setOnlyAlertOnce(true)
+            .build())
+    }
+
+    override fun finished(saved: List<Received>, complete: Boolean, from: Peer) {
+        NotchLink.received(saved, complete)
+        notifications.cancel(ID_PROGRESS)
+        if (saved.isEmpty()) return
+        // One file: open it. Several: open Downloads.
+        val onlyFile = saved.singleOrNull()
+        val open = if (onlyFile != null) {
+            Intent(Intent.ACTION_VIEW)
+                .setDataAndType(onlyFile.uri, onlyFile.mime)
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        } else {
+            Intent(DownloadManager.ACTION_VIEW_DOWNLOADS)
+        }
+        val title = onlyFile?.name ?: NotchLink.plural(R.plurals.files_count, saved.size)
+        val heading = if (complete) {
+            getString(R.string.notification_received_from, from.info.alias)
+        } else {
+            getString(R.string.notification_received_partial)
+        }
+        val openIntent = PendingIntent.getActivity(
+            this, 2, open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE,
+        )
+        post(ID_RESULT, base(CHANNEL_TRANSFERS)
+            .setContentTitle(heading)
+            .setContentText(title)
+            .setAutoCancel(true)
+            .setContentIntent(openIntent)
+            .build())
+    }
+
+    // MARK: Notifications
+
+    private fun createChannels() {
+        notifications.createNotificationChannels(listOf(
+            NotificationChannel(
+                CHANNEL_VISIBLE, getString(R.string.channel_visible), NotificationManager.IMPORTANCE_MIN,
+            ),
+            NotificationChannel(
+                CHANNEL_REQUESTS, getString(R.string.channel_requests), NotificationManager.IMPORTANCE_HIGH,
+            ),
+            NotificationChannel(
+                CHANNEL_TRANSFERS, getString(R.string.channel_transfers), NotificationManager.IMPORTANCE_DEFAULT,
+            ),
+        ))
+    }
+
+    private fun base(channel: String): Notification.Builder {
+        val openApp = PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
+        return Notification.Builder(this, channel)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentIntent(openApp)
+    }
+
+    private fun visibleNotification() = base(CHANNEL_VISIBLE)
+        .setContentTitle(getString(R.string.visible_as, NotchLink.alias))
+        .setContentText(getString(R.string.notification_ready))
+        .addAction(action(getString(R.string.action_turn_off), ACTION_STOP, 10))
+        .build()
+
+    private fun notifyRequest(req: Incoming) {
+        val what = req.files.singleOrNull()?.fileName ?: NotchLink.plural(R.plurals.files_count, req.files.size)
+        post(ID_REQUEST, base(CHANNEL_REQUESTS)
+            .setContentTitle(getString(R.string.notification_wants_to_share, req.sender.info.alias))
+            .setContentText("$what · ${Formatter.formatShortFileSize(this, req.totalSize)}")
+            .setCategory(Notification.CATEGORY_CALL)
+            .addAction(action(getString(R.string.action_decline), ACTION_DECLINE, 11))
+            .addAction(action(getString(R.string.action_always), ACTION_ALWAYS, 12))
+            .addAction(action(getString(R.string.action_accept), ACTION_ACCEPT, 13))
+            .build())
+    }
+
+    private fun action(title: String, action: String, code: Int): Notification.Action {
+        val intent = Intent(this, NotchLinkService::class.java).setAction(action)
+        val pendingIntent = PendingIntent.getService(this, code, intent, PendingIntent.FLAG_IMMUTABLE)
+        return Notification.Action.Builder(null, title, pendingIntent).build()
+    }
+
+    private fun post(id: Int, notification: Notification) {
+        if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) {
+            notifications.notify(id, notification)
+        }
+    }
+
+    companion object {
+        private const val CHANNEL_VISIBLE = "visible"
+        private const val CHANNEL_REQUESTS = "requests"
+        private const val CHANNEL_TRANSFERS = "transfers"
+        private const val ID_VISIBLE = 1
+        private const val ID_REQUEST = 2
+        private const val ID_PROGRESS = 3
+        private const val ID_RESULT = 4
+        const val ACTION_ACCEPT = "accept"
+        const val ACTION_ALWAYS = "always"
+        const val ACTION_DECLINE = "decline"
+        const val ACTION_STOP = "stop"
+        const val ACTION_ANNOUNCE = "announce"
+
+        /** Starts the service (or asks it to announce again if it is already running). */
+        fun start(context: Context, action: String? = null) {
+            context.startForegroundService(Intent(context, NotchLinkService::class.java).setAction(action))
+        }
+    }
+}
