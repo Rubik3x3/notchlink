@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- All user-facing text of the app. Code reads it with stringResource() (Compose) or Context.getString(). -->
+<resources>
+    <string name="app_name" translatable="false">NotchLink</string>
+
+    <!-- Quick settings tiles and notification listener label (manifest) -->
+    <string name="tile_clipboard">Send clipboard</string>
+    <string name="control_mac">Control Mac</string>
+    <string name="notification_listener_label">NotchLink: notifications on your Mac</string>
+    <string name="tile_open_first">Open NotchLink once with your Mac nearby</string>
+
+    <!-- Shared -->
+    <string name="cancel">Cancel</string>
+    <string name="close">Close</string>
+    <string name="clipboard_empty">Clipboard is empty</string>
+    <string name="text">Text</string>
+    <string name="visible_as">Visible as %1$s</string>
+    <string name="copied_from">Copied from %1$s</string>
+    <string name="size_of">%1$s of %2$s</string>
+    <string name="percent">%1$d%%</string>
+    <plurals name="files_count">
+        <item quantity="one">%d file</item>
+        <item quantity="other">%d files</item>
+    </plurals>
+    <plurals name="photos_count">
+        <item quantity="one">%d photo</item>
+        <item quantity="other">%d photos</item>
+    </plurals>
+
+    <!-- Transfers -->
+    <string name="transfer_from">From %1$s</string>
+    <string name="transfer_sending_to">Sending to %1$s</string>
+    <string name="transfer_receiving">Receiving</string>
+    <string name="transfer_waiting">Waiting for %1$s to accept…</string>
+    <string name="transfer_sent">Sent</string>
+    <string name="transfer_saved">Saved to Downloads</string>
+    <string name="transfer_cancelled">Transfer cancelled</string>
+    <string name="transfer_speed">%1$s/s</string>
+    <string name="send_failed">Couldn\'t send</string>
+    <string name="device_waiting">Waiting…</string>
+    <string name="device_sending">Sending…</string>
+
+    <!-- Send errors (shown to the user) -->
+    <string name="error_pin_required">%1$s requires a PIN</string>
+    <string name="error_declined">%1$s declined</string>
+    <string name="error_busy">%1$s is busy</string>
+    <string name="error_peer">%1$s responded with error %2$d</string>
+    <string name="error_cancelled">Cancelled</string>
+    <string name="error_connection_lost">Lost connection to %1$s</string>
+    <string name="error_server_port">Can\'t receive files. Close the LocalSend app.</string>
+
+    <!-- Service notifications -->
+    <string name="channel_visible">Visible to your devices</string>
+    <string name="channel_requests">Incoming requests</string>
+    <string name="channel_transfers">Transfers</string>
+    <string name="notification_ready">Ready to receive from your Mac</string>
+    <string name="notification_receiving_from">Receiving from %1$s</string>
+    <string name="notification_received_from">Received from %1$s</string>
+    <string name="notification_received_partial">Partially received</string>
+    <string name="notification_wants_to_share">%1$s wants to share</string>
+    <string name="action_turn_off">Turn off</string>
+    <string name="action_decline">Decline</string>
+    <string name="action_always">Always</string>
+    <string name="action_accept">Accept</string>
+
+    <!-- Main screen -->
+    <string name="section_nearby">Nearby</string>
+    <string name="footer_tap_device">Tap a device to send files directly.</string>
+    <string name="row_photos_videos">Photos &amp; Videos</string>
+    <string name="row_files">Files</string>
+    <string name="row_clipboard">Clipboard</string>
+    <string name="section_received">Received</string>
+    <string name="row_open_downloads">Open Downloads</string>
+    <string name="banner_no_app">No app can open this</string>
+    <string name="looking_title">Looking for your Mac…</string>
+    <string name="looking_hint">Open NotchLink on your Mac. Same Wi-Fi, hotspot or USB tethering.</string>
+    <string name="pair_title">Pair your Mac</string>
+    <string name="pair_hint">Open NotchLink on your Mac and turn off Private mode there too, from its menu bar icon.</string>
+    <string name="pair_button">Pair</string>
+    <string name="pairing_title">Pairing…</string>
+    <string name="pairing_hint">Send something to your Mac, or accept something from it with “Always”. Private mode turns back on by itself.</string>
+
+    <!-- Mac section -->
+    <string name="mac_offline_banner">%1$s isn\'t on the network</string>
+    <string name="mac_offline_footer">Not on the network: \"Control\" will try to wake it.</string>
+    <string name="row_control">Control</string>
+    <string name="row_mac_notifications">Notifications on Mac</string>
+
+    <!-- Settings -->
+    <string name="section_settings">Settings</string>
+    <string name="row_name">Name</string>
+    <string name="row_transfer_alerts">Transfer notifications</string>
+    <string name="row_background_receive">Receive when app is closed</string>
+    <string name="row_screen_wifi">Screen over Wi-Fi</string>
+    <string name="setup_on">On</string>
+    <string name="setup_turn_on">Turn On</string>
+    <string name="setup_notifications">Without notifications you won\'t see requests that arrive while the app is closed.</string>
+    <string name="setup_battery">To receive while the app is closed, set Battery to \"Unrestricted\" and, on Xiaomi, allow autostart.</string>
+    <string name="setup_screen_wifi">To view your phone\'s screen over Wi-Fi, connect it to your Mac by USB once and run the command that\'s copied when you tap.</string>
+    <string name="banner_command_copied">Command copied: paste it in Terminal on your Mac</string>
+
+    <!-- Security -->
+    <string name="section_security">Security</string>
+    <string name="footer_private_on">Only your trusted devices can see you and send you things, and your name and battery aren\'t visible on the network. Turn it off briefly to add a new device.</string>
+    <string name="footer_private_off">Anyone on this network can see your name and ask to send you files.</string>
+    <string name="row_private_mode">Private mode</string>
+    <string name="row_auto_accept">Accept all without asking</string>
+    <string name="row_forget_trusted">Forget trusted devices</string>
+    <string name="confirm_private_off_title">Turn off private mode?</string>
+    <string name="confirm_private_off_message">Anyone on this network will be able to see your name and ask to send you files. Turn it back on when you\'re done adding the new device.</string>
+    <string name="confirm_private_off_action">Turn Off</string>
+    <string name="confirm_auto_accept_title">Accept everything without asking?</string>
+    <string name="confirm_auto_accept_message">With private mode off, anyone on the network could drop files on your phone without asking.</string>
+    <string name="confirm_auto_accept_action">Accept All</string>
+    <string name="confirm_forget_title">Forget trusted devices?</string>
+    <plurals name="confirm_forget_message">
+        <item quantity="one">You\'ll have to accept every transfer again (%d device).</item>
+        <item quantity="other">You\'ll have to accept every transfer again (%d devices).</item>
+    </plurals>
+    <plurals name="confirm_forget_message_private">
+        <item quantity="one">You\'ll have to accept every transfer again (%d device), and with private mode on, nobody will be able to send you anything until you turn it off.</item>
+        <item quantity="other">You\'ll have to accept every transfer again (%d devices), and with private mode on, nobody will be able to send you anything until you turn it off.</item>
+    </plurals>
+    <string name="confirm_forget_action">Forget</string>
+
+    <!-- Share sheet and incoming request alert -->
+    <string name="share_text_subtitle">Text · copied on your Mac</string>
+    <string name="alert_wants_to_share">wants to share %1$s (%2$s)</string>
+    <string name="alert_accept">Accept</string>
+    <string name="alert_accept_always">Always accept from this device</string>
+    <string name="alert_decline">Decline</string>
+
+    <!-- Clipboard tile -->
+    <string name="clipboard_mac_not_found">Couldn\'t find your Mac on the network</string>
+    <string name="clipboard_copied_on">Copied to %1$s</string>
+
+    <!-- Mac screen -->
+    <string name="mac_waking">Waking your Mac…</string>
+    <string name="mac_no_response">No response. Make sure it\'s on and Screen Sharing is enabled in System Settings → General → Sharing.</string>
+    <string name="mac_connect_failed">Couldn\'t connect</string>
+    <string name="vnc_screen_sharing_off">Turn on Screen Sharing on your Mac or enter your username</string>
+    <string name="vnc_bad_credentials">Wrong username or password</string>
+    <string name="mac_help">One finger moves the cursor · tap = click · double-tap and drag = drag\nTwo fingers: scroll · two-finger tap = right-click · pinch = zoom\nThree fingers: ← → switch desktop · ↑ Mission Control</string>
+    <string name="shortcut_spotlight">Spotlight</string>
+    <string name="shortcut_switch_app">Switch app</string>
+    <string name="shortcut_mission_control">Mission Control</string>
+    <string name="shortcut_screenshot">Screenshot</string>
+    <string name="shortcut_copy">Copy</string>
+    <string name="shortcut_paste">Paste</string>
+    <string name="shortcut_undo">Undo</string>
+    <string name="shortcut_close_window">Close window</string>
+    <string name="shortcut_new_tab">New tab</string>
+    <string name="login_hint">Your Mac username and password. They\'re stored encrypted on this phone.</string>
+    <string name="login_username">Mac username</string>
+    <string name="login_password">Password</string>
+    <string name="login_connect">Connect</string>
+</resources>
