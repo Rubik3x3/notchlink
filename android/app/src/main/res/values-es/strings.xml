@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Todo el texto visible de la app. El código lo lee con stringResource() (Compose) o Context.getString(). -->
+<resources>
+    <string name="app_name" translatable="false">NotchLink</string>
+
+    <!-- Mosaicos de ajustes rápidos y etiqueta del listener de notificaciones (manifest) -->
+    <string name="tile_clipboard">Enviar portapapeles</string>
+    <string name="control_mac">Controlar Mac</string>
+    <string name="notification_listener_label">NotchLink: notificaciones de tu Mac</string>
+    <string name="tile_open_first">Abre NotchLink una vez con tu Mac cerca</string>
+
+    <!-- Compartido -->
+    <string name="cancel">Cancelar</string>
+    <string name="close">Cerrar</string>
+    <string name="clipboard_empty">El portapapeles está vacío</string>
+    <string name="text">Texto</string>
+    <string name="visible_as">Visible como %1$s</string>
+    <string name="copied_from">Copiado desde %1$s</string>
+    <string name="size_of">%1$s de %2$s</string>
+    <string name="percent">%1$d%%</string>
+    <plurals name="files_count">
+        <item quantity="one">%d archivo</item>
+        <item quantity="other">%d archivos</item>
+    </plurals>
+    <plurals name="photos_count">
+        <item quantity="one">%d foto</item>
+        <item quantity="other">%d fotos</item>
+    </plurals>
+
+    <!-- Transferencias -->
+    <string name="transfer_from">De %1$s</string>
+    <string name="transfer_sending_to">Enviando a %1$s</string>
+    <string name="transfer_receiving">Recibiendo</string>
+    <string name="transfer_waiting">Esperando a que %1$s acepte…</string>
+    <string name="transfer_sent">Enviado</string>
+    <string name="transfer_saved">Guardado en Descargas</string>
+    <string name="transfer_cancelled">Transferencia cancelada</string>
+    <string name="transfer_speed">%1$s/s</string>
+    <string name="send_failed">No se pudo enviar</string>
+    <string name="device_waiting">Esperando…</string>
+    <string name="device_sending">Enviando…</string>
+
+    <!-- Errores de envío (se muestran al usuario) -->
+    <string name="error_pin_required">%1$s pide un PIN</string>
+    <string name="error_declined">%1$s rechazó</string>
+    <string name="error_busy">%1$s está ocupado</string>
+    <string name="error_peer">%1$s respondió con el error %2$d</string>
+    <string name="error_cancelled">Cancelado</string>
+    <string name="error_connection_lost">Se perdió la conexión con %1$s</string>
+    <string name="error_server_port">No se pueden recibir archivos. Cierra la app LocalSend.</string>
+
+    <!-- Notificaciones del servicio -->
+    <string name="channel_visible">Visible para tus dispositivos</string>
+    <string name="channel_requests">Solicitudes entrantes</string>
+    <string name="channel_transfers">Transferencias</string>
+    <string name="notification_ready">Listo para recibir de tu Mac</string>
+    <string name="notification_receiving_from">Recibiendo de %1$s</string>
+    <string name="notification_received_from">Recibido de %1$s</string>
+    <string name="notification_received_partial">Recibido parcialmente</string>
+    <string name="notification_wants_to_share">%1$s quiere compartir</string>
+    <string name="action_turn_off">Desactivar</string>
+    <string name="action_decline">Rechazar</string>
+    <string name="action_always">Siempre</string>
+    <string name="action_accept">Aceptar</string>
+
+    <!-- Pantalla principal -->
+    <string name="section_nearby">Cerca de ti</string>
+    <string name="footer_tap_device">Toca un dispositivo para enviarle archivos directamente.</string>
+    <string name="row_photos_videos">Fotos y videos</string>
+    <string name="row_files">Archivos</string>
+    <string name="row_clipboard">Portapapeles</string>
+    <string name="section_received">Recibidos</string>
+    <string name="row_open_downloads">Abrir Descargas</string>
+    <string name="banner_no_app">Ninguna app puede abrir esto</string>
+    <string name="looking_title">Buscando tu Mac…</string>
+    <string name="looking_hint">Abre NotchLink en tu Mac. Misma Wi-Fi, punto de acceso o USB tethering.</string>
+    <string name="pair_title">Vincula tu Mac</string>
+    <string name="pair_hint">Abre NotchLink en tu Mac y desactiva también allí el Modo privado, desde su icono en la barra de menús.</string>
+    <string name="pair_button">Vincular</string>
+    <string name="pairing_title">Vinculando…</string>
+    <string name="pairing_hint">Envía algo a tu Mac, o acepta algo que te envíe con “Siempre”. El Modo privado se vuelve a activar solo.</string>
+
+    <!-- Sección de Mac -->
+    <string name="mac_offline_banner">%1$s no está en la red</string>
+    <string name="mac_offline_footer">No está en la red: \"Controlar\" intentará despertarla.</string>
+    <string name="row_control">Controlar</string>
+    <string name="row_mac_notifications">Notificaciones de la Mac</string>
+
+    <!-- Ajustes -->
+    <string name="section_settings">Ajustes</string>
+    <string name="row_name">Nombre</string>
+    <string name="row_transfer_alerts">Notificaciones de transferencias</string>
+    <string name="row_background_receive">Recibir con la app cerrada</string>
+    <string name="row_screen_wifi">Pantalla por Wi-Fi</string>
+    <string name="setup_on">Activado</string>
+    <string name="setup_turn_on">Activar</string>
+    <string name="setup_notifications">Sin notificaciones no verás las solicitudes que lleguen con la app cerrada.</string>
+    <string name="setup_battery">Para recibir con la app cerrada, pon Batería en \"Sin restricciones\" y, en Xiaomi, permite el inicio automático.</string>
+    <string name="setup_screen_wifi">Para ver la pantalla de tu celular por Wi-Fi, conéctalo a tu Mac por USB una vez y ejecuta el comando que se copia al tocar.</string>
+    <string name="banner_command_copied">Comando copiado: pégalo en Terminal de tu Mac</string>
+
+    <!-- Seguridad -->
+    <string name="section_security">Seguridad</string>
+    <string name="footer_private_on">Solo tus dispositivos de confianza pueden verte y enviarte cosas, y tu nombre y batería no se ven en la red. Desactívalo un momento para agregar un dispositivo nuevo.</string>
+    <string name="footer_private_off">Cualquiera en esta red puede ver tu nombre y pedirte que le envíes archivos.</string>
+    <string name="row_private_mode">Modo privado</string>
+    <string name="row_auto_accept">Aceptar todo sin preguntar</string>
+    <string name="row_forget_trusted">Olvidar dispositivos de confianza</string>
+    <string name="confirm_private_off_title">¿Desactivar el modo privado?</string>
+    <string name="confirm_private_off_message">Cualquiera en esta red podrá ver tu nombre y pedirte que le envíes archivos. Vuelve a activarlo cuando termines de agregar el dispositivo nuevo.</string>
+    <string name="confirm_private_off_action">Desactivar</string>
+    <string name="confirm_auto_accept_title">¿Aceptar todo sin preguntar?</string>
+    <string name="confirm_auto_accept_message">Con el modo privado desactivado, cualquiera en la red podría enviarte archivos a tu celular sin preguntar.</string>
+    <string name="confirm_auto_accept_action">Aceptar todo</string>
+    <string name="confirm_forget_title">¿Olvidar dispositivos de confianza?</string>
+    <plurals name="confirm_forget_message">
+        <item quantity="one">Tendrás que aceptar cada transferencia de nuevo (%d dispositivo).</item>
+        <item quantity="other">Tendrás que aceptar cada transferencia de nuevo (%d dispositivos).</item>
+    </plurals>
+    <plurals name="confirm_forget_message_private">
+        <item quantity="one">Tendrás que aceptar cada transferencia de nuevo (%d dispositivo). Con el modo privado activado, nadie podrá enviarte nada hasta que lo desactives.</item>
+        <item quantity="other">Tendrás que aceptar cada transferencia de nuevo (%d dispositivos). Con el modo privado activado, nadie podrá enviarte nada hasta que lo desactives.</item>
+    </plurals>
+    <string name="confirm_forget_action">Olvidar</string>
+
+    <!-- Hoja de compartir y alerta de solicitud entrante -->
+    <string name="share_text_subtitle">Texto · copiado en tu Mac</string>
+    <string name="alert_wants_to_share">quiere compartir %1$s (%2$s)</string>
+    <string name="alert_accept">Aceptar</string>
+    <string name="alert_accept_always">Aceptar siempre desde este dispositivo</string>
+    <string name="alert_decline">Rechazar</string>
+
+    <!-- Mosaico de portapapeles -->
+    <string name="clipboard_mac_not_found">No se encontró tu Mac en la red</string>
+    <string name="clipboard_copied_on">Copiado en %1$s</string>
+
+    <!-- Pantalla de la Mac -->
+    <string name="mac_waking">Despertando tu Mac…</string>
+    <string name="mac_no_response">Sin respuesta. Asegúrate de que esté encendida y de que Compartir pantalla esté activado en Ajustes del Sistema → General → Compartir.</string>
+    <string name="mac_connect_failed">No se pudo conectar</string>
+    <string name="vnc_screen_sharing_off">Activa Compartir pantalla en tu Mac o escribe tu nombre de usuario</string>
+    <string name="vnc_bad_credentials">Usuario o contraseña incorrectos</string>
+    <string name="mac_help">Un dedo mueve el cursor · tocar = clic · doble toque y arrastrar = arrastrar\nDos dedos: desplazar · toque con dos dedos = clic derecho · pellizcar = zoom\nTres dedos: ← → cambiar de escritorio · ↑ Control de Misión</string>
+    <string name="shortcut_spotlight">Spotlight</string>
+    <string name="shortcut_switch_app">Cambiar app</string>
+    <string name="shortcut_mission_control">Control de Misión</string>
+    <string name="shortcut_screenshot">Captura de pantalla</string>
+    <string name="shortcut_copy">Copiar</string>
+    <string name="shortcut_paste">Pegar</string>
+    <string name="shortcut_undo">Deshacer</string>
+    <string name="shortcut_close_window">Cerrar ventana</string>
+    <string name="shortcut_new_tab">Pestaña nueva</string>
+    <string name="login_hint">Tu usuario y contraseña de la Mac. Se guardan cifrados en este celular.</string>
+    <string name="login_username">Usuario de la Mac</string>
+    <string name="login_password">Contraseña</string>
+    <string name="login_connect">Conectar</string>
+</resources>

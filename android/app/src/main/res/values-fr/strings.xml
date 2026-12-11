@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Toute le texte visible de l'app. Le code le lit avec stringResource() (Compose) ou Context.getString(). -->
+<resources>
+    <string name="app_name" translatable="false">NotchLink</string>
+
+    <!-- Tuiles des réglages rapides et libellé du service de notifications (manifeste) -->
+    <string name="tile_clipboard">Envoyer le presse-papiers</string>
+    <string name="control_mac">Contrôler le Mac</string>
+    <string name="notification_listener_label">NotchLink : notifications de votre Mac</string>
+    <string name="tile_open_first">Ouvrez NotchLink une fois, Mac à proximité</string>
+
+    <!-- Commun -->
+    <string name="cancel">Annuler</string>
+    <string name="close">Fermer</string>
+    <string name="clipboard_empty">Le presse-papiers est vide</string>
+    <string name="text">Texte</string>
+    <string name="visible_as">Visible sous le nom %1$s</string>
+    <string name="copied_from">Copié depuis %1$s</string>
+    <string name="size_of">%1$s sur %2$s</string>
+    <string name="percent">%1$d%%</string>
+    <plurals name="files_count">
+        <item quantity="one">%d fichier</item>
+        <item quantity="many">%d fichiers</item>
+        <item quantity="other">%d fichiers</item>
+    </plurals>
+    <plurals name="photos_count">
+        <item quantity="one">%d photo</item>
+        <item quantity="many">%d photos</item>
+        <item quantity="other">%d photos</item>
+    </plurals>
+
+    <!-- Transferts -->
+    <string name="transfer_from">De %1$s</string>
+    <string name="transfer_sending_to">Envoi à %1$s</string>
+    <string name="transfer_receiving">Réception</string>
+    <string name="transfer_waiting">En attente de l\'acceptation par %1$s…</string>
+    <string name="transfer_sent">Envoyé</string>
+    <string name="transfer_saved">Enregistré dans Téléchargements</string>
+    <string name="transfer_cancelled">Transfert annulé</string>
+    <string name="transfer_speed">%1$s/s</string>
+    <string name="send_failed">Échec de l\'envoi</string>
+    <string name="device_waiting">En attente…</string>
+    <string name="device_sending">Envoi…</string>
+
+    <!-- Erreurs d\'envoi (affichées à l\'utilisateur) -->
+    <string name="error_pin_required">%1$s demande un code PIN</string>
+    <string name="error_declined">%1$s a refusé</string>
+    <string name="error_busy">%1$s est occupé</string>
+    <string name="error_peer">%1$s a renvoyé l\'erreur %2$d</string>
+    <string name="error_cancelled">Annulé</string>
+    <string name="error_connection_lost">Connexion perdue avec %1$s</string>
+    <string name="error_server_port">Impossible de recevoir des fichiers. Fermez l\'app LocalSend.</string>
+
+    <!-- Notifications du service -->
+    <string name="channel_visible">Visible par vos appareils</string>
+    <string name="channel_requests">Demandes entrantes</string>
+    <string name="channel_transfers">Transferts</string>
+    <string name="notification_ready">Prêt à recevoir depuis votre Mac</string>
+    <string name="notification_receiving_from">Réception depuis %1$s</string>
+    <string name="notification_received_from">Reçu de %1$s</string>
+    <string name="notification_received_partial">Partiellement reçu</string>
+    <string name="notification_wants_to_share">%1$s veut partager</string>
+    <string name="action_turn_off">Désactiver</string>
+    <string name="action_decline">Refuser</string>
+    <string name="action_always">Toujours</string>
+    <string name="action_accept">Accepter</string>
+
+    <!-- Écran principal -->
+    <string name="section_nearby">À proximité</string>
+    <string name="footer_tap_device">Touchez un appareil pour lui envoyer des fichiers directement.</string>
+    <string name="row_photos_videos">Photos et vidéos</string>
+    <string name="row_files">Fichiers</string>
+    <string name="row_clipboard">Presse-papiers</string>
+    <string name="section_received">Reçus</string>
+    <string name="row_open_downloads">Ouvrir Téléchargements</string>
+    <string name="banner_no_app">Aucune app ne peut ouvrir ceci</string>
+    <string name="looking_title">Recherche de votre Mac…</string>
+    <string name="looking_hint">Ouvrez NotchLink sur votre Mac. Même Wi-Fi, partage de connexion ou partage USB.</string>
+    <string name="pair_title">Associer votre Mac</string>
+    <string name="pair_hint">Ouvrez NotchLink sur votre Mac et désactivez aussi le mode privé, depuis son icône dans la barre des menus.</string>
+    <string name="pair_button">Associer</string>
+    <string name="pairing_title">Association…</string>
+    <string name="pairing_hint">Envoyez quelque chose à votre Mac, ou acceptez un envoi de sa part avec « Toujours ». Le mode privé se réactive tout seul.</string>
+
+    <!-- Section Mac -->
+    <string name="mac_offline_banner">%1$s n\'est pas sur le réseau</string>
+    <string name="mac_offline_footer">Hors réseau : « Contrôler » tentera de le réveiller.</string>
+    <string name="row_control">Contrôler</string>
+    <string name="row_mac_notifications">Notifications du Mac</string>
+
+    <!-- Réglages -->
+    <string name="section_settings">Réglages</string>
+    <string name="row_name">Nom</string>
+    <string name="row_transfer_alerts">Notifications de transfert</string>
+    <string name="row_background_receive">Recevoir quand l\'app est fermée</string>
+    <string name="row_screen_wifi">Écran par Wi-Fi</string>
+    <string name="setup_on">Activé</string>
+    <string name="setup_turn_on">Activer</string>
+    <string name="setup_notifications">Sans notifications, vous ne verrez pas les demandes reçues quand l\'app est fermée.</string>
+    <string name="setup_battery">Pour recevoir quand l\'app est fermée, réglez Batterie sur « Sans restriction » et, sur Xiaomi, autorisez le démarrage automatique.</string>
+    <string name="setup_screen_wifi">Pour afficher l\'écran de votre téléphone par Wi-Fi, branchez-le une fois en USB à votre Mac et lancez la commande copiée lorsque vous touchez.</string>
+    <string name="banner_command_copied">Commande copiée : collez-la dans Terminal sur votre Mac</string>
+
+    <!-- Sécurité -->
+    <string name="section_security">Sécurité</string>
+    <string name="footer_private_on">Seuls vos appareils de confiance peuvent vous voir et vous envoyer des choses. Votre nom et votre batterie ne sont pas visibles sur le réseau. Désactivez-le brièvement pour ajouter un nouvel appareil.</string>
+    <string name="footer_private_off">Toute personne sur ce réseau peut voir votre nom et vous demander de lui envoyer des fichiers.</string>
+    <string name="row_private_mode">Mode privé</string>
+    <string name="row_auto_accept">Tout accepter sans demander</string>
+    <string name="row_forget_trusted">Oublier les appareils de confiance</string>
+    <string name="confirm_private_off_title">Désactiver le mode privé ?</string>
+    <string name="confirm_private_off_message">Toute personne sur ce réseau pourra voir votre nom et vous demander de lui envoyer des fichiers. Réactivez-le une fois le nouvel appareil ajouté.</string>
+    <string name="confirm_private_off_action">Désactiver</string>
+    <string name="confirm_auto_accept_title">Tout accepter sans demander ?</string>
+    <string name="confirm_auto_accept_message">Mode privé désactivé, n\'importe qui sur le réseau pourrait déposer des fichiers sur votre téléphone sans demander.</string>
+    <string name="confirm_auto_accept_action">Tout accepter</string>
+    <string name="confirm_forget_title">Oublier les appareils de confiance ?</string>
+    <plurals name="confirm_forget_message">
+        <item quantity="one">Vous devrez à nouveau accepter chaque transfert (%d appareil).</item>
+        <item quantity="many">Vous devrez à nouveau accepter chaque transfert (%d appareils).</item>
+        <item quantity="other">Vous devrez à nouveau accepter chaque transfert (%d appareils).</item>
+    </plurals>
+    <plurals name="confirm_forget_message_private">
+        <item quantity="one">Vous devrez à nouveau accepter chaque transfert (%d appareil). Avec le mode privé activé, personne ne pourra rien vous envoyer tant que vous ne l\'aurez pas désactivé.</item>
+        <item quantity="many">Vous devrez à nouveau accepter chaque transfert (%d appareils). Avec le mode privé activé, personne ne pourra rien vous envoyer tant que vous ne l\'aurez pas désactivé.</item>
+        <item quantity="other">Vous devrez à nouveau accepter chaque transfert (%d appareils). Avec le mode privé activé, personne ne pourra rien vous envoyer tant que vous ne l\'aurez pas désactivé.</item>
+    </plurals>
+    <string name="confirm_forget_action">Oublier</string>
+
+    <!-- Feuille de partage et alerte de demande entrante -->
+    <string name="share_text_subtitle">Texte · copié sur votre Mac</string>
+    <string name="alert_wants_to_share">veut partager %1$s (%2$s)</string>
+    <string name="alert_accept">Accepter</string>
+    <string name="alert_accept_always">Toujours accepter depuis cet appareil</string>
+    <string name="alert_decline">Refuser</string>
+
+    <!-- Tuile presse-papiers -->
+    <string name="clipboard_mac_not_found">Impossible de trouver votre Mac sur le réseau</string>
+    <string name="clipboard_copied_on">Copié sur %1$s</string>
+
+    <!-- Écran du Mac -->
+    <string name="mac_waking">Réveil de votre Mac…</string>
+    <string name="mac_no_response">Pas de réponse. Vérifiez qu\'il est allumé et que le Partage d\'écran est activé dans Réglages Système → Général → Partage.</string>
+    <string name="mac_connect_failed">Connexion impossible</string>
+    <string name="vnc_screen_sharing_off">Activez le Partage d\'écran sur votre Mac ou saisissez votre nom d\'utilisateur</string>
+    <string name="vnc_bad_credentials">Nom d\'utilisateur ou mot de passe incorrect</string>
+    <string name="mac_help">Un doigt déplace le curseur · toucher = clic · double toucher et glisser = glisser\nDeux doigts : défilement · toucher à deux doigts = clic droit · pincer = zoom\nTrois doigts : ← → changer de bureau · ↑ Mission Control</string>
+    <string name="shortcut_spotlight">Spotlight</string>
+    <string name="shortcut_switch_app">Changer d\'app</string>
+    <string name="shortcut_mission_control">Mission Control</string>
+    <string name="shortcut_screenshot">Capture d\'écran</string>
+    <string name="shortcut_copy">Copier</string>
+    <string name="shortcut_paste">Coller</string>
+    <string name="shortcut_undo">Annuler</string>
+    <string name="shortcut_close_window">Fermer la fenêtre</string>
+    <string name="shortcut_new_tab">Nouvel onglet</string>
+    <string name="login_hint">Votre nom d\'utilisateur et votre mot de passe du Mac. Ils sont stockés chiffrés sur ce téléphone.</string>
+    <string name="login_username">Nom d\'utilisateur du Mac</string>
+    <string name="login_password">Mot de passe</string>
+    <string name="login_connect">Se connecter</string>
+</resources>

@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- All user-facing text of the app. Code reads it with stringResource() (Compose) or Context.getString(). -->
+<resources>
+    <string name="app_name" translatable="false">NotchLink</string>
+
+    <!-- Quick settings tiles and notification listener label (manifest) -->
+    <string name="tile_clipboard">Zwischenablage senden</string>
+    <string name="control_mac">Mac steuern</string>
+    <string name="notification_listener_label">NotchLink: Benachrichtigungen vom Mac</string>
+    <string name="tile_open_first">Öffne NotchLink einmal, während der Mac in der Nähe ist</string>
+
+    <!-- Shared -->
+    <string name="cancel">Abbrechen</string>
+    <string name="close">Schließen</string>
+    <string name="clipboard_empty">Zwischenablage ist leer</string>
+    <string name="text">Text</string>
+    <string name="visible_as">Sichtbar als %1$s</string>
+    <string name="copied_from">Kopiert von %1$s</string>
+    <string name="size_of">%1$s von %2$s</string>
+    <string name="percent">%1$d%%</string>
+    <plurals name="files_count">
+        <item quantity="one">%d Datei</item>
+        <item quantity="other">%d Dateien</item>
+    </plurals>
+    <plurals name="photos_count">
+        <item quantity="one">%d Foto</item>
+        <item quantity="other">%d Fotos</item>
+    </plurals>
+
+    <!-- Transfers -->
+    <string name="transfer_from">Von %1$s</string>
+    <string name="transfer_sending_to">Wird an %1$s gesendet</string>
+    <string name="transfer_receiving">Wird empfangen</string>
+    <string name="transfer_waiting">Warten, bis %1$s annimmt…</string>
+    <string name="transfer_sent">Gesendet</string>
+    <string name="transfer_saved">In Downloads gespeichert</string>
+    <string name="transfer_cancelled">Übertragung abgebrochen</string>
+    <string name="transfer_speed">%1$s/s</string>
+    <string name="send_failed">Senden fehlgeschlagen</string>
+    <string name="device_waiting">Warten…</string>
+    <string name="device_sending">Wird gesendet…</string>
+
+    <!-- Send errors (shown to the user) -->
+    <string name="error_pin_required">%1$s verlangt eine PIN</string>
+    <string name="error_declined">%1$s hat abgelehnt</string>
+    <string name="error_busy">%1$s ist beschäftigt</string>
+    <string name="error_peer">%1$s meldet Fehler %2$d</string>
+    <string name="error_cancelled">Abgebrochen</string>
+    <string name="error_connection_lost">Verbindung zu %1$s verloren</string>
+    <string name="error_server_port">Dateien können nicht empfangen werden. Schließe die LocalSend-App.</string>
+
+    <!-- Service notifications -->
+    <string name="channel_visible">Für deine Geräte sichtbar</string>
+    <string name="channel_requests">Eingehende Anfragen</string>
+    <string name="channel_transfers">Übertragungen</string>
+    <string name="notification_ready">Bereit, vom Mac zu empfangen</string>
+    <string name="notification_receiving_from">Empfang von %1$s</string>
+    <string name="notification_received_from">Empfangen von %1$s</string>
+    <string name="notification_received_partial">Teilweise empfangen</string>
+    <string name="notification_wants_to_share">%1$s möchte teilen</string>
+    <string name="action_turn_off">Ausschalten</string>
+    <string name="action_decline">Ablehnen</string>
+    <string name="action_always">Immer</string>
+    <string name="action_accept">Annehmen</string>
+
+    <!-- Main screen -->
+    <string name="section_nearby">In der Nähe</string>
+    <string name="footer_tap_device">Tippe auf ein Gerät, um Dateien direkt zu senden.</string>
+    <string name="row_photos_videos">Fotos &amp; Videos</string>
+    <string name="row_files">Dateien</string>
+    <string name="row_clipboard">Zwischenablage</string>
+    <string name="section_received">Empfangen</string>
+    <string name="row_open_downloads">Downloads öffnen</string>
+    <string name="banner_no_app">Keine App kann das öffnen</string>
+    <string name="looking_title">Suche deinen Mac…</string>
+    <string name="looking_hint">Öffne NotchLink auf deinem Mac. Gleiches WLAN, Hotspot oder USB-Tethering.</string>
+    <string name="pair_title">Mac koppeln</string>
+    <string name="pair_hint">Öffne NotchLink auf deinem Mac und schalte dort ebenfalls den privaten Modus aus, über das Symbol in der Menüleiste.</string>
+    <string name="pair_button">Koppeln</string>
+    <string name="pairing_title">Wird gekoppelt…</string>
+    <string name="pairing_hint">Sende etwas an deinen Mac oder nimm etwas von ihm mit „Immer“ an. Der private Modus schaltet sich danach von selbst wieder ein.</string>
+
+    <!-- Mac section -->
+    <string name="mac_offline_banner">%1$s ist nicht im Netzwerk</string>
+    <string name="mac_offline_footer">Nicht im Netzwerk: \"Steuern\" versucht, ihn aufzuwecken.</string>
+    <string name="row_control">Steuern</string>
+    <string name="row_mac_notifications">Benachrichtigungen vom Mac</string>
+
+    <!-- Settings -->
+    <string name="section_settings">Einstellungen</string>
+    <string name="row_name">Name</string>
+    <string name="row_transfer_alerts">Benachrichtigungen bei Übertragungen</string>
+    <string name="row_background_receive">Empfangen, wenn die App geschlossen ist</string>
+    <string name="row_screen_wifi">Bildschirm per WLAN</string>
+    <string name="setup_on">An</string>
+    <string name="setup_turn_on">Einschalten</string>
+    <string name="setup_notifications">Ohne Benachrichtigungen siehst du Anfragen nicht, die ankommen, während die App geschlossen ist.</string>
+    <string name="setup_battery">Damit die App auch geschlossen empfängt, stelle Batterie auf \"Uneingeschränkt\" und erlaube bei Xiaomi den Autostart.</string>
+    <string name="setup_screen_wifi">Um den Bildschirm deines Smartphones per WLAN anzusehen, verbinde es einmal per USB mit dem Mac und führe den Befehl aus, der beim Antippen kopiert wird.</string>
+    <string name="banner_command_copied">Befehl kopiert: Füge ihn im Terminal auf deinem Mac ein</string>
+
+    <!-- Security -->
+    <string name="section_security">Sicherheit</string>
+    <string name="footer_private_on">Nur deine vertrauten Geräte können dich sehen und dir etwas senden, und dein Name und Akkustand sind im Netzwerk nicht sichtbar. Schalte den Modus kurz aus, um ein neues Gerät hinzuzufügen.</string>
+    <string name="footer_private_off">Jeder in diesem Netzwerk kann deinen Namen sehen und dir Dateien anbieten.</string>
+    <string name="row_private_mode">Privater Modus</string>
+    <string name="row_auto_accept">Alles ohne Nachfrage annehmen</string>
+    <string name="row_forget_trusted">Vertraute Geräte vergessen</string>
+    <string name="confirm_private_off_title">Privaten Modus ausschalten?</string>
+    <string name="confirm_private_off_message">Jeder in diesem Netzwerk kann deinen Namen sehen und dir Dateien anbieten. Schalte den Modus wieder ein, wenn du das neue Gerät hinzugefügt hast.</string>
+    <string name="confirm_private_off_action">Ausschalten</string>
+    <string name="confirm_auto_accept_title">Alles ohne Nachfrage annehmen?</string>
+    <string name="confirm_auto_accept_message">Ohne privaten Modus könnte jeder im Netzwerk ungefragt Dateien auf dein Smartphone legen.</string>
+    <string name="confirm_auto_accept_action">Alle annehmen</string>
+    <string name="confirm_forget_title">Vertraute Geräte vergessen?</string>
+    <plurals name="confirm_forget_message">
+        <item quantity="one">Du musst jede Übertragung erneut annehmen (%d Gerät).</item>
+        <item quantity="other">Du musst jede Übertragung erneut annehmen (%d Geräte).</item>
+    </plurals>
+    <plurals name="confirm_forget_message_private">
+        <item quantity="one">Du musst jede Übertragung erneut annehmen (%d Gerät). Bei aktivem privatem Modus kann dir niemand etwas senden, bis du ihn ausschaltest.</item>
+        <item quantity="other">Du musst jede Übertragung erneut annehmen (%d Geräte). Bei aktivem privatem Modus kann dir niemand etwas senden, bis du ihn ausschaltest.</item>
+    </plurals>
+    <string name="confirm_forget_action">Vergessen</string>
+
+    <!-- Share sheet and incoming request alert -->
+    <string name="share_text_subtitle">Text · auf deinem Mac kopiert</string>
+    <string name="alert_wants_to_share">möchte %1$s (%2$s) teilen</string>
+    <string name="alert_accept">Annehmen</string>
+    <string name="alert_accept_always">Immer von diesem Gerät annehmen</string>
+    <string name="alert_decline">Ablehnen</string>
+
+    <!-- Clipboard tile -->
+    <string name="clipboard_mac_not_found">Dein Mac wurde im Netzwerk nicht gefunden</string>
+    <string name="clipboard_copied_on">Auf %1$s kopiert</string>
+
+    <!-- Mac screen -->
+    <string name="mac_waking">Dein Mac wird aufgeweckt…</string>
+    <string name="mac_no_response">Keine Antwort. Stelle sicher, dass er an ist und die Bildschirmfreigabe unter Systemeinstellungen → Allgemein → Teilen aktiviert ist.</string>
+    <string name="mac_connect_failed">Verbindung fehlgeschlagen</string>
+    <string name="vnc_screen_sharing_off">Aktiviere die Bildschirmfreigabe auf deinem Mac oder gib deinen Benutzernamen ein</string>
+    <string name="vnc_bad_credentials">Falscher Benutzername oder Passwort</string>
+    <string name="mac_help">Ein Finger bewegt den Cursor · Tippen = Klicken · Doppeltippen und ziehen = Ziehen\nZwei Finger: Scrollen · Zwei-Finger-Tippen = Rechtsklick · Zusammenziehen = Zoomen\nDrei Finger: ← → Schreibtisch wechseln · ↑ Mission Control</string>
+    <string name="shortcut_spotlight">Spotlight</string>
+    <string name="shortcut_switch_app">App wechseln</string>
+    <string name="shortcut_mission_control">Mission Control</string>
+    <string name="shortcut_screenshot">Screenshot</string>
+    <string name="shortcut_copy">Kopieren</string>
+    <string name="shortcut_paste">Einsetzen</string>
+    <string name="shortcut_undo">Widerrufen</string>
+    <string name="shortcut_close_window">Fenster schließen</string>
+    <string name="shortcut_new_tab">Neuer Tab</string>
+    <string name="login_hint">Dein Mac-Benutzername und Passwort. Sie werden verschlüsselt auf diesem Smartphone gespeichert.</string>
+    <string name="login_username">Mac-Benutzername</string>
+    <string name="login_password">Passwort</string>
+    <string name="login_connect">Verbinden</string>
+</resources>

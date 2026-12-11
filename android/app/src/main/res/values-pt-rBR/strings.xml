@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tradução para português do Brasil. Mesmos nomes de values/strings.xml. -->
+<resources>
+    <!-- Quick settings tiles and notification listener label (manifest) -->
+    <string name="tile_clipboard">Enviar área de transferência</string>
+    <string name="control_mac">Controlar Mac</string>
+    <string name="notification_listener_label">NotchLink: notificações do seu Mac</string>
+    <string name="tile_open_first">Abra o NotchLink uma vez com seu Mac por perto</string>
+
+    <!-- Shared -->
+    <string name="cancel">Cancelar</string>
+    <string name="close">Fechar</string>
+    <string name="clipboard_empty">A área de transferência está vazia</string>
+    <string name="text">Texto</string>
+    <string name="visible_as">Visível como %1$s</string>
+    <string name="copied_from">Copiado de %1$s</string>
+    <string name="size_of">%1$s de %2$s</string>
+    <string name="percent">%1$d%%</string>
+    <plurals name="files_count">
+        <item quantity="one">%d arquivo</item>
+        <item quantity="other">%d arquivos</item>
+    </plurals>
+    <plurals name="photos_count">
+        <item quantity="one">%d foto</item>
+        <item quantity="other">%d fotos</item>
+    </plurals>
+
+    <!-- Transfers -->
+    <string name="transfer_from">De %1$s</string>
+    <string name="transfer_sending_to">Enviando para %1$s</string>
+    <string name="transfer_receiving">Recebendo</string>
+    <string name="transfer_waiting">Aguardando %1$s aceitar…</string>
+    <string name="transfer_sent">Enviado</string>
+    <string name="transfer_saved">Salvo em Downloads</string>
+    <string name="transfer_cancelled">Transferência cancelada</string>
+    <string name="transfer_speed">%1$s/s</string>
+    <string name="send_failed">Não foi possível enviar</string>
+    <string name="device_waiting">Aguardando…</string>
+    <string name="device_sending">Enviando…</string>
+
+    <!-- Send errors (shown to the user) -->
+    <string name="error_pin_required">%1$s exige um PIN</string>
+    <string name="error_declined">%1$s recusou</string>
+    <string name="error_busy">%1$s está ocupado</string>
+    <string name="error_peer">%1$s respondeu com o erro %2$d</string>
+    <string name="error_cancelled">Cancelado</string>
+    <string name="error_connection_lost">Conexão perdida com %1$s</string>
+    <string name="error_server_port">Não é possível receber arquivos. Feche o app LocalSend.</string>
+
+    <!-- Service notifications -->
+    <string name="channel_visible">Visível para seus dispositivos</string>
+    <string name="channel_requests">Solicitações recebidas</string>
+    <string name="channel_transfers">Transferências</string>
+    <string name="notification_ready">Pronto para receber do seu Mac</string>
+    <string name="notification_receiving_from">Recebendo de %1$s</string>
+    <string name="notification_received_from">Recebido de %1$s</string>
+    <string name="notification_received_partial">Recebido parcialmente</string>
+    <string name="notification_wants_to_share">%1$s quer compartilhar</string>
+    <string name="action_turn_off">Desativar</string>
+    <string name="action_decline">Recusar</string>
+    <string name="action_always">Sempre</string>
+    <string name="action_accept">Aceitar</string>
+
+    <!-- Main screen -->
+    <string name="section_nearby">Por perto</string>
+    <string name="footer_tap_device">Toque em um dispositivo para enviar arquivos direto.</string>
+    <string name="row_photos_videos">Fotos e vídeos</string>
+    <string name="row_files">Arquivos</string>
+    <string name="row_clipboard">Área de transferência</string>
+    <string name="section_received">Recebidos</string>
+    <string name="row_open_downloads">Abrir Downloads</string>
+    <string name="banner_no_app">Nenhum app consegue abrir isto</string>
+    <string name="looking_title">Procurando seu Mac…</string>
+    <string name="looking_hint">Abra o NotchLink no seu Mac. Mesmo Wi-Fi, ponto de acesso ou compartilhamento de internet por USB.</string>
+    <string name="pair_title">Parear seu Mac</string>
+    <string name="pair_hint">Abra o NotchLink no seu Mac e desative o Modo privado lá também, pelo ícone na barra de menus.</string>
+    <string name="pair_button">Parear</string>
+    <string name="pairing_title">Pareando…</string>
+    <string name="pairing_hint">Envie algo para o seu Mac ou aceite algo dele com “Sempre”. O Modo privado volta a ser ativado sozinho.</string>
+
+    <!-- Mac section -->
+    <string name="mac_offline_banner">%1$s não está na rede</string>
+    <string name="mac_offline_footer">Fora da rede: \"Controlar\" vai tentar acordá-lo.</string>
+    <string name="row_control">Controlar</string>
+    <string name="row_mac_notifications">Notificações no Mac</string>
+
+    <!-- Settings -->
+    <string name="section_settings">Configurações</string>
+    <string name="row_name">Nome</string>
+    <string name="row_transfer_alerts">Notificações de transferência</string>
+    <string name="row_background_receive">Receber com o app fechado</string>
+    <string name="row_screen_wifi">Tela pelo Wi-Fi</string>
+    <string name="setup_on">Ativado</string>
+    <string name="setup_turn_on">Ativar</string>
+    <string name="setup_notifications">Sem notificações, você não verá as solicitações que chegam com o app fechado.</string>
+    <string name="setup_battery">Para receber com o app fechado, defina Bateria como \"Sem restrições\" e, no Xiaomi, permita o início automático.</string>
+    <string name="setup_screen_wifi">Para ver a tela do celular pelo Wi-Fi, conecte-o ao Mac por USB uma vez e execute o comando copiado ao tocar.</string>
+    <string name="banner_command_copied">Comando copiado: cole no Terminal do seu Mac</string>
+
+    <!-- Security -->
+    <string name="section_security">Segurança</string>
+    <string name="footer_private_on">Só os seus dispositivos confiáveis podem ver você e enviar coisas para você, e seu nome e bateria não ficam visíveis na rede. Desative por um momento para adicionar um novo dispositivo.</string>
+    <string name="footer_private_off">Qualquer pessoa nesta rede pode ver seu nome e pedir para enviar arquivos.</string>
+    <string name="row_private_mode">Modo privado</string>
+    <string name="row_auto_accept">Aceitar tudo sem perguntar</string>
+    <string name="row_forget_trusted">Esquecer dispositivos confiáveis</string>
+    <string name="confirm_private_off_title">Desativar o modo privado?</string>
+    <string name="confirm_private_off_message">Qualquer pessoa nesta rede poderá ver seu nome e pedir para enviar arquivos. Ative-o de novo quando terminar de adicionar o novo dispositivo.</string>
+    <string name="confirm_private_off_action">Desativar</string>
+    <string name="confirm_auto_accept_title">Aceitar tudo sem perguntar?</string>
+    <string name="confirm_auto_accept_message">Com o modo privado desativado, qualquer pessoa na rede poderia enviar arquivos para o seu celular sem perguntar.</string>
+    <string name="confirm_auto_accept_action">Aceitar tudo</string>
+    <string name="confirm_forget_title">Esquecer dispositivos confiáveis?</string>
+    <plurals name="confirm_forget_message">
+        <item quantity="one">Você terá que aceitar todas as transferências de novo (%d dispositivo).</item>
+        <item quantity="other">Você terá que aceitar todas as transferências de novo (%d dispositivos).</item>
+    </plurals>
+    <plurals name="confirm_forget_message_private">
+        <item quantity="one">Você terá que aceitar todas as transferências de novo (%d dispositivo). Com o modo privado ativado, ninguém poderá enviar nada para você até você desativá-lo.</item>
+        <item quantity="other">Você terá que aceitar todas as transferências de novo (%d dispositivos). Com o modo privado ativado, ninguém poderá enviar nada para você até você desativá-lo.</item>
+    </plurals>
+    <string name="confirm_forget_action">Esquecer</string>
+
+    <!-- Share sheet and incoming request alert -->
+    <string name="share_text_subtitle">Texto · copiado do seu Mac</string>
+    <string name="alert_wants_to_share">quer compartilhar %1$s (%2$s)</string>
+    <string name="alert_accept">Aceitar</string>
+    <string name="alert_accept_always">Sempre aceitar deste dispositivo</string>
+    <string name="alert_decline">Recusar</string>
+
+    <!-- Clipboard tile -->
+    <string name="clipboard_mac_not_found">Não foi possível encontrar seu Mac na rede</string>
+    <string name="clipboard_copied_on">Copiado para %1$s</string>
+
+    <!-- Mac screen -->
+    <string name="mac_waking">Acordando seu Mac…</string>
+    <string name="mac_no_response">Sem resposta. Verifique se ele está ligado e se o Compartilhamento de Tela está ativado em Ajustes do Sistema → Geral → Compartilhamento.</string>
+    <string name="mac_connect_failed">Não foi possível conectar</string>
+    <string name="vnc_screen_sharing_off">Ative o Compartilhamento de Tela no seu Mac ou informe seu nome de usuário</string>
+    <string name="vnc_bad_credentials">Usuário ou senha incorretos</string>
+    <string name="mac_help">Um dedo move o cursor · toque = clique · toque duplo e arraste = arrastar\nDois dedos: rolar · toque com dois dedos = clique direito · pinça = zoom\nTrês dedos: ← → trocar de mesa · ↑ Mission Control</string>
+    <string name="shortcut_spotlight">Spotlight</string>
+    <string name="shortcut_switch_app">Trocar de app</string>
+    <string name="shortcut_mission_control">Mission Control</string>
+    <string name="shortcut_screenshot">Captura de tela</string>
+    <string name="shortcut_copy">Copiar</string>
+    <string name="shortcut_paste">Colar</string>
+    <string name="shortcut_undo">Desfazer</string>
+    <string name="shortcut_close_window">Fechar janela</string>
+    <string name="shortcut_new_tab">Nova aba</string>
+    <string name="login_hint">Seu nome de usuário e senha do Mac. Eles ficam guardados criptografados neste celular.</string>
+    <string name="login_username">Nome de usuário do Mac</string>
+    <string name="login_password">Senha</string>
+    <string name="login_connect">Conectar</string>
+</resources>

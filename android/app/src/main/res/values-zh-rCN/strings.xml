@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- All user-facing text of the app. Code reads it with stringResource() (Compose) or Context.getString(). -->
+<resources>
+    <string name="app_name" translatable="false">NotchLink</string>
+
+    <!-- Quick settings tiles and notification listener label (manifest) -->
+    <string name="tile_clipboard">发送剪贴板</string>
+    <string name="control_mac">控制 Mac</string>
+    <string name="notification_listener_label">NotchLink：Mac 上的通知</string>
+    <string name="tile_open_first">在 Mac 附近时，先打开一次 NotchLink</string>
+
+    <!-- Shared -->
+    <string name="cancel">取消</string>
+    <string name="close">关闭</string>
+    <string name="clipboard_empty">剪贴板为空</string>
+    <string name="text">文本</string>
+    <string name="visible_as">对其他设备可见为 %1$s</string>
+    <string name="copied_from">已从 %1$s 复制</string>
+    <string name="size_of">%1$s / %2$s</string>
+    <string name="percent">%1$d%%</string>
+    <plurals name="files_count">
+        <item quantity="other">%d 个文件</item>
+    </plurals>
+    <plurals name="photos_count">
+        <item quantity="other">%d 张照片</item>
+    </plurals>
+
+    <!-- Transfers -->
+    <string name="transfer_from">来自 %1$s</string>
+    <string name="transfer_sending_to">正在发送至 %1$s</string>
+    <string name="transfer_receiving">接收中</string>
+    <string name="transfer_waiting">等待 %1$s 接受…</string>
+    <string name="transfer_sent">已发送</string>
+    <string name="transfer_saved">已保存到“下载”</string>
+    <string name="transfer_cancelled">传输已取消</string>
+    <string name="transfer_speed">%1$s/s</string>
+    <string name="send_failed">无法发送</string>
+    <string name="device_waiting">等待中…</string>
+    <string name="device_sending">发送中…</string>
+
+    <!-- Send errors (shown to the user) -->
+    <string name="error_pin_required">%1$s 需要 PIN 码</string>
+    <string name="error_declined">%1$s 已拒绝</string>
+    <string name="error_busy">%1$s 正忙</string>
+    <string name="error_peer">%1$s 返回错误 %2$d</string>
+    <string name="error_cancelled">已取消</string>
+    <string name="error_connection_lost">与 %1$s 的连接已断开</string>
+    <string name="error_server_port">无法接收文件。请关闭 LocalSend 应用。</string>
+
+    <!-- Service notifications -->
+    <string name="channel_visible">对你的设备可见</string>
+    <string name="channel_requests">传入请求</string>
+    <string name="channel_transfers">传输</string>
+    <string name="notification_ready">可以从你的 Mac 接收文件</string>
+    <string name="notification_receiving_from">正在从 %1$s 接收</string>
+    <string name="notification_received_from">已从 %1$s 接收</string>
+    <string name="notification_received_partial">部分接收</string>
+    <string name="notification_wants_to_share">%1$s 想要分享</string>
+    <string name="action_turn_off">关闭</string>
+    <string name="action_decline">拒绝</string>
+    <string name="action_always">始终</string>
+    <string name="action_accept">接受</string>
+
+    <!-- Main screen -->
+    <string name="section_nearby">附近</string>
+    <string name="footer_tap_device">点按设备即可直接发送文件。</string>
+    <string name="row_photos_videos">照片和视频</string>
+    <string name="row_files">文件</string>
+    <string name="row_clipboard">剪贴板</string>
+    <string name="section_received">已接收</string>
+    <string name="row_open_downloads">打开“下载”</string>
+    <string name="banner_no_app">没有应用可以打开此内容</string>
+    <string name="looking_title">正在查找你的 Mac…</string>
+    <string name="looking_hint">在 Mac 上打开 NotchLink。请使用同一 Wi-Fi、热点或 USB 网络共享。</string>
+    <string name="pair_title">配对你的 Mac</string>
+    <string name="pair_hint">在 Mac 上打开 NotchLink，并通过菜单栏图标同样关闭隐私模式。</string>
+    <string name="pair_button">配对</string>
+    <string name="pairing_title">正在配对…</string>
+    <string name="pairing_hint">向 Mac 发送任意内容，或用“始终”接受来自 Mac 的内容。隐私模式会自动重新开启。</string>
+
+    <!-- Mac section -->
+    <string name="mac_offline_banner">%1$s 不在网络中</string>
+    <string name="mac_offline_footer">不在网络中：“控制”将尝试唤醒它。</string>
+    <string name="row_control">控制</string>
+    <string name="row_mac_notifications">Mac 上的通知</string>
+
+    <!-- Settings -->
+    <string name="section_settings">设置</string>
+    <string name="row_name">名称</string>
+    <string name="row_transfer_alerts">传输通知</string>
+    <string name="row_background_receive">应用关闭时接收</string>
+    <string name="row_screen_wifi">通过 Wi-Fi 查看屏幕</string>
+    <string name="setup_on">开</string>
+    <string name="setup_turn_on">开启</string>
+    <string name="setup_notifications">没有通知权限，应用关闭时将无法看到传入请求。</string>
+    <string name="setup_battery">要在应用关闭时接收，请将“电池”设为“无限制”，并在小米设备上允许自启动。</string>
+    <string name="setup_screen_wifi">要通过 Wi-Fi 查看手机屏幕，请先用 USB 将手机连接到 Mac 一次，然后运行点按时复制的命令。</string>
+    <string name="banner_command_copied">已复制命令：请在 Mac 的“终端”中粘贴运行</string>
+
+    <!-- Security -->
+    <string name="section_security">安全性</string>
+    <string name="footer_private_on">只有受信任的设备可以看到你并向你发送内容，你的名称和电量也不会在网络上显示。如需添加新设备，可以暂时关闭。</string>
+    <string name="footer_private_off">网络中的任何人都可以看到你的名称，并请求向你发送文件。</string>
+    <string name="row_private_mode">私密模式</string>
+    <string name="row_auto_accept">不询问，全部接受</string>
+    <string name="row_forget_trusted">忘记受信任的设备</string>
+    <string name="confirm_private_off_title">关闭私密模式？</string>
+    <string name="confirm_private_off_message">网络中的任何人都能看到你的名称，并请求向你发送文件。添加完新设备后，请重新开启。</string>
+    <string name="confirm_private_off_action">关闭</string>
+    <string name="confirm_auto_accept_title">不询问直接接受所有内容？</string>
+    <string name="confirm_auto_accept_message">关闭私密模式后，网络中的任何人都可能在不询问的情况下向你的手机发送文件。</string>
+    <string name="confirm_auto_accept_action">全部接受</string>
+    <string name="confirm_forget_title">忘记受信任的设备？</string>
+    <plurals name="confirm_forget_message">
+        <item quantity="other">你需要重新接受每一次传输（%d 台设备）。</item>
+    </plurals>
+    <plurals name="confirm_forget_message_private">
+        <item quantity="other">你需要重新接受每一次传输（%d 台设备）。开启私密模式时，关闭之前任何人都无法向你发送内容。</item>
+    </plurals>
+    <string name="confirm_forget_action">忘记</string>
+
+    <!-- Share sheet and incoming request alert -->
+    <string name="share_text_subtitle">文本 · 已在 Mac 上复制</string>
+    <string name="alert_wants_to_share">想要分享 %1$s（%2$s）</string>
+    <string name="alert_accept">接受</string>
+    <string name="alert_accept_always">始终接受来自此设备的内容</string>
+    <string name="alert_decline">拒绝</string>
+
+    <!-- Clipboard tile -->
+    <string name="clipboard_mac_not_found">在网络中找不到你的 Mac</string>
+    <string name="clipboard_copied_on">已复制到 %1$s</string>
+
+    <!-- Mac screen -->
+    <string name="mac_waking">正在唤醒你的 Mac…</string>
+    <string name="mac_no_response">没有响应。请确认 Mac 已开机，并在“系统设置 → 通用 → 共享”中开启屏幕共享。</string>
+    <string name="mac_connect_failed">无法连接</string>
+    <string name="vnc_screen_sharing_off">请在 Mac 上开启屏幕共享，或输入用户名</string>
+    <string name="vnc_bad_credentials">用户名或密码错误</string>
+    <string name="mac_help">单指移动光标 · 点按 = 点击 · 双击并拖动 = 拖动\n双指：滚动 · 双指点按 = 右键 · 张合 = 缩放\n三指：← → 切换桌面 · ↑ 调度中心</string>
+    <string name="shortcut_spotlight">聚焦搜索</string>
+    <string name="shortcut_switch_app">切换应用</string>
+    <string name="shortcut_mission_control">调度中心</string>
+    <string name="shortcut_screenshot">截屏</string>
+    <string name="shortcut_copy">复制</string>
+    <string name="shortcut_paste">粘贴</string>
+    <string name="shortcut_undo">撤销</string>
+    <string name="shortcut_close_window">关闭窗口</string>
+    <string name="shortcut_new_tab">新建标签页</string>
+    <string name="login_hint">你的 Mac 用户名和密码。它们会加密存储在这部手机上。</string>
+    <string name="login_username">Mac 用户名</string>
+    <string name="login_password">密码</string>
+    <string name="login_connect">连接</string>
+</resources>
