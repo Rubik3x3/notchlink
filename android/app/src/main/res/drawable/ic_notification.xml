@@ -1,0 +1,9 @@
+<!-- Notification icon: the notch hanging from the screen edge and an arrow going into it (same glyph as the Mac
+     menu bar icon). White because Android tints it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M2,3H22V4.6H20.2Q19,4.6 19,6V7.5Q19,10 16.5,10H7.5Q5,10 5,7.5V6Q5,4.6 3.8,4.6H2Z" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2.2" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M12,21V13.6M8.4,17L12,13.4L15.6,17" />
+</vector>

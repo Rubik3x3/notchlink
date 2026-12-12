@@ -1,0 +1,11 @@
+<!-- Launcher icon foreground: the notch hanging from the top edge, with the green dot, as in docs/brand/icon.svg.
+     The group maps the 1024 design grid (tile 100..924) onto the 72dp area launchers show (18..90).
+     The notch sides run up past the top so every mask shape (circle, squircle) cuts it at its own edge. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:scaleX="0.08738" android:scaleY="0.08738" android:translateX="9.262" android:translateY="9.262">
+        <path android:fillColor="#FF0B0B0F"
+            android:pathData="M252,-120L252,100A20,20 0,0 1,272 120V204A64,64 0,0 0,336 268H688A64,64 0,0 0,752 204V120A20,20 0,0 1,772 100L772,-120Z" />
+        <path android:fillColor="#FF30D158" android:pathData="M644,184a24,24 0,1 0,48 0a24,24 0,1 0,-48 0z" />
+    </group>
+</vector>
