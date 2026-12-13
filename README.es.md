@@ -1,0 +1,231 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/banner-dark.png">
+  <img src="docs/brand/banner.png" alt="NotchLink: tu Android, en el notch de tu Mac" width="100%">
+</picture>
+
+<p align="center">
+  <a href="#instalación"><img alt="macOS 15+" src="https://img.shields.io/badge/macOS-15%2B-black?logo=apple"></a>
+  <a href="#instalación"><img alt="Android 10+" src="https://img.shields.io/badge/Android-10%2B-3DDC84?logo=android&logoColor=white"></a>
+  <a href="https://github.com/localsend/protocol"><img alt="LocalSend v2" src="https://img.shields.io/badge/protocol-LocalSend%20v2-4B3FE0"></a>
+  <a href="LICENSE"><img alt="Licencia AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-blue"></a>
+</p>
+
+<p align="center">
+  <a href="README.md">English</a> · <b>Español</b>
+</p>
+
+NotchLink conecta un celular Android con una Mac por la red local. En la Mac vive en el notch, como la Dynamic Island de un iPhone. En Android aparece en el menú de compartir de todas las apps.
+
+Envía archivos, carpetas y texto en ambos sentidos, muestra las notificaciones y la batería del celular en el notch, abre la pantalla y la cámara del celular en una ventana de la Mac, y convierte el celular en un trackpad y un control remoto para la Mac. No hay cuentas ni servidores en la nube. Las dos apps hablan [LocalSend v2](https://github.com/localsend/protocol), así que la app de Android también funciona con las apps oficiales de LocalSend.
+
+<p align="center">
+  <img src="docs/media/android-home.png" alt="La app de Android con una Mac cerca" width="300">
+  <img src="docs/media/android-settings.png" alt="Archivos recibidos, estado de configuración y modo privado en Android" width="300">
+</p>
+
+## Contenido
+
+- [Funciones](#funciones)
+- [Instalación](#instalación)
+- [Primer uso: empareja tus dispositivos](#primer-uso-empareja-tus-dispositivos)
+- [Qué activar](#qué-activar)
+- [Cómo usarlo](#cómo-usarlo)
+- [Seguridad](#seguridad)
+- [Solución de problemas](#solución-de-problemas)
+- [Cómo está hecho](#cómo-está-hecho)
+- [Contribuir](#contribuir)
+- [Licencia](#licencia)
+
+## Funciones
+
+**Transferencias**
+
+- Archivos en ambos sentidos, y carpetas completas desde la Mac, con progreso, velocidad y tiempo restante.
+- Cada transferencia entrante pregunta primero. Elige **Siempre** para confiar en un dispositivo y no volver a preguntar.
+- En la Mac, suelta archivos sobre el notch, usa **Abrir con → NotchLink** en el Finder o elige archivos desde la barra de menús. Los archivos recibidos van a Descargas y quedan en un estante dentro del notch, con miniaturas que puedes arrastrar a cualquier app.
+- En Android, comparte desde cualquier app (Fotos, Archivos, Chrome…) o usa la app directamente. Las transferencias llegan aunque la app esté cerrada, como una notificación con **Aceptar** y **Rechazar**.
+- El texto va directo al portapapeles del otro dispositivo. En la Mac, un enlace recibido se abre con un clic.
+
+**Celular y Mac juntos**
+
+- **Notificaciones en el notch.** Las notificaciones del celular aparecen en la Mac. Los códigos de verificación se copian al portapapeles de la Mac, listos para pegar.
+- **Batería.** El nivel de batería del celular se muestra en el notch, con una advertencia debajo del 20% y un ícono cuando lo conectas a la corriente.
+- **Pantalla y cámara del celular en la Mac.** Con un clic abres la pantalla del celular en una ventana que puedes usar con mouse y teclado, o su cámara frontal o trasera como una ventana tipo webcam. Funciona por USB o Wi-Fi, usando [scrcpy](https://github.com/Genymobile/scrcpy).
+- **Controla la Mac desde el celular.** El celular se convierte en un trackpad para Compartir pantalla de macOS: mueve el cursor entre pantallas, desplázate, haz clic derecho, cambia de escritorio y escribe. Si la Mac está suspendida, el celular la despierta con Wake-on-LAN.
+- **Control remoto.** Reproducir/pausar, siguiente, anterior, volumen, silenciar, bloquear y suspender, sin abrir la pantalla.
+- **Mosaicos de ajustes rápidos.** *Enviar portapapeles* y *Controlar Mac*, con un toque desde cualquier parte de Android.
+
+## Instalación
+
+No hay versiones precompiladas todavía. Ambas apps se compilan desde el código fuente en pocos minutos.
+
+### Requisitos
+
+| | |
+|---|---|
+| Mac | Una MacBook con notch, macOS 15 o posterior, Xcode 16 o posterior (o sus Command Line Tools) |
+| Android | Android 10 o posterior, [Android Studio](https://developer.android.com/studio) (para el JDK y el SDK) |
+| Opcional | [Homebrew](https://brew.sh) y `brew install scrcpy` para ver la pantalla y la cámara del celular en la Mac |
+
+Las Mac sin notch también funcionan: la isla aparece en el centro superior de la pantalla.
+
+### En la Mac
+
+```sh
+git clone https://github.com/Rubik3x3/notchlink.git
+cd notchlink
+swift test
+./build-app.sh install
+```
+
+El script compila en modo release, arma `build/NotchLink.app` y la copia a `/Applications`. Si tienes un certificado "Apple Development", firma con él. Si no, firma ad hoc, y macOS volverá a pedir acceso a la red local después de cada recompilación.
+
+Al abrir la app por primera vez, macOS pide acceso a **Red local**. Permítelo, o NotchLink no podrá encontrar tu celular. NotchLink se agrega a tus elementos de inicio de sesión; desactívalo desde su menú.
+
+### Android
+
+```sh
+cd android
+export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+./gradlew testDebugUnitTest assembleRelease
+adb install -r app/build/outputs/apk/release/app-release.apk
+```
+
+La compilación release se firma con la clave de depuración. Está pensada para tu propio celular, no para Play Store.
+
+En celulares Xiaomi (HyperOS / MIUI), activa primero **Instalar mediante USB** en Opciones de desarrollador.
+
+## Primer uso: empareja tus dispositivos
+
+En modo privado, NotchLink solo se comunica con dispositivos de confianza, y su anuncio en la red no incluye tu nombre, modelo ni batería. El modo privado viene activado por defecto, así que la primera vez empareja los dos dispositivos a mano:
+
+1. En la Mac, abre el ícono de NotchLink en la barra de menús y desactiva **Modo privado: solo mis dispositivos**.
+2. Abre la app en el celular. Hasta que confíe en un dispositivo, muestra **Vincula tu Mac**: toca **Vincular**.
+3. Envía algo desde el celular a la Mac y haz clic en **Siempre** en el notch. O envía algo desde la Mac y toca **Aceptar siempre desde este dispositivo** en el celular.
+4. El modo privado se vuelve a activar solo en el celular. Actívalo de nuevo en el menú de la Mac.
+
+A partir de ahí, se encuentran en pocos segundos siempre que estén en la misma red.
+
+## Qué activar
+
+NotchLink te dice qué falta. En la Mac, el ícono de la barra de menús muestra una sección **Requiere configuración en esta Mac** con un atajo a cada ajuste. En Android, **Ajustes** de la app marca cada ítem como *Activado* o *Activar*.
+
+### En la Mac
+
+| Para… | Activa | Dónde |
+|---|---|---|
+| Encontrar el celular | Red local | Se pide en el primer inicio. Después: Ajustes del Sistema → Privacidad y seguridad → Red local |
+| Controlar la Mac desde el celular | Compartir pantalla | Ajustes del Sistema → General → Compartir → Compartir pantalla |
+| Reproducir/pausar, volumen y bloqueo desde el celular | Accesibilidad | Ajustes del Sistema → Privacidad y seguridad → Accesibilidad → NotchLink |
+| Despertar la Mac desde el celular | Activar para acceso a la red | Ajustes del Sistema → Batería → Opciones |
+| Ver la pantalla y la cámara del celular | scrcpy | `brew install scrcpy` |
+
+La primera vez que controles la Mac, el celular pide tu usuario y contraseña de la Mac, los mismos con los que inicias sesión. Se guardan cifrados en el celular, en el Android Keystore.
+
+### En el celular
+
+| Para… | Activa | Dónde |
+|---|---|---|
+| Recibir solicitudes de transferencia con la app cerrada | Notificaciones | Se pide en el primer inicio. En la app: Ajustes → Notificaciones de transferencias |
+| Recibir con la app cerrada | Batería: Sin restricciones | En la app: Ajustes → Recibir con la app cerrada. En Xiaomi, permite también el **inicio automático** |
+| Ver las notificaciones del celular en la Mac | Acceso a notificaciones | En la app: la sección Mac → Notificaciones de la Mac |
+| Ver la pantalla del celular por Wi-Fi | Permiso `WRITE_SECURE_SETTINGS` | Una vez, desde la Mac con el celular conectado por USB (ver abajo) |
+
+**Pantalla por Wi-Fi.** NotchLink activa la Depuración inalámbrica de Android solo mientras tu Mac está en la misma red. Eso necesita un permiso que Android solo concede desde `adb`, una vez:
+
+```sh
+adb shell pm grant ar.talarico.notchlink android.permission.WRITE_SECURE_SETTINGS
+```
+
+Después, vincula la Mac con el celular una vez: en el celular abre Opciones de desarrollador → Depuración inalámbrica → **Vincular dispositivo mediante código de vinculación**, y en la Mac elige tu celular en la barra de menús → **Vincular por Wi-Fi…** y escribe el código. Por USB no hace falta nada de esto.
+
+## Cómo usarlo
+
+| Desde la Mac | |
+|---|---|
+| Enviar archivos | Suéltalos sobre el notch (sobre un dispositivo para elegirlo), o Finder → Abrir con → NotchLink, o barra de menús → Enviar archivos… |
+| Enviar texto | Pasa el cursor sobre el notch → botón del portapapeles junto al celular |
+| Abrir archivos recibidos | Pasa el cursor sobre el notch: el estante muestra los archivos más recientes. Haz clic para abrir, arrastra para mover |
+| Pantalla del celular | Pasa el cursor sobre el notch → botón de pantalla. Cámara: botón de cámara → frontal o trasera. En la ventana de la cámara, ⌘← y ⌘→ rotan la imagen |
+
+| Desde el celular | |
+|---|---|
+| Enviar archivos | Comparte desde cualquier app → NotchLink, o abre la app y toca tu Mac |
+| Enviar el portapapeles | Ajustes rápidos → *Enviar portapapeles*, o Portapapeles en la app |
+| Controlar la Mac | Ajustes rápidos → *Controlar Mac*, o Controlar en la app |
+| Control remoto | Botones de reproducción, volumen, bloqueo y suspensión en la sección Mac de la app |
+
+Gestos del trackpad mientras controlas la Mac:
+
+| Gesto | Acción |
+|---|---|
+| Un dedo | Mover el cursor |
+| Toque | Clic |
+| Doble toque y arrastrar | Arrastrar |
+| Dos dedos | Desplazar |
+| Toque con dos dedos | Clic derecho |
+| Pellizcar | Acercar (hasta 20×, sigue al cursor) |
+| Tres dedos ← → | Cambiar de escritorio |
+| Tres dedos ↑ | Control de Misión |
+
+El cursor pasa a la siguiente pantalla cuando cruza el borde de la actual.
+
+## Seguridad
+
+- **Cifrado.** Cada conexión es HTTPS. Cada dispositivo crea su propio certificado TLS la primera vez que se abre. En Android, la clave privada vive en el Android Keystore y nunca sale del hardware seguro.
+- **Identidades fijadas.** Los certificados son autofirmados, así que ninguna autoridad los respalda. En su lugar, cada dispositivo anuncia la huella SHA-256 de su certificado, y la conexión se corta si el certificado presentado no coincide. La identidad del remitente sale de ese certificado, nunca del cuerpo de la solicitud.
+- **Privado por defecto.** Con el modo privado activado, solo pueden conectarse los dispositivos de confianza, y el anuncio multicast no incluye nombre, modelo ni nivel de batería.
+- **Comandos remotos solo desde dispositivos de confianza.** Las notificaciones, las teclas multimedia, el bloqueo y la suspensión se ignoran si no vienen de un dispositivo que hayas marcado como confiable.
+- **La pantalla por Wi-Fi usa la Depuración inalámbrica de Android**, que va cifrada con TLS y solo acepta computadoras vinculadas con un código. NotchLink la activa solo mientras tu Mac está cerca. El modo `adb tcpip` sin cifrar nunca se usa.
+- **¿Alguien mirando?** Mientras alguien vea la Mac por Compartir pantalla, un punto rojo pulsa en el notch.
+
+¿Encontraste una vulnerabilidad? Repórtala en privado por los [avisos de seguridad de GitHub](https://github.com/Rubik3x3/notchlink/security/advisories/new) en lugar de abrir un issue público.
+
+## Solución de problemas
+
+**La Mac dice "Abre NotchLink en tu celular" pero el celular está encendido.**
+Verifica que ambos estén en la misma Wi-Fi (o que la Mac esté en el punto de acceso del celular o con USB tethering). Asegúrate de que los dispositivos estén vinculados, o desactiva el modo privado en ambos por un momento. Algunos routers bloquean el multicast entre dispositivos ("AP isolation" o "client isolation"); desactívalo en el router.
+
+**macOS nunca pidió acceso a la red local.**
+Abre Ajustes del Sistema → Privacidad y seguridad → Red local y activa NotchLink. Con firma ad hoc, cada recompilación cuenta como una app nueva, así que el interruptor puede reiniciarse.
+
+**"El puerto 53317 está en uso" en la Mac, o "No se pueden recibir archivos" en el celular.**
+La app oficial de LocalSend usa el mismo puerto. Ciérrala y vuelve a abrir NotchLink.
+
+**Las transferencias no llegan cuando la app del celular está cerrada.**
+Dale a NotchLink batería sin restricciones y, en Xiaomi, inicio automático. Algunos fabricantes cierran las apps en segundo plano de forma agresiva; [dontkillmyapp.com](https://dontkillmyapp.com) tiene instrucciones por marca.
+
+**La pantalla del celular no se abre por Wi-Fi.**
+Conecta el cable una vez y ejecuta el comando `adb shell pm grant` de arriba, luego vincula por Wi-Fi desde la barra de menús. La primera vez que scrcpy se conecta, el celular debe estar desbloqueado.
+
+**Registros.**
+
+```sh
+log stream --level debug --predicate 'subsystem == "ar.talarico.notchlink"'   # Mac
+adb logcat | grep -i notchlink                                                  # Android
+```
+
+## Cómo está hecho
+
+| Carpeta | Qué contiene |
+|---|---|
+| `Sources/LocalSendKit` | El protocolo en Swift: servidor HTTPS, cliente, descubrimiento multicast y el certificado del dispositivo. Sin interfaz, se prueba sin red. |
+| `Sources/NotchLink` | La app de Mac en SwiftUI: la isla del notch, la barra de menús y las integraciones con scrcpy y macOS. |
+| `android/` | La app de Android en Kotlin y Jetpack Compose, incluido el cliente VNC que controla la Mac. |
+| `docs/` | Kit de marca (logo, íconos, banners) y capturas. |
+
+La app de Mac no tiene dependencias. La app de Android usa solo Jetpack Compose. El protocolo, el servidor HTTP y el cliente VNC están escritos desde cero, sin bibliotecas de red.
+
+El protocolo es LocalSend v2 con tres extensiones opcionales que los clientes de LocalSend ignoran: la batería del celular, la disposición de pantallas de la Mac y la dirección de hardware Wi-Fi (para Wake-on-LAN) en la información del dispositivo, y un endpoint `POST /api/localsend/v2/notchlink` para notificaciones y comandos remotos.
+
+## Contribuir
+
+Son bienvenidos los reportes de errores, las traducciones y los pull requests. Lee [CONTRIBUTING.md](CONTRIBUTING.md) antes de empezar.
+
+## Licencia
+
+Copyright © 2026 Franco Salvador Talarico.
+
+NotchLink es software libre: puedes redistribuirlo y modificarlo bajo los términos de la [Licencia Pública General de GNU v3.0](LICENSE) o cualquier versión posterior. Todo lo que se construya a partir de él tiene que seguir siendo abierto bajo la misma licencia.
+
+NotchLink no tiene afiliación con LocalSend ni con Apple. scrcpy es un proyecto independiente bajo la licencia Apache 2.0.
