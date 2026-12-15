@@ -18,7 +18,7 @@ The mark is the MacBook notch: a black shape hanging from the top edge, with a g
 
 ## Type
 
-The wordmark is set in [Inter Display](https://rsms.me/inter/) Bold with −2% tracking and converted to outlines, so it doesn't need the font installed. Inter is under the SIL Open Font License. Use Inter for any other brand text; inside the apps, use the system font.
+The wordmark is set in [Inter Display](https://rsms.me/inter/) Bold with −2% tracking and converted to outlines, so it doesn't need the font installed. Inter is under the SIL Open Font License. The banner text is Inter Medium and Regular, also converted to outlines and sized so the tagline ends where the wordmark does. Use Inter for any other brand text; inside the apps, use the system font.
 
 ## Files
 
