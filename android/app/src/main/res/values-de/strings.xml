@@ -58,10 +58,12 @@
     <string name="notification_received_from">Empfangen von %1$s</string>
     <string name="notification_received_partial">Teilweise empfangen</string>
     <string name="notification_wants_to_share">%1$s möchte teilen</string>
+    <string name="notification_ringing">Dein Mac sucht dieses Smartphone</string>
     <string name="action_turn_off">Ausschalten</string>
     <string name="action_decline">Ablehnen</string>
     <string name="action_always">Immer</string>
     <string name="action_accept">Annehmen</string>
+    <string name="action_stop_ringing">Stoppen</string>
 
     <!-- Main screen -->
     <string name="section_nearby">In der Nähe</string>
@@ -85,17 +87,27 @@
     <string name="mac_offline_footer">Nicht im Netzwerk: \"Steuern\" versucht, ihn aufzuwecken.</string>
     <string name="row_control">Steuern</string>
     <string name="row_mac_notifications">Benachrichtigungen vom Mac</string>
+    <string name="remote_previous">Zurück</string>
+    <string name="remote_playpause">Wiedergabe oder Pause</string>
+    <string name="remote_next">Weiter</string>
+    <string name="remote_volume_down">Leiser</string>
+    <string name="remote_mute">Stumm</string>
+    <string name="remote_volume_up">Lauter</string>
+    <string name="remote_lock">Mac sperren</string>
+    <string name="remote_sleep">Mac in den Ruhezustand versetzen</string>
 
     <!-- Settings -->
     <string name="section_settings">Einstellungen</string>
     <string name="row_name">Name</string>
     <string name="row_transfer_alerts">Benachrichtigungen bei Übertragungen</string>
     <string name="row_background_receive">Empfangen, wenn die App geschlossen ist</string>
+    <string name="row_autostart">Autostart</string>
     <string name="row_screen_wifi">Bildschirm per WLAN</string>
     <string name="setup_on">An</string>
     <string name="setup_turn_on">Einschalten</string>
     <string name="setup_notifications">Ohne Benachrichtigungen siehst du Anfragen nicht, die ankommen, während die App geschlossen ist.</string>
     <string name="setup_battery">Damit die App auch geschlossen empfängt, stelle Batterie auf \"Uneingeschränkt\" und erlaube bei Xiaomi den Autostart.</string>
+    <string name="setup_autostart">Dein Smartphone schließt NotchLink, um Speicher freizugeben. Mit Autostart startet es von selbst wieder.</string>
     <string name="setup_screen_wifi">Um den Bildschirm deines Smartphones per WLAN anzusehen, verbinde es einmal per USB mit dem Mac und führe den Befehl aus, der beim Antippen kopiert wird.</string>
     <string name="banner_command_copied">Befehl kopiert: Füge ihn im Terminal auf deinem Mac ein</string>
 

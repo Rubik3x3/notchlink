@@ -103,3 +103,12 @@
 "Couldn't pair, check the code: %@" = "无法配对，请检查代码：%@";
 "Couldn't put the Mac to sleep" = "无法让 Mac 进入睡眠";
 "Turn on NotchLink in System Settings → Privacy & Security → Accessibility" = "在“系统设置 → 隐私与安全性 → 辅助功能”中打开 NotchLink";
+"Look for it again" = "重新查找";
+"Connecting…" = "正在连接…";
+"Not connected" = "未连接";
+"Not connected · seen %@" = "未连接 · 上次在线：%@";
+"Make it ring" = "让手机响铃";
+"Make It Ring" = "让手机响铃";
+"Reconnect %@" = "重新连接 %@";
+"Ringing…" = "正在响铃…";
+"Tap Stop on %@ when you find it" = "找到后在 %@ 上点按“停止”";

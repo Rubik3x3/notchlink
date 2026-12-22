@@ -90,6 +90,12 @@ public final class LocalSendClient: NSObject, URLSessionDelegate, @unchecked Sen
         return info
     }
 
+    /// Runs a NotchLink command on the phone, such as "ring". LocalSend phones answer 404, which throws.
+    public func command(_ name: String, to peer: Peer) async throws {
+        let (_, status) = try await post(peer, "notchlink", json: NotchLinkMessage(command: name), timeout: 5)
+        guard (200..<300).contains(status) else { throw SendError.http(status) }
+    }
+
     /// Sends files or text. `progress` receives 0 to 1. If the calling task is cancelled, /cancel is sent to the other side.
     public func send(_ files: [OutgoingFile], from me: DeviceInfo, to peer: Peer,
                      progress: @escaping @Sendable (Double) -> Void) async throws {

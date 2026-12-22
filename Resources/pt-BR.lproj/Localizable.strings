@@ -103,3 +103,12 @@
 "Couldn't pair, check the code: %@" = "Não foi possível parear. Confira o código: %@";
 "Couldn't put the Mac to sleep" = "Não foi possível colocar o Mac em repouso";
 "Turn on NotchLink in System Settings → Privacy & Security → Accessibility" = "Ative o NotchLink em Ajustes do Sistema → Privacidade e Segurança → Acessibilidade";
+"Look for it again" = "Procurar de novo";
+"Connecting…" = "Conectando…";
+"Not connected" = "Desconectado";
+"Not connected · seen %@" = "Desconectado · visto %@";
+"Make it ring" = "Fazer tocar";
+"Make It Ring" = "Fazer Tocar";
+"Reconnect %@" = "Reconectar %@";
+"Ringing…" = "Tocando…";
+"Tap Stop on %@ when you find it" = "Toque em Parar no %@ quando encontrá-lo";

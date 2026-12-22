@@ -62,6 +62,23 @@ enum PhoneTools {
         return process
     }
 
+    /// Asks the phone, over USB or wireless debugging, to start NotchLink in the background. For when the system closed
+    /// the app and it can't hear us over the network. Nothing opens on the phone's screen.
+    /// Returns false if adb isn't installed or can't reach a phone. Blocks: call off the main thread.
+    static func wake() -> Bool {
+        if serials().isEmpty {
+            // `connect` only succeeds with phones paired to this Mac.
+            for address in mdnsAddresses(service: "_adb-tls-connect._tcp") { _ = try? adb(["connect", address]) }
+        }
+        let reachable = serials()
+        // Phones without NotchLink ignore it.
+        for serial in reachable {
+            _ = try? adb(["-s", serial, "shell", "am", "broadcast", "-a", "ar.talarico.notchlink.WAKE",
+                          "-n", "ar.talarico.notchlink/.BootReceiver"])
+        }
+        return !reachable.isEmpty
+    }
+
     /// Pairs the Mac with the phone's wireless debugging using the 6-digit code shown by "Pair with code".
     /// Done once: the pairing survives a phone restart.
     static func pair(code: String) throws {
@@ -103,17 +120,20 @@ enum PhoneTools {
 
     /// Phone already connected over wireless debugging (adb sometimes connects by itself when it sees it via mDNS).
     private static func wirelessSerial(ip: String?) -> String? {
-        guard let list = try? adb(["devices"]) else { return nil }
-        return list.split(separator: "\n").compactMap { line -> String? in
+        serials().first { serial in
+            serial.contains("_adb-tls-connect") || ip.map { serial.hasPrefix("\($0):") } ?? false
+        }
+    }
+
+    /// Phones adb can talk to now, by cable or Wi-Fi.
+    private static func serials() -> [String] {
+        guard let list = try? adb(["devices"]) else { return [] }
+        return list.split(separator: "\n").compactMap { line in
             let parts = line.split(separator: "\t")
             guard parts.count == 2, parts[1] == "device" else { return nil }
-            let serial = String(parts[0])
             // Old `adb tcpip` connections (port 5555, unencrypted) don't count.
-            if serial.hasSuffix(":5555") { return nil }
-            let matchesIP = ip.map { serial.hasPrefix("\($0):") } ?? false
-            let isWireless = serial.contains("_adb-tls-connect") || matchesIP
-            return isWireless ? serial : nil
-        }.first
+            return parts[0].hasSuffix(":5555") ? nil : String(parts[0])
+        }
     }
 
     /// "ip:port" addresses of an adb service advertised over mDNS (only the phone with that IP if given), in adb's order.

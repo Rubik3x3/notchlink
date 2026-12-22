@@ -49,6 +49,7 @@ Envía archivos, carpetas y texto en ambos sentidos, muestra las notificaciones 
 **Celular y Mac juntos**
 
 - **Notificaciones en el notch.** Las notificaciones del celular aparecen en la Mac. Los códigos de verificación se copian al portapapeles de la Mac, listos para pegar.
+- **Encontrar el celular.** Un clic en el notch lo hace sonar a todo volumen, aunque esté en silencio, hasta que toques **Detener** en él.
 - **Batería.** El nivel de batería del celular se muestra en el notch, con una advertencia debajo del 20% y un ícono cuando lo conectas a la corriente.
 - **Pantalla y cámara del celular en la Mac.** Con un clic abres la pantalla del celular en una ventana que puedes usar con mouse y teclado, o su cámara frontal o trasera como una ventana tipo webcam. Funciona por USB o Wi-Fi, usando [scrcpy](https://github.com/Genymobile/scrcpy).
 - **Controla la Mac desde el celular.** El celular se convierte en un trackpad para Compartir pantalla de macOS: mueve el cursor entre pantallas, desplázate, haz clic derecho, cambia de escritorio y escribe. Si la Mac está suspendida, el celular la despierta con Wake-on-LAN.
@@ -127,7 +128,7 @@ La primera vez que controles la Mac, el celular pide tu usuario y contraseña de
 | Para… | Activa | Dónde |
 |---|---|---|
 | Recibir solicitudes de transferencia con la app cerrada | Notificaciones | Se pide en el primer inicio. En la app: Ajustes → Notificaciones de transferencias |
-| Recibir con la app cerrada | Batería: Sin restricciones | En la app: Ajustes → Recibir con la app cerrada. En Xiaomi, permite también el **inicio automático** |
+| Recibir con la app cerrada | Batería: Sin restricciones | En la app: Ajustes → Recibir con la app cerrada. En Xiaomi, también Ajustes → **Inicio automático** |
 | Ver las notificaciones del celular en la Mac | Acceso a notificaciones | En la app: la sección Mac → Notificaciones de la Mac |
 | Ver la pantalla del celular por Wi-Fi | Permiso `WRITE_SECURE_SETTINGS` | Una vez, desde la Mac con el celular conectado por USB (ver abajo) |
 
@@ -146,6 +147,7 @@ Después, vincula la Mac con el celular una vez: en el celular abre Opciones de 
 | Enviar archivos | Suéltalos sobre el notch (sobre un dispositivo para elegirlo), o Finder → Abrir con → NotchLink, o barra de menús → Enviar archivos… |
 | Enviar texto | Pasa el cursor sobre el notch → botón del portapapeles junto al celular |
 | Abrir archivos recibidos | Pasa el cursor sobre el notch: el estante muestra los archivos más recientes. Haz clic para abrir, arrastra para mover |
+| Encontrar el celular | Pasa el cursor sobre el notch → botón de campana |
 | Pantalla del celular | Pasa el cursor sobre el notch → botón de pantalla. Cámara: botón de cámara → frontal o trasera. En la ventana de la cámara, ⌘← y ⌘→ rotan la imagen |
 
 | Desde el celular | |
@@ -183,8 +185,11 @@ El cursor pasa a la siguiente pantalla cuando cruza el borde de la actual.
 
 ## Solución de problemas
 
+**La Mac muestra el celular como "Sin conexión".**
+Pasa el cursor sobre el notch y NotchLink lo busca de nuevo. Si el sistema del celular cerró la app, la Mac la reinicia por `adb` sin abrir nada en el celular; para eso hace falta `adb` (se instala con `scrcpy`) y el celular por USB o [vinculado por Wi-Fi](#en-el-celular). Sin `adb`, Android revisa cada 15 minutos y la reinicia. En Xiaomi, activa **Inicio automático** en los ajustes de la app para que vuelva enseguida.
+
 **La Mac dice "Abre NotchLink en tu celular" pero el celular está encendido.**
-Verifica que ambos estén en la misma Wi-Fi (o que la Mac esté en el punto de acceso del celular o con USB tethering). Asegúrate de que los dispositivos estén vinculados, o desactiva el modo privado en ambos por un momento. Algunos routers bloquean el multicast entre dispositivos ("AP isolation" o "client isolation"); desactívalo en el router.
+Este mensaje aparece hasta que los vincules. Verifica que ambos estén en la misma Wi-Fi (o que la Mac esté en el punto de acceso del celular o con USB tethering). Si ya estaban vinculados, desactiva el modo privado en ambos por un momento. Algunos routers bloquean el multicast entre dispositivos ("AP isolation" o "client isolation"); desactívalo en el router.
 
 **macOS nunca pidió acceso a la red local.**
 Abre Ajustes del Sistema → Privacidad y seguridad → Red local y activa NotchLink. Con firma ad hoc, cada recompilación cuenta como una app nueva, así que el interruptor puede reiniciarse.
@@ -193,7 +198,7 @@ Abre Ajustes del Sistema → Privacidad y seguridad → Red local y activa Notch
 La app oficial de LocalSend usa el mismo puerto. Ciérrala y vuelve a abrir NotchLink.
 
 **Las transferencias no llegan cuando la app del celular está cerrada.**
-Dale a NotchLink batería sin restricciones y, en Xiaomi, inicio automático. Algunos fabricantes cierran las apps en segundo plano de forma agresiva; [dontkillmyapp.com](https://dontkillmyapp.com) tiene instrucciones por marca.
+Dale a NotchLink batería sin restricciones y, en Xiaomi, inicio automático. Si tocaste **Desactivar** en su notificación, abre la app una vez para volver a encenderla. Algunos fabricantes cierran las apps en segundo plano de forma agresiva; [dontkillmyapp.com](https://dontkillmyapp.com) tiene instrucciones por marca.
 
 **La pantalla del celular no se abre por Wi-Fi.**
 Conecta el cable una vez y ejecuta el comando `adb shell pm grant` de arriba, luego vincula por Wi-Fi desde la barra de menús. La primera vez que scrcpy se conecta, el celular debe estar desbloqueado.
@@ -216,7 +221,7 @@ adb logcat | grep -i notchlink                                                  
 
 La app de Mac no tiene dependencias. La app de Android usa solo Jetpack Compose. El protocolo, el servidor HTTP y el cliente VNC están escritos desde cero, sin bibliotecas de red.
 
-El protocolo es LocalSend v2 con tres extensiones opcionales que los clientes de LocalSend ignoran: la batería del celular, la disposición de pantallas de la Mac y la dirección de hardware Wi-Fi (para Wake-on-LAN) en la información del dispositivo, y un endpoint `POST /api/localsend/v2/notchlink` para notificaciones y comandos remotos.
+El protocolo es LocalSend v2 con tres extensiones opcionales que los clientes de LocalSend ignoran: la batería del celular, la disposición de pantallas de la Mac y la dirección de hardware Wi-Fi (para Wake-on-LAN) en la información del dispositivo, y un endpoint `POST /api/localsend/v2/notchlink` para notificaciones y comandos.
 
 ## Contribuir
 

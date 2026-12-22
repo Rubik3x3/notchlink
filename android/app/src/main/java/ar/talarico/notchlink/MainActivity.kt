@@ -83,6 +83,12 @@ import androidx.compose.material.icons.rounded.VolumeOff
 import androidx.compose.material.icons.rounded.VolumeUp
 import androidx.compose.material3.Icon
 import org.json.JSONObject
+import android.view.HapticFeedbackConstants
+import androidx.compose.material.icons.rounded.RestartAlt
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalView
 import kotlin.concurrent.thread
 
 class MainActivity : ComponentActivity() {
@@ -104,6 +110,7 @@ class MainActivity : ComponentActivity() {
             notifications = getSystemService(NotificationManager::class.java).areNotificationsEnabled(),
             battery = getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(packageName),
             wirelessAdb = WirelessAdb.available(this),
+            autostart = Autostart.allowed(this),
         )
     }
 
@@ -245,6 +252,11 @@ private fun MainScreen() {
                     val appSettings = Uri.parse("package:${context.packageName}")
                     context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, appSettings))
                 }
+                if (Autostart.exists(context)) {
+                    SetupRow(stringResource(R.string.row_autostart), Icons.Rounded.RestartAlt, c.green, setup.autostart) {
+                        runCatching { context.startActivity(Autostart.settings()) }
+                    }
+                }
                 SetupRow(
                     stringResource(R.string.row_screen_wifi), Icons.Rounded.ScreenShare, c.blue, setup.wirelessAdb,
                     divider = false,
@@ -343,7 +355,9 @@ private fun MainScreen() {
 private fun MacSection(mac: Peer, online: Boolean, index: Int) {
     val c = LocalIos.current
     val context = LocalContext.current
+    val haptics = LocalHapticFeedback.current
     fun command(name: String) {
+        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
         if (!online) {
             NotchLink.banner = context.getString(R.string.mac_offline_banner, mac.info.alias)
             return
@@ -361,17 +375,22 @@ private fun MacSection(mac: Peer, online: Boolean, index: Int) {
             Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            // Icon and the command name the Mac understands.
+            // Icon, the command name the Mac understands, and what TalkBack reads.
             listOf(
-                Icons.Rounded.SkipPrevious to "previous", Icons.Rounded.PlayArrow to "playpause", Icons.Rounded.SkipNext to "next",
-                Icons.Rounded.VolumeDown to "volumedown", Icons.Rounded.VolumeOff to "mute", Icons.Rounded.VolumeUp to "volumeup",
-                Icons.Rounded.Lock to "lock", Icons.Rounded.Bedtime to "sleep",
-            ).forEach { (icon, name) ->
+                Triple(Icons.Rounded.SkipPrevious, "previous", R.string.remote_previous),
+                Triple(Icons.Rounded.PlayArrow, "playpause", R.string.remote_playpause),
+                Triple(Icons.Rounded.SkipNext, "next", R.string.remote_next),
+                Triple(Icons.Rounded.VolumeDown, "volumedown", R.string.remote_volume_down),
+                Triple(Icons.Rounded.VolumeOff, "mute", R.string.remote_mute),
+                Triple(Icons.Rounded.VolumeUp, "volumeup", R.string.remote_volume_up),
+                Triple(Icons.Rounded.Lock, "lock", R.string.remote_lock),
+                Triple(Icons.Rounded.Bedtime, "sleep", R.string.remote_sleep),
+            ).forEach { (icon, name, label) ->
                 Box(
                     Modifier.size(36.dp).clip(CircleShape).background(c.fill).pressable { command(name) },
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(icon, null, tint = if (online) c.blue else c.tertiary, modifier = Modifier.size(20.dp))
+                    Icon(icon, stringResource(label), tint = if (online) c.blue else c.tertiary, modifier = Modifier.size(20.dp))
                 }
             }
         }
@@ -397,6 +416,16 @@ private fun TransferCard(t: Transfer) {
         Phase.Failed -> c.red
         Phase.Done -> c.green
         else -> c.blue
+    }
+    // Feel the end of a transfer without looking: a firm tap when it's done, a double one if it failed.
+    val view = LocalView.current
+    LaunchedEffect(t.phase) {
+        if (android.os.Build.VERSION.SDK_INT < 30) return@LaunchedEffect
+        when (t.phase) {
+            Phase.Done -> view.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
+            Phase.Failed -> view.performHapticFeedback(HapticFeedbackConstants.REJECT)
+            else -> Unit
+        }
     }
     val header =
         if (t.sending) stringResource(R.string.transfer_sending_to, t.peerName)
@@ -461,6 +490,7 @@ private data class Setup(
     val notifications: Boolean = true,
     val battery: Boolean = true,
     val wirelessAdb: Boolean = true,
+    val autostart: Boolean = true,
 )
 
 private var setup by mutableStateOf(Setup())
@@ -470,6 +500,7 @@ private var setup by mutableStateOf(Setup())
 private fun setupFooter(): String? = listOfNotNull(
     stringResource(R.string.setup_notifications).takeIf { !setup.notifications },
     stringResource(R.string.setup_battery).takeIf { !setup.battery },
+    stringResource(R.string.setup_autostart).takeIf { !setup.autostart },
     stringResource(R.string.setup_screen_wifi).takeIf { !setup.wirelessAdb },
 ).joinToString("\n\n").ifEmpty { null }
 

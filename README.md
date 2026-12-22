@@ -53,6 +53,7 @@ It sends files, folders and text both ways, shows your phone's notifications and
 - **Phone screen and camera on the Mac.** One click opens the phone's screen in a window you can use with mouse and keyboard, or its front or back camera as a webcam-style window. Works over USB or Wi-Fi, using [scrcpy](https://github.com/Genymobile/scrcpy).
 - **Control the Mac from the phone.** The phone becomes a trackpad for macOS Screen Sharing: move between displays, scroll, right-click, switch Spaces and type. If the Mac is asleep, the phone wakes it up with Wake-on-LAN.
 - **Remote.** Play/pause, next, previous, volume, mute, lock and sleep, without opening the screen.
+- **Find the phone.** One click in the notch makes it ring at full volume, even on silent, until you tap **Stop** on it.
 - **Quick Settings tiles.** *Send clipboard* and *Control Mac*, one tap from anywhere on Android.
 
 ## Install
@@ -127,7 +128,7 @@ The first time you control the Mac, the phone asks for your Mac user name and pa
 | To… | Turn on | Where |
 |---|---|---|
 | Get transfer requests with the app closed | Notifications | Asked on first launch. In the app: Settings → Transfer notifications |
-| Receive with the app closed | Unrestricted battery | In the app: Settings → Receive when app is closed. On Xiaomi, also allow **Autostart** |
+| Receive with the app closed | Unrestricted battery | In the app: Settings → Receive when app is closed. On Xiaomi, also Settings → **Autostart** |
 | See phone notifications on the Mac | Notification access | In the app: the Mac section → Notifications on Mac |
 | See the phone's screen over Wi-Fi | `WRITE_SECURE_SETTINGS` permission | Once, from the Mac with the phone on USB (see below) |
 
@@ -146,6 +147,7 @@ Then pair the Mac with the phone once: on the phone open Developer options → W
 | Send files | Drop them on the notch (over a device to pick it), or Finder → Open With → NotchLink, or menu bar → Send Files… |
 | Send text | Hover the notch → clipboard button next to the phone |
 | Open received files | Hover the notch: the shelf shows the latest files. Click to open, drag to move |
+| Find the phone | Hover the notch → bell button |
 | Phone screen | Hover the notch → screen button. Camera: camera button → front or back. In the camera window, ⌘← and ⌘→ rotate the image |
 
 | From the phone | |
@@ -183,8 +185,11 @@ Found a vulnerability? Please report it privately through [GitHub security advis
 
 ## Troubleshooting
 
+**The Mac shows the phone as "Not connected".**
+Hover the notch and NotchLink looks for it again. If the phone's system closed the app, the Mac restarts it through `adb` without opening anything on the phone; that needs `adb` (installed with `scrcpy`) and the phone on USB or [paired over Wi-Fi](#on-the-phone). Without `adb`, Android checks every 15 minutes and restarts it. On Xiaomi, turn on **Autostart** in the app's settings so it comes back right away.
+
 **The Mac says "Open NotchLink on your phone" but the phone is on.**
-Check that both are on the same Wi-Fi (or that the Mac is on the phone's hotspot or USB tethering). Make sure the devices are paired, or turn off private mode on both for a moment. Some routers block multicast between devices ("AP isolation" or "client isolation"); turn it off in the router.
+You see this until the two are paired. Check that both are on the same Wi-Fi (or that the Mac is on the phone's hotspot or USB tethering). If they were paired before, turn off private mode on both for a moment. Some routers block multicast between devices ("AP isolation" or "client isolation"); turn it off in the router.
 
 **macOS never asked for Local Network access.**
 Open System Settings → Privacy & Security → Local Network and turn NotchLink on. With an ad hoc signature every rebuild counts as a new app, so the switch can reset.
@@ -193,7 +198,7 @@ Open System Settings → Privacy & Security → Local Network and turn NotchLink
 The official LocalSend app uses the same port. Quit it, then reopen NotchLink.
 
 **Transfers don't arrive when the phone app is closed.**
-Give NotchLink unrestricted battery and, on Xiaomi, Autostart. Some vendors kill background apps aggressively; [dontkillmyapp.com](https://dontkillmyapp.com) has instructions per brand.
+Give NotchLink unrestricted battery and, on Xiaomi, Autostart. If you tapped **Turn off** in its notification, open the app once to turn it back on. Some vendors kill background apps aggressively; [dontkillmyapp.com](https://dontkillmyapp.com) has instructions per brand.
 
 **The phone screen doesn't open over Wi-Fi.**
 Plug in the cable once and run the `adb shell pm grant` command above, then pair over Wi-Fi from the menu bar. The phone must be unlocked the first time scrcpy connects.
@@ -216,7 +221,7 @@ adb logcat | grep -i notchlink                                                  
 
 The Mac app has no dependencies. The Android app uses only Jetpack Compose. The protocol, the HTTP server and the VNC client are written from scratch, without networking libraries.
 
-The protocol is LocalSend v2 with three optional extensions that LocalSend clients ignore: the phone's battery, the Mac's display layout and Wi-Fi hardware address (for Wake-on-LAN) in the device info, and a `POST /api/localsend/v2/notchlink` endpoint for notifications and remote commands.
+The protocol is LocalSend v2 with three optional extensions that LocalSend clients ignore: the phone's battery, the Mac's display layout and Wi-Fi hardware address (for Wake-on-LAN) in the device info, and a `POST /api/localsend/v2/notchlink` endpoint for notifications and commands.
 
 ## Contributing
 

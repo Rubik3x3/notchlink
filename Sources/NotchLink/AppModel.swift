@@ -75,6 +75,7 @@ final class AppModel {
     /// The mouse is over the island (set by IslandPanel).
     var hovering = false {
         didSet {
+            if hovering, !oldValue { reconnect() }
             // Notices don't auto-dismiss while hovered; they close as soon as the mouse leaves.
             guard oldValue, !hovering else { return }
             switch island {
@@ -108,6 +109,9 @@ final class AppModel {
     private let discovery = MulticastDiscovery()
     private let network = NWPathMonitor()
     private var lastSeen: [String: Date] = [:]
+    /// Direct calls in a row each device failed to answer (see `checkPeers`).
+    private var misses: [String: Int] = [:]
+    private var lastWake = Date.distantPast
     private var decision: CheckedContinuation<Bool, Never>?
     private var sendTask: Task<Void, Never>?
     private var dismissTask: Task<Void, Never>?
@@ -203,8 +207,7 @@ final class AppModel {
         Task { [weak self] in
             while let self {
                 self.announce()
-                self.probeLastPhone()
-                self.dropStalePeers()
+                await self.checkPeers()
                 await self.checkSetup()
                 try? await Task.sleep(for: .seconds(20))
             }
@@ -213,10 +216,7 @@ final class AppModel {
         // only 20 s later. Announcing as soon as a network appears cuts that down to the connection time.
         network.pathUpdateHandler = { [weak self] path in
             guard path.status == .satisfied else { return }
-            Task { @MainActor in
-                self?.announce()
-                self?.probeLastPhone()
-            }
+            Task { @MainActor in self?.reconnect() }
         }
         network.start(queue: .main)
         Task { [weak self] in
@@ -279,6 +279,7 @@ final class AppModel {
         // In private mode the announcement has no name or battery: the real data arrives over HTTPS on /register.
         if privateMode, let index = peers.firstIndex(where: { $0.id == peer.id }) {
             lastSeen[peer.id] = .now
+            misses[peer.id] = nil
             peers[index].ip = ip
         } else if !privateMode {
             seen(peer)
@@ -298,28 +299,63 @@ final class AppModel {
         }
     }
 
-    /// Asks the last known phone directly over HTTPS, at its last IP, if it hasn't shown up yet.
-    /// In the background the phone doesn't hear our announcements and only announces every 60 s; without this,
-    /// after boot the island says "Open NotchLink on your phone" for up to a minute even though the phone is ready.
-    private func probeLastPhone() {
-        guard let saved = UserDefaults.standard.dictionary(forKey: "lastPhone"),
-              let ip = saved["ip"] as? String, let data = saved["info"] as? Data,
-              let info = try? JSONDecoder().decode(DeviceInfo.self, from: data),
-              !peers.contains(where: { $0.id == info.fingerprint }), let client else { return }
-        let me = self.me
+    /// The last phone seen, kept across launches: where to look for it, and what to show while it is offline.
+    private(set) var lastPhone = SavedPhone.load() {
+        didSet { lastPhone?.save() }
+    }
+
+    /// The last phone, if it isn't connected now and is still a trusted device.
+    var missingPhone: SavedPhone? {
+        guard let lastPhone, phone == nil, trusted.contains(lastPhone.peer.id) else { return nil }
+        return lastPhone
+    }
+    /// A search for `missingPhone` is in progress.
+    private(set) var reconnecting = false
+
+    /// Calls `peer` directly over HTTPS. true if it answered, in which case its details are now up to date.
+    /// Unlike multicast, this reaches a phone in the background: it doesn't listen for announcements there.
+    private func call(_ peer: Peer) async -> Bool {
+        guard let client, let full = try? await client.register(me, with: peer) else { return false }
+        seen(Peer(info: full, ip: peer.ip))
+        return true
+    }
+
+    /// Looks for the last phone: announces, calls it at its last address and, if the app was closed by the system,
+    /// asks adb to start it. Runs when the island opens or a network appears; does nothing if the phone is connected.
+    func reconnect() {
+        announce()
+        guard let missing = missingPhone, !reconnecting else { return }
+        reconnecting = true
         Task {
-            // If its IP changed or it's offline this fails, and we wait for its announcement as before.
-            guard let full = try? await client.register(me, with: Peer(info: info, ip: ip)) else { return }
-            seen(Peer(info: full, ip: ip))
+            defer { reconnecting = false }
+            if await call(missing.peer) { return }
+            // Starting adb is costly: at most once a minute.
+            guard Date.now.timeIntervalSince(lastWake) > 60 else { return }
+            lastWake = .now
+            guard await Task.detached(operation: { PhoneTools.wake() }).value else { return }
+            // The app greets this Mac as soon as it starts; keep the search visible meanwhile.
+            for _ in 0..<10 where missingPhone != nil { try? await Task.sleep(for: .milliseconds(500)) }
         }
+    }
+
+    /// Keeps the list honest. With its screen off the phone's timers freeze, so silence doesn't mean it left: call it,
+    /// and only drop it after three calls in a row without an answer.
+    private func checkPeers() async {
+        for peer in peers where Date.now.timeIntervalSince(lastSeen[peer.id] ?? .distantPast) > 60 {
+            if await call(peer) { continue }
+            misses[peer.id, default: 0] += 1
+            guard misses[peer.id, default: 0] >= 3 else { continue }
+            peers.removeAll { $0.id == peer.id }
+            if peer.isMobile { reconnect() }
+        }
+        if let missing = missingPhone, !reconnecting { _ = await call(missing.peer) }
     }
 
     private func seen(_ peer: Peer) {
         guard peer.id != identity?.fingerprint else { return }
         lastSeen[peer.id] = .now
-        if peer.isMobile, let data = try? JSONEncoder().encode(peer.info) {
-            UserDefaults.standard.set(["ip": peer.ip, "info": data], forKey: "lastPhone")
-        }
+        misses[peer.id] = nil
+        if peer.isMobile { lastPhone = SavedPhone(peer: peer, seen: .now) }
         if let index = peers.firstIndex(where: { $0.id == peer.id }) {
             batteryPulse(old: peers[index], new: peer)
             peers[index] = peer
@@ -382,6 +418,20 @@ final class AppModel {
         let icon = notification.code == nil ? "bell.fill" : "key.fill"
         let title = notification.title.isEmpty ? notification.app : "\(notification.app) · \(notification.title)"
         show(.notice(icon: icon, title: title, detail: detail))
+    }
+
+    /// Makes the phone ring at full volume, even on silent, until someone stops it there.
+    func ring(_ peer: Peer) {
+        guard let client else { return }
+        Task {
+            do {
+                try await client.command("ring", to: peer)
+                show(.notice(icon: "bell.and.waves.left.and.right.fill", title: String(localized: "Ringing…"),
+                             detail: String(localized: "Tap Stop on \(peer.info.alias) when you find it")))
+            } catch {
+                show(.failure(String(localized: "\(peer.info.alias) didn't respond")))
+            }
+        }
     }
 
     // MARK: Screen Sharing (VNC)
@@ -529,11 +579,6 @@ final class AppModel {
                 await MainActor.run { self.show(.failure(error.localizedDescription)) }
             }
         }
-    }
-
-    private func dropStalePeers() {
-        // In the background the phone announces every 60 s to save battery: drop it after ~2 missed announcements.
-        peers.removeAll { Date.now.timeIntervalSince(lastSeen[$0.id] ?? .distantPast) > 150 }
     }
 
     // MARK: Sending
@@ -739,5 +784,23 @@ final class AppModel {
     func reveal(_ urls: [URL]) {
         NSWorkspace.shared.activateFileViewerSelecting(urls)
         show(.idle)
+    }
+}
+
+/// A phone remembered in the user defaults, with when it last answered.
+struct SavedPhone {
+    var peer: Peer
+    var seen: Date
+
+    static func load() -> SavedPhone? {
+        guard let saved = UserDefaults.standard.dictionary(forKey: "lastPhone"),
+              let ip = saved["ip"] as? String, let data = saved["info"] as? Data,
+              let info = try? JSONDecoder().decode(DeviceInfo.self, from: data) else { return nil }
+        return SavedPhone(peer: Peer(info: info, ip: ip), seen: saved["seen"] as? Date ?? .distantPast)
+    }
+
+    func save() {
+        guard let data = try? JSONEncoder().encode(peer.info) else { return }
+        UserDefaults.standard.set(["ip": peer.ip, "info": data, "seen": seen], forKey: "lastPhone")
     }
 }

@@ -109,7 +109,9 @@ private struct MenuContent: View {
 
     var body: some View {
         Section("Devices") {
-            if model.peers.isEmpty {
+            if let missing = model.missingPhone {
+                Button("Reconnect \(missing.peer.info.alias)") { model.reconnect() }
+            } else if model.peers.isEmpty {
                 Text("None: open NotchLink on your phone")
             }
             ForEach(model.peers) { peer in
@@ -118,6 +120,7 @@ private struct MenuContent: View {
                     Button("Send Clipboard") { model.sendClipboard(to: peer) }
                     if peer.isMobile {
                         Divider()
+                        Button("Make It Ring") { model.ring(peer) }
                         Button("View Screen") { model.mirror(peer) }
                         Button("Front Camera") { model.mirror(peer, camera: "front") }
                         Button("Rear Camera") { model.mirror(peer, camera: "back") }
@@ -172,7 +175,7 @@ private struct MenuContent: View {
         Button("Open Downloads") {
             NSWorkspace.shared.open(FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask)[0])
         }
-        Button("Find Devices") { model.announce() }
+        Button("Find Devices") { model.reconnect() }
         Toggle("Open at Login", isOn: Binding(
             get: { SMAppService.mainApp.status == .enabled },
             set: { on in

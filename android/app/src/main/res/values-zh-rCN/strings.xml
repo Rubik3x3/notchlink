@@ -56,10 +56,12 @@
     <string name="notification_received_from">已从 %1$s 接收</string>
     <string name="notification_received_partial">部分接收</string>
     <string name="notification_wants_to_share">%1$s 想要分享</string>
+    <string name="notification_ringing">你的 Mac 正在寻找这部手机</string>
     <string name="action_turn_off">关闭</string>
     <string name="action_decline">拒绝</string>
     <string name="action_always">始终</string>
     <string name="action_accept">接受</string>
+    <string name="action_stop_ringing">停止</string>
 
     <!-- Main screen -->
     <string name="section_nearby">附近</string>
@@ -83,17 +85,27 @@
     <string name="mac_offline_footer">不在网络中：“控制”将尝试唤醒它。</string>
     <string name="row_control">控制</string>
     <string name="row_mac_notifications">Mac 上的通知</string>
+    <string name="remote_previous">上一首</string>
+    <string name="remote_playpause">播放或暂停</string>
+    <string name="remote_next">下一首</string>
+    <string name="remote_volume_down">降低音量</string>
+    <string name="remote_mute">静音</string>
+    <string name="remote_volume_up">提高音量</string>
+    <string name="remote_lock">锁定 Mac</string>
+    <string name="remote_sleep">让 Mac 睡眠</string>
 
     <!-- Settings -->
     <string name="section_settings">设置</string>
     <string name="row_name">名称</string>
     <string name="row_transfer_alerts">传输通知</string>
     <string name="row_background_receive">应用关闭时接收</string>
+    <string name="row_autostart">自启动</string>
     <string name="row_screen_wifi">通过 Wi-Fi 查看屏幕</string>
     <string name="setup_on">开</string>
     <string name="setup_turn_on">开启</string>
     <string name="setup_notifications">没有通知权限，应用关闭时将无法看到传入请求。</string>
     <string name="setup_battery">要在应用关闭时接收，请将“电池”设为“无限制”，并在小米设备上允许自启动。</string>
+    <string name="setup_autostart">手机会关闭 NotchLink 以释放内存。开启自启动后，它会自动恢复。</string>
     <string name="setup_screen_wifi">要通过 Wi-Fi 查看手机屏幕，请先用 USB 将手机连接到 Mac 一次，然后运行点按时复制的命令。</string>
     <string name="banner_command_copied">已复制命令：请在 Mac 的“终端”中粘贴运行</string>
 

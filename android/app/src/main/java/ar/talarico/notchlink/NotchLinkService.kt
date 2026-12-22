@@ -1,6 +1,6 @@
 // Foreground service that keeps the phone visible and ready to receive even when the app is closed: it runs the
 // server and discovery, and posts the notifications (incoming request with Accept/Decline, progress, received).
-// Started by MainActivity and ShareActivity.
+// Started by MainActivity and ShareActivity, and brought back by KeepAlive if the system kills it.
 package ar.talarico.notchlink
 
 import android.app.DownloadManager
@@ -28,6 +28,7 @@ class NotchLinkService : Service(), Server.Listener {
     private val handler = Handler(Looper.getMainLooper())
     private lateinit var server: Server
     private lateinit var discovery: Discovery
+    private val ringer by lazy { Ringer(this) { notifications.cancel(ID_RING) } }
     private val notifications by lazy { getSystemService(NotificationManager::class.java) }
 
     private val announceLoop = object : Runnable {
@@ -42,7 +43,7 @@ class NotchLinkService : Service(), Server.Listener {
 
     /** On plug/unplug, announce right away so the Mac shows the charge state without waiting for the next announcement. */
     private val power = object : BroadcastReceiver() {
-        override fun onReceive(context: Context, intent: Intent) = discovery.announce(NotchLink.me(announce = true))
+        override fun onReceive(context: Context, intent: Intent) = greet()
     }
 
     /**
@@ -50,7 +51,20 @@ class NotchLinkService : Service(), Server.Listener {
      * goes out before connecting and the next one a minute later, so the Mac took up to a minute to see the phone.
      */
     private val networkUp = object : ConnectivityManager.NetworkCallback() {
-        override fun onAvailable(network: Network) = discovery.announce(NotchLink.me(announce = true))
+        override fun onAvailable(network: Network) = greet()
+    }
+
+    /**
+     * Announces the phone and also registers directly with the last Mac at its last address. The direct call works on
+     * routers that block multicast, and tells the Mac our new address if it changed.
+     */
+    private fun greet() {
+        discovery.announce(NotchLink.me(announce = true))
+        val mac = NotchLink.mac()?.takeIf { NotchLink.allowed(it.id) } ?: return
+        // If the Mac isn't there this fails, and its announcement will find us later.
+        thread(name = "notchlink-greet") {
+            runCatching { NotchLink.seen(Peer(Client.register(NotchLink.me(), mac), mac.ip)) }
+        }
     }
 
     override fun onCreate() {
@@ -58,6 +72,8 @@ class NotchLinkService : Service(), Server.Listener {
         NotchLink.init(this)
         createChannels()
         startForeground(ID_VISIBLE, visibleNotification(), ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE)
+        NotchLink.turnedOff = false
+        KeepAlive.schedule(this)
         server = Server(this, this)
         discovery = Discovery(this) { info, ip -> onAnnouncement(info, ip) }
         val powerEvents = IntentFilter(Intent.ACTION_POWER_CONNECTED)
@@ -82,6 +98,7 @@ class NotchLinkService : Service(), Server.Listener {
                 // Search immediately on open.
                 handler.removeCallbacks(announceLoop)
                 handler.post(announceLoop)
+                greet()
             }
         }
         discovery.listen(NotchLink.foreground)
@@ -93,15 +110,19 @@ class NotchLinkService : Service(), Server.Listener {
             ACTION_ALWAYS -> NotchLink.decide(true, always = true)
             ACTION_DECLINE -> NotchLink.decide(false)
             ACTION_STOP -> {
+                NotchLink.turnedOff = true
+                KeepAlive.cancel(this)
                 stopSelf()
                 return START_NOT_STICKY
             }
-            ACTION_ANNOUNCE -> discovery.announce(NotchLink.me(announce = true))
+            ACTION_ANNOUNCE -> greet()
+            ACTION_STOP_RINGING -> ringer.stop()
         }
         return START_STICKY
     }
 
     override fun onDestroy() {
+        ringer.stop()
         WirelessAdb.set(this, false)
         unregisterReceiver(power)
         runCatching { getSystemService(ConnectivityManager::class.java).unregisterNetworkCallback(networkUp) }  // throws if onCreate never got to register it
@@ -145,6 +166,19 @@ class NotchLinkService : Service(), Server.Listener {
             .setStyle(Notification.BigTextStyle().bigText(text))
             .setAutoCancel(true)
             .build())
+    }
+
+    /** Trusted devices only: with private mode off anyone on the network can reach the server. */
+    override fun command(name: String, fingerprint: String): Boolean {
+        if (name != "ring" || fingerprint !in NotchLink.trusted) return false
+        handler.post { ringer.start() }
+        post(ID_RING, base(CHANNEL_REQUESTS)
+            .setContentTitle(getString(R.string.notification_ringing))
+            .setCategory(Notification.CATEGORY_ALARM)
+            .setOngoing(true)
+            .addAction(action(getString(R.string.action_stop_ringing), ACTION_STOP_RINGING, 14))
+            .build())
+        return true
     }
 
     override fun progress(received: Long, total: Long, from: Peer) {
@@ -251,11 +285,13 @@ class NotchLinkService : Service(), Server.Listener {
         private const val ID_REQUEST = 2
         private const val ID_PROGRESS = 3
         private const val ID_RESULT = 4
+        private const val ID_RING = 5
         const val ACTION_ACCEPT = "accept"
         const val ACTION_ALWAYS = "always"
         const val ACTION_DECLINE = "decline"
         const val ACTION_STOP = "stop"
         const val ACTION_ANNOUNCE = "announce"
+        const val ACTION_STOP_RINGING = "stop-ringing"
 
         /** Starts the service (or asks it to announce again if it is already running). */
         fun start(context: Context, action: String? = null) {

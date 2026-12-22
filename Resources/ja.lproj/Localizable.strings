@@ -103,3 +103,12 @@
 "Couldn't pair, check the code: %@" = "ペア設定できませんでした。コードを確認してください: %@";
 "Couldn't put the Mac to sleep" = "Mac をスリープできませんでした";
 "Turn on NotchLink in System Settings → Privacy & Security → Accessibility" = "システム設定 → プライバシーとセキュリティ → アクセシビリティで NotchLink をオンにしてください";
+"Look for it again" = "もう一度探す";
+"Connecting…" = "接続中…";
+"Not connected" = "未接続";
+"Not connected · seen %@" = "未接続 · 最終確認: %@";
+"Make it ring" = "音を鳴らす";
+"Make It Ring" = "音を鳴らす";
+"Reconnect %@" = "%@ に再接続";
+"Ringing…" = "鳴らしています…";
+"Tap Stop on %@ when you find it" = "見つけたら %@ で「停止」をタップしてください";

@@ -60,10 +60,12 @@
     <string name="notification_received_from">Reçu de %1$s</string>
     <string name="notification_received_partial">Partiellement reçu</string>
     <string name="notification_wants_to_share">%1$s veut partager</string>
+    <string name="notification_ringing">Votre Mac cherche ce téléphone</string>
     <string name="action_turn_off">Désactiver</string>
     <string name="action_decline">Refuser</string>
     <string name="action_always">Toujours</string>
     <string name="action_accept">Accepter</string>
+    <string name="action_stop_ringing">Arrêter</string>
 
     <!-- Écran principal -->
     <string name="section_nearby">À proximité</string>
@@ -87,17 +89,27 @@
     <string name="mac_offline_footer">Hors réseau : « Contrôler » tentera de le réveiller.</string>
     <string name="row_control">Contrôler</string>
     <string name="row_mac_notifications">Notifications du Mac</string>
+    <string name="remote_previous">Précédent</string>
+    <string name="remote_playpause">Lecture ou pause</string>
+    <string name="remote_next">Suivant</string>
+    <string name="remote_volume_down">Baisser le volume</string>
+    <string name="remote_mute">Couper le son</string>
+    <string name="remote_volume_up">Augmenter le volume</string>
+    <string name="remote_lock">Verrouiller le Mac</string>
+    <string name="remote_sleep">Suspendre le Mac</string>
 
     <!-- Réglages -->
     <string name="section_settings">Réglages</string>
     <string name="row_name">Nom</string>
     <string name="row_transfer_alerts">Notifications de transfert</string>
     <string name="row_background_receive">Recevoir quand l\'app est fermée</string>
+    <string name="row_autostart">Démarrage automatique</string>
     <string name="row_screen_wifi">Écran par Wi-Fi</string>
     <string name="setup_on">Activé</string>
     <string name="setup_turn_on">Activer</string>
     <string name="setup_notifications">Sans notifications, vous ne verrez pas les demandes reçues quand l\'app est fermée.</string>
     <string name="setup_battery">Pour recevoir quand l\'app est fermée, réglez Batterie sur « Sans restriction » et, sur Xiaomi, autorisez le démarrage automatique.</string>
+    <string name="setup_autostart">Le téléphone ferme NotchLink pour libérer de la mémoire. Avec le démarrage automatique, il se relance tout seul.</string>
     <string name="setup_screen_wifi">Pour afficher l\'écran de votre téléphone par Wi-Fi, branchez-le une fois en USB à votre Mac et lancez la commande copiée lorsque vous touchez.</string>
     <string name="banner_command_copied">Commande copiée : collez-la dans Terminal sur votre Mac</string>
 

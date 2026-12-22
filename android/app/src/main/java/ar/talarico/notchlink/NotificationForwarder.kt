@@ -20,6 +20,9 @@ class NotificationForwarder : NotificationListenerService() {
         override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, String>?) = size > 50
     }
 
+    /** Android binds this service again after killing the app, which makes it a chance to restart the main one. */
+    override fun onListenerConnected() = KeepAlive.revive(this)
+
     override fun onNotificationPosted(sbn: StatusBarNotification) {
         val notif = sbn.notification
         if (sbn.packageName == packageName || sbn.isOngoing || !sbn.isClearable) return

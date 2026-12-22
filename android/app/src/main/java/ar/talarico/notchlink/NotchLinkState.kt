@@ -75,6 +75,10 @@ object NotchLink {
         private set
     var alias by mutableStateOf("")
         private set
+    /** The user tapped "Turn off" in the notification: nothing restarts the service until the app opens or a reboot. */
+    var turnedOff: Boolean
+        get() = prefs.getBoolean("turnedOff", false)
+        set(value) = prefs.edit().putBoolean("turnedOff", value).apply()
     /** A NotchLink screen is visible. NotchLinkService adjusts how much it announces and listens based on this. */
     var foreground = false
         private set

@@ -11,6 +11,7 @@ struct IslandView: View {
     /// Reports the island size to the window, so clicks outside it pass through.
     let onSize: (CGSize) -> Void
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var chipFrames: [String: CGRect] = [:]
     @State private var dropTarget: String?
     /// Measured height of the open content, so the island grows exactly as much as needed and nothing is clipped.
@@ -57,7 +58,7 @@ struct IslandView: View {
 
     /// Changes when the shape or state changes (not on every progress update): that is what gets animated.
     private var layoutKey: String {
-        "\(mode)-\(model.island.kind)-\(model.recent.isEmpty)-\(model.peers.count)-\(model.dragging)"
+        "\(mode)-\(model.island.kind)-\(model.recent.isEmpty)-\(model.peers.count)-\(model.missingPhone == nil)-\(model.dragging)"
     }
 
     var body: some View {
@@ -88,7 +89,10 @@ struct IslandView: View {
         .coordinateSpace(name: "island")
         .onDrop(of: [.fileURL], delegate: IslandDrop(model: model, chipFrames: chipFrames, target: $dropTarget))
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .animation(.spring(response: 0.34, dampingFraction: 0.78), value: layoutKey)
+        .animation(reduceMotion ? .easeOut(duration: 0.15) : .spring(response: 0.34, dampingFraction: 0.78),
+                   value: layoutKey)
+        // A tap on the trackpad when a dragged file reaches a device.
+        .sensoryFeedback(.alignment, trigger: dropTarget) { $1 != nil }
         .foregroundStyle(.white)
         .environment(\.colorScheme, .dark)
         .onChange(of: frameSize, initial: true) { onSize(frameSize) }
@@ -204,7 +208,10 @@ struct IslandView: View {
     /// With `staged` (files already chosen) tapping a row sends them.
     private func devices(staged: [URL]?) -> some View {
         VStack(spacing: 10) {
-            if model.peers.isEmpty {
+            if let missing = model.missingPhone, model.peers.isEmpty || (staged == nil && !model.dragging) {
+                missingRow(missing)
+            }
+            if model.peers.isEmpty, model.missingPhone == nil {
                 VStack(spacing: 5) {
                     ProgressView().controlSize(.small).padding(.bottom, 2)
                     Text("Open NotchLink on your phone").font(.system(size: 13, weight: .semibold))
@@ -212,7 +219,7 @@ struct IslandView: View {
                         .font(.system(size: 11)).foregroundStyle(.white.opacity(0.5))
                 }
                 .padding(.vertical, 14)
-            } else {
+            } else if !model.peers.isEmpty {
                 if staged != nil || model.dragging {
                     Text(dropHint(staged))
                         .font(.system(size: 11, weight: .medium)).foregroundStyle(.white.opacity(0.55))
@@ -228,6 +235,39 @@ struct IslandView: View {
             }
         }
         .onPreferenceChange(ChipFrames.self) { chipFrames = $0 }
+    }
+
+    /// The known phone while it is offline: when it was last seen, or that we're looking for it right now.
+    private func missingRow(_ saved: SavedPhone) -> some View {
+        HStack(spacing: 11) {
+            Image(systemName: saved.peer.symbol)
+                .font(.system(size: 17, weight: .medium))
+                .symbolEffect(.pulse, isActive: model.reconnecting && !reduceMotion)
+                .frame(width: 40, height: 40)
+                .background(Circle().fill(.white.opacity(0.08)))
+            VStack(alignment: .leading, spacing: 3) {
+                Text(saved.peer.info.alias).font(.system(size: 13, weight: .semibold)).lineLimit(1)
+                Text(missingDetail(saved))
+                    .font(.system(size: 11)).foregroundStyle(.white.opacity(0.55))
+                    .contentTransition(.opacity)
+            }
+            Spacer(minLength: 8)
+            RoundAction(icon: "arrow.clockwise", help: "Look for it again") { model.reconnect() }
+                .opacity(model.reconnecting ? 0 : 1)
+        }
+        .foregroundStyle(.white.opacity(0.75))
+        .padding(.horizontal, 10)
+        .padding(.vertical, 8)
+        .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(.white.opacity(0.04)))
+        .animation(.easeInOut(duration: 0.2), value: model.reconnecting)
+    }
+
+    private func missingDetail(_ saved: SavedPhone) -> String {
+        if model.reconnecting { return String(localized: "Connecting…") }
+        // Phones saved by version 1.0 have no date.
+        guard saved.seen > .distantPast else { return String(localized: "Not connected") }
+        let ago = saved.seen.formatted(.relative(presentation: .named))
+        return String(localized: "Not connected · seen \(ago)")
     }
 
     private func dropHint(_ staged: [URL]?) -> String {
@@ -259,7 +299,9 @@ struct IslandView: View {
                             Text(isCharging ? String(localized: "\(level)% · charging") : "\(level)%")
                                 .font(.system(size: 11).monospacedDigit())
                                 .foregroundStyle(.white.opacity(0.55))
+                                .contentTransition(.numericText(value: Double(level)))
                         }
+                        .animation(.snappy, value: level)
                     } else {
                         Text(peer.info.deviceModel ?? "")
                             .font(.system(size: 11))
@@ -286,6 +328,7 @@ struct IslandView: View {
                         model.sendClipboard(to: peer)
                     }
                     if peer.isMobile {
+                        RoundAction(icon: "bell.fill", help: "Make it ring") { model.ring(peer) }
                         RoundAction(icon: "rectangle.on.rectangle", help: "View and control the screen (USB or Wi-Fi)") {
                             model.mirror(peer)
                         }
@@ -297,6 +340,7 @@ struct IslandView: View {
                         }
                         .menuStyle(.button).menuIndicator(.hidden).buttonStyle(.plain).fixedSize()
                         .help("View the camera in a window")
+                        .accessibilityLabel(Text("View the camera in a window"))
                     }
                 }
             }
@@ -414,10 +458,7 @@ struct IslandView: View {
                     .onDrag { NSItemProvider(contentsOf: first) ?? NSItemProvider() }
                     .onTapGesture { model.open(first) }
             } else {
-                Image(systemName: "checkmark.circle.fill")
-                    .font(.system(size: 26))
-                    .foregroundStyle(.green)
-                    .symbolEffect(.bounce, value: title)
+                DoneMark()
             }
         } actions: {
             if !files.isEmpty {
@@ -497,7 +538,7 @@ struct NotchShape: Shape {
 // MARK: Components
 
 extension Peer {
-    var symbol: String { isMobile ? "iphone.gen3" : "laptopcomputer" }
+    var symbol: String { isMobile ? "smartphone" : "laptopcomputer" }
 }
 
 private extension AppModel.Transfer {
@@ -518,13 +559,29 @@ private extension AppModel.Transfer {
 
 /// Pulsing red dot while something is live: phone screen or camera open, or someone viewing this Mac.
 private struct LiveDot: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var on = false
 
     var body: some View {
         Circle().fill(.red).frame(width: 7, height: 7)
             .shadow(color: .red, radius: on ? 5 : 1)
             .opacity(on ? 1 : 0.55)
-            .onAppear { withAnimation(.easeInOut(duration: 0.9).repeatForever()) { on = true } }
+            .onAppear {
+                withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.9).repeatForever()) { on = true }
+            }
+    }
+}
+
+/// Green check that bounces once when it appears.
+private struct DoneMark: View {
+    @State private var shown = false
+
+    var body: some View {
+        Image(systemName: "checkmark.circle.fill")
+            .font(.system(size: 26))
+            .foregroundStyle(.green)
+            .symbolEffect(.bounce, value: shown)
+            .onAppear { shown = true }
     }
 }
 
@@ -566,6 +623,7 @@ private struct RoundAction: View {
         Button(action: action) { RoundActionLabel(icon: icon) }
             .buttonStyle(PressStyle())
             .help(help)
+            .accessibilityLabel(Text(help))
     }
 }
 
@@ -621,6 +679,7 @@ private struct IconButton: View {
         Button(action: action) { Image(systemName: icon) }
             .buttonStyle(IconButtonStyle())
             .help(help)
+            .accessibilityLabel(Text(help))
     }
 }
 

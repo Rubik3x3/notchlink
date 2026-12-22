@@ -50,10 +50,12 @@
     <string name="notification_received_from">%1$s から受信しました</string>
     <string name="notification_received_partial">一部を受信しました</string>
     <string name="notification_wants_to_share">%1$s が共有しようとしています</string>
+    <string name="notification_ringing">Mac がこのスマホを探しています</string>
     <string name="action_turn_off">オフにする</string>
     <string name="action_decline">拒否</string>
     <string name="action_always">常に</string>
     <string name="action_accept">承認</string>
+    <string name="action_stop_ringing">停止</string>
 
     <string name="section_nearby">近くのデバイス</string>
     <string name="footer_tap_device">デバイスをタップすると、すぐにファイルを送信できます。</string>
@@ -75,16 +77,26 @@
     <string name="mac_offline_footer">ネットワーク上にありません。「操作」で起動を試みます。</string>
     <string name="row_control">操作</string>
     <string name="row_mac_notifications">Mac の通知</string>
+    <string name="remote_previous">前へ</string>
+    <string name="remote_playpause">再生/一時停止</string>
+    <string name="remote_next">次へ</string>
+    <string name="remote_volume_down">音量を下げる</string>
+    <string name="remote_mute">消音</string>
+    <string name="remote_volume_up">音量を上げる</string>
+    <string name="remote_lock">Mac をロック</string>
+    <string name="remote_sleep">Mac をスリープ</string>
 
     <string name="section_settings">設定</string>
     <string name="row_name">名前</string>
     <string name="row_transfer_alerts">転送の通知</string>
     <string name="row_background_receive">アプリを閉じていても受信</string>
+    <string name="row_autostart">自動起動</string>
     <string name="row_screen_wifi">Wi-Fi で画面を表示</string>
     <string name="setup_on">オン</string>
     <string name="setup_turn_on">オンにする</string>
     <string name="setup_notifications">通知をオフにすると、アプリを閉じている間に届いたリクエストに気づけません。</string>
     <string name="setup_battery">アプリを閉じている間も受信するには、バッテリーを「制限なし」にし、Xiaomi では自動起動を許可してください。</string>
+    <string name="setup_autostart">スマホはメモリを空けるために NotchLink を終了します。自動起動をオンにすると、自動で再開します。</string>
     <string name="setup_screen_wifi">Wi-Fi でスマホの画面を表示するには、一度 USB で Mac に接続し、タップ時にコピーされるコマンドを実行してください。</string>
     <string name="banner_command_copied">コマンドをコピーしました。Mac のターミナルに貼り付けてください</string>
 

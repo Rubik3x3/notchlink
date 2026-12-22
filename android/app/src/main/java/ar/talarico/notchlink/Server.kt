@@ -7,6 +7,7 @@ import android.content.ContentValues
 import android.content.Context
 import android.net.Uri
 import android.provider.MediaStore
+import org.json.JSONException
 import org.json.JSONObject
 import java.io.BufferedInputStream
 import java.io.BufferedOutputStream
@@ -32,6 +33,8 @@ class Server(private val context: Context, private val listener: Listener) {
         /** Called on a background thread; blocks until the person decides. true = accept. */
         fun ask(request: Incoming): Boolean
         fun text(text: String, from: Peer)
+        /** NotchLink command from the device with this fingerprint, e.g. "ring". false = unknown or not allowed. */
+        fun command(name: String, fingerprint: String): Boolean
         fun progress(received: Long, total: Long, from: Peer)
         /** `complete` is false if the sender cancelled or the connection dropped. */
         fun finished(saved: List<Received>, complete: Boolean, from: Peer)
@@ -119,6 +122,14 @@ class Server(private val context: Context, private val listener: Listener) {
                 val info = DeviceInfo.from(JSONObject(String(req.readBody(64 * 1024)))).copy(fingerprint = sender)
                 listener.peerSeen(Peer(info, ip))
                 Reply(200, listener.me().toJson())
+            }
+            "POST" to "notchlink" -> {
+                val message = try {
+                    JSONObject(String(req.readBody(64 * 1024)))
+                } catch (_: JSONException) {
+                    return Reply(400, keepAlive = false)
+                }
+                Reply(if (listener.command(message.optString("command"), sender)) 204 else 403)
             }
             "GET" to "info" -> Reply(200, listener.me().toJson())
             "POST" to "prepare-upload" -> prepare(req, ip, sender)
