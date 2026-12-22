@@ -19,8 +19,8 @@ NotchLink connects an Android phone to a Mac over the local network. On the Mac 
 It sends files, folders and text both ways, shows your phone's notifications and battery in the notch, opens the phone's screen and camera in a Mac window, and turns the phone into a trackpad and remote for the Mac. There are no accounts and no cloud servers. Both apps speak [LocalSend v2](https://github.com/localsend/protocol), so the Android app also works with the official LocalSend apps.
 
 <p align="center">
-  <img src="docs/media/android-home.png" alt="The Android app with a Mac nearby" width="300">
-  <img src="docs/media/android-settings.png" alt="Received files, setup status and private mode on Android" width="300">
+  <img src="docs/media/android-home.png" alt="The Android app receiving a file from the Mac" width="300">
+  <img src="docs/media/android-settings.png" alt="Last step of the first-run screens on Android" width="300">
 </p>
 
 ## Contents
@@ -40,15 +40,17 @@ It sends files, folders and text both ways, shows your phone's notifications and
 
 **Transfers**
 
-- Files in both directions, and whole folders from the Mac, with progress, speed and time left.
+- Files in both directions, and whole folders from the Mac, with progress, speed and time left. If the connection drops, the transfer continues where it stopped.
 - Every incoming transfer asks first. Choose **Always** to trust a device and skip the question next time.
-- On the Mac, drop files on the notch, use **Open With → NotchLink** in Finder, or pick files from the menu bar. Received files land in Downloads and stay on a shelf in the notch, with thumbnails you can drag into any app.
+- On the Mac, drop files on the notch, use **Open With → NotchLink** in Finder, or pick files from the menu bar. Received files land in Downloads and stay on a shelf in the notch, with thumbnails you can drag into any app. Right-click one to copy it, copy its text, save it or send it with AirDrop.
 - On Android, share from any app (Photos, Files, Chrome…) or use the app itself. Transfers arrive even with the app closed, as a notification with **Accept** and **Decline**.
 - Text goes straight to the other device's clipboard. On the Mac, a received link opens with one click.
 
 **Phone and Mac together**
 
-- **Notifications in the notch.** Phone notifications appear on the Mac. Verification codes are copied to the Mac clipboard, ready to paste.
+- **Notifications you can answer.** Phone notifications appear in the notch, one after another. Reply to messages from there, or dismiss them on both devices. If the Mac isn't reachable, they wait up to five minutes. Verification codes are copied to the Mac clipboard, ready to paste.
+- **Calls.** See who is calling and silence the phone without touching it. The ringer goes back to how it was when the call ends.
+- **Latest photo.** Take a photo or a screenshot on the phone and it shows up in the notch: drag it into any app, copy it, or copy the text in it. Off until you turn it on.
 - **Battery.** The phone's battery level is shown in the notch, with a warning below 20% and a sign when you plug it in.
 - **Phone screen and camera on the Mac.** One click opens the phone's screen in a window you can use with mouse and keyboard, or its front or back camera as a webcam-style window. Works over USB or Wi-Fi, using [scrcpy](https://github.com/Genymobile/scrcpy).
 - **Control the Mac from the phone.** The phone becomes a trackpad for macOS Screen Sharing: move between displays, scroll, right-click, switch Spaces and type. If the Mac is asleep, the phone wakes it up with Wake-on-LAN.
@@ -98,18 +100,16 @@ On Xiaomi phones (HyperOS / MIUI), turn on **Install via USB** in Developer opti
 
 ## First run: pair your devices
 
-In private mode NotchLink only talks to trusted devices, and its network announcement leaves out your name, model and battery. Private mode is on by default, so the first time you pair the two devices by hand:
+In private mode NotchLink only talks to trusted devices, and its network announcement leaves out your name, model and battery. Private mode is on by default, so the first time you pair the two devices:
 
-1. On the Mac, open the NotchLink menu bar icon and turn off **Private mode: only my devices**.
-2. Open the app on the phone. Until it trusts a device, it shows **Pair your Mac**: tap **Pair**.
-3. Send something from the phone to the Mac and click **Always** in the notch. Or send something from the Mac and tap **Always accept from this device** on the phone.
-4. Private mode turns back on by itself on the phone. Turn it back on in the Mac menu.
+1. On the Mac, open the NotchLink menu bar icon and choose **Pair a Phone…**. A QR code opens in the notch.
+2. Open the app on the phone, tap **Pair** and point it at the code.
 
 From then on they find each other within seconds whenever they're on the same network.
 
 ## What to turn on
 
-NotchLink tells you what's missing. On the Mac, the menu bar icon shows a **Needs setup on this Mac** section with a shortcut to each setting. On Android, **Settings** in the app marks each item as *On* or *Turn On*.
+NotchLink tells you what's missing. On the Mac, the menu bar icon shows a **Needs setup on this Mac** section with a shortcut to each setting. On Android, the first-run screens walk you through it, and the app marks what is still off with **Turn On**.
 
 ### On the Mac
 
@@ -127,16 +127,19 @@ The first time you control the Mac, the phone asks for your Mac user name and pa
 
 | To… | Turn on | Where |
 |---|---|---|
-| Get transfer requests with the app closed | Notifications | Asked on first launch. In the app: Settings → Transfer notifications |
-| Receive with the app closed | Unrestricted battery | In the app: Settings → Receive when app is closed. On Xiaomi, also Settings → **Autostart** |
-| See phone notifications on the Mac | Notification access | In the app: the Mac section → Notifications on Mac |
+| Get transfer requests with the app closed | Notifications | In the app: In the background → Transfer notifications |
+| Receive with the app closed | Unrestricted battery | In the app: In the background → Receive when app is closed. On Xiaomi, also **Autostart** |
+| Notifications and calls on the Mac | Notification access | In the app: In your Mac’s notch → Notifications and calls |
+| New photos on the Mac | Access to all photos | In the app: In your Mac’s notch → New photos and screenshots |
 | See the phone's screen over Wi-Fi | `WRITE_SECURE_SETTINGS` permission | Once, from the Mac with the phone on USB (see below) |
 
 **Screen over Wi-Fi.** NotchLink turns on Android's Wireless debugging only while your Mac is on the same network. That needs a permission Android only grants through `adb`, once:
 
 ```sh
-adb shell pm grant ar.talarico.notchlink android.permission.WRITE_SECURE_SETTINGS
+adb shell 'pm grant ar.talarico.notchlink android.permission.WRITE_SECURE_SETTINGS; appops set --uid ar.talarico.notchlink RECEIVE_SENSITIVE_NOTIFICATIONS allow'
 ```
+
+The second half of the command is for verification codes: Android 15 and later hide them from apps like NotchLink unless you allow it. Turn notification access off and on afterwards.
 
 Then pair the Mac with the phone once: on the phone open Developer options → Wireless debugging → **Pair device with pairing code**, and on the Mac choose your phone in the menu bar → **Pair over Wi-Fi…** and type the code. Over USB none of this is needed.
 
@@ -145,8 +148,9 @@ Then pair the Mac with the phone once: on the phone open Developer options → W
 | From the Mac | |
 |---|---|
 | Send files | Drop them on the notch (over a device to pick it), or Finder → Open With → NotchLink, or menu bar → Send Files… |
-| Send text | Hover the notch → clipboard button next to the phone |
+| Send the clipboard | Hover the notch → clipboard button next to the phone. Sends text, images or copied files |
 | Open received files | Hover the notch: the shelf shows the latest files. Click to open, drag to move |
+| Answer a message | Click **Reply…** in the notification and press Return |
 | Find the phone | Hover the notch → bell button |
 | Phone screen | Hover the notch → screen button. Camera: camera button → front or back. In the camera window, ⌘← and ⌘→ rotate the image |
 
@@ -177,6 +181,7 @@ The pointer moves to the next display when it crosses the edge of the current on
 - **Encrypted.** Every connection is HTTPS. Each device creates its own TLS certificate on first launch. On Android the private key lives in the Android Keystore and never leaves secure hardware.
 - **Pinned identities.** The certificates are self-signed, so no authority vouches for them. Instead, each device announces the SHA-256 fingerprint of its certificate, and the connection is dropped if the certificate presented doesn't match. The sender's identity comes from that certificate, never from the request body.
 - **Private by default.** With private mode on, only trusted devices can connect, and the multicast announcement carries no name, model or battery level.
+- **Pairing by code.** The QR code carries the Mac's fingerprint and a random 128-bit key that only works once, while the code is on screen. The phone checks the fingerprint before sending anything.
 - **Remote commands only from trusted devices.** Notifications, media keys, lock and sleep are ignored unless they come from a device you trusted.
 - **Screen over Wi-Fi uses Android's Wireless debugging**, which is TLS-encrypted and only accepts computers paired with a code. NotchLink turns it on only while your Mac is around. The unencrypted `adb tcpip` mode is never used.
 - **Someone watching?** While anyone is viewing the Mac through Screen Sharing, a red dot pulses in the notch.
@@ -189,7 +194,7 @@ Found a vulnerability? Please report it privately through [GitHub security advis
 Hover the notch and NotchLink looks for it again. If the phone's system closed the app, the Mac restarts it through `adb` without opening anything on the phone; that needs `adb` (installed with `scrcpy`) and the phone on USB or [paired over Wi-Fi](#on-the-phone). Without `adb`, Android checks every 15 minutes and restarts it. On Xiaomi, turn on **Autostart** in the app's settings so it comes back right away.
 
 **The Mac says "Open NotchLink on your phone" but the phone is on.**
-You see this until the two are paired. Check that both are on the same Wi-Fi (or that the Mac is on the phone's hotspot or USB tethering). If they were paired before, turn off private mode on both for a moment. Some routers block multicast between devices ("AP isolation" or "client isolation"); turn it off in the router.
+You see this until the two are paired. Check that both are on the same Wi-Fi (or that the Mac is on the phone's hotspot or USB tethering). If they were paired before, pair them again with a new code. Some routers block multicast between devices ("AP isolation" or "client isolation"); turn it off in the router.
 
 **macOS never asked for Local Network access.**
 Open System Settings → Privacy & Security → Local Network and turn NotchLink on. With an ad hoc signature every rebuild counts as a new app, so the switch can reset.
@@ -219,9 +224,16 @@ adb logcat | grep -i notchlink                                                  
 | `android/` | The Android app in Kotlin and Jetpack Compose, including the VNC client that controls the Mac. |
 | `docs/` | Brand kit (logo, icons, banners) and screenshots. |
 
-The Mac app has no dependencies. The Android app uses only Jetpack Compose. The protocol, the HTTP server and the VNC client are written from scratch, without networking libraries.
+The Mac app has no dependencies. The Android app uses Jetpack Compose and the decoder of [ZXing](https://github.com/zxing/zxing) to read the pairing code. The protocol, the HTTP server and the VNC client are written from scratch, without networking libraries.
 
-The protocol is LocalSend v2 with three optional extensions that LocalSend clients ignore: the phone's battery, the Mac's display layout and Wi-Fi hardware address (for Wake-on-LAN) in the device info, and a `POST /api/localsend/v2/notchlink` endpoint for notifications and commands.
+The protocol is LocalSend v2 with a few optional extensions that LocalSend clients ignore. The device info also carries the phone's battery, the Mac's display layout and its Wi-Fi hardware address (for Wake-on-LAN). These endpoints are added under `/api/localsend/v2/`:
+
+| Endpoint | What it does |
+|---|---|
+| `POST /pair` | Pairs with the one-time key from the QR code |
+| `POST /notchlink` | Notifications, calls, replies and remote commands |
+| `POST /photo` | The phone's latest photo |
+| `GET /resume` | How much of a file arrived before the connection dropped |
 
 ## Contributing
 
