@@ -27,8 +27,6 @@
 
     <!-- Transfers -->
     <string name="transfer_from">来自 %1$s</string>
-    <string name="transfer_sending_to">正在发送至 %1$s</string>
-    <string name="transfer_receiving">接收中</string>
     <string name="transfer_waiting">等待 %1$s 接受…</string>
     <string name="transfer_sent">已发送</string>
     <string name="transfer_saved">已保存到“下载”</string>
@@ -75,16 +73,15 @@
     <string name="looking_title">正在查找你的 Mac…</string>
     <string name="looking_hint">在 Mac 上打开 NotchLink。请使用同一 Wi-Fi、热点或 USB 网络共享。</string>
     <string name="pair_title">配对你的 Mac</string>
-    <string name="pair_hint">在 Mac 上打开 NotchLink，并通过菜单栏图标同样关闭隐私模式。</string>
+    <string name="pair_hint">在 Mac 菜单栏点按 NotchLink 图标，选择“配对手机…”，然后扫描二维码。</string>
     <string name="pair_button">配对</string>
     <string name="pairing_title">正在配对…</string>
-    <string name="pairing_hint">向 Mac 发送任意内容，或用“始终”接受来自 Mac 的内容。隐私模式会自动重新开启。</string>
 
     <!-- Mac section -->
     <string name="mac_offline_banner">%1$s 不在网络中</string>
     <string name="mac_offline_footer">不在网络中：“控制”将尝试唤醒它。</string>
     <string name="row_control">控制</string>
-    <string name="row_mac_notifications">Mac 上的通知</string>
+    <string name="row_mac_notifications">通知和来电</string>
     <string name="remote_previous">上一首</string>
     <string name="remote_playpause">播放或暂停</string>
     <string name="remote_next">下一首</string>
@@ -162,4 +159,33 @@
     <string name="login_username">Mac 用户名</string>
     <string name="login_password">密码</string>
     <string name="login_connect">连接</string>
+
+    <!-- Pairing, connection and first-run screens -->
+    <string name="pair_scan_title">对准 Mac 上的二维码</string>
+    <string name="pair_scan_hint">菜单栏图标 → 配对手机…</string>
+    <string name="pair_camera_title">NotchLink 需要使用相机</string>
+    <string name="pair_camera_hint">仅用于读取 Mac 上的二维码。</string>
+    <string name="pair_camera_button">打开设置</string>
+    <string name="pair_wrong_code">这不是 NotchLink 二维码</string>
+    <string name="pair_expired">二维码已过期，请在 Mac 上显示新的二维码。</string>
+    <string name="pair_unreachable">无法连接到 Mac。请将两台设备连接到同一 Wi-Fi，并显示新的二维码。</string>
+    <string name="paired_title">已配对</string>
+    <string name="paired_with">已与 %1$s 配对</string>
+    <string name="status_connected">已连接</string>
+    <string name="status_looking">正在查找你的 Mac…</string>
+    <string name="section_notch">在 Mac 刘海中显示</string>
+    <string name="section_background">后台运行</string>
+    <string name="setup_mac_notifications">在 Mac 上阅读和回复消息，并将来电静音。</string>
+    <string name="row_photos">新照片和截图</string>
+    <string name="setup_photos">会出现在 Mac 上，可直接拖入任意 App。</string>
+    <string name="photos_need_all">请在设置中允许访问所有照片</string>
+    <string name="welcome_title">让手机住进 Mac 的刘海</string>
+    <string name="welcome_text">在 Mac 上打开 NotchLink，从菜单栏图标中选择“配对手机…”，然后扫描二维码。</string>
+    <string name="welcome_content_title">在 Mac 上显示的内容</string>
+    <string name="welcome_content_text">内容通过你自己的网络直接传到 Mac，不经过任何服务器。</string>
+    <string name="welcome_background_title">保持连接</string>
+    <string name="welcome_background_text">即使应用已关闭，Mac 也能找到这部手机。</string>
+    <string name="welcome_next">继续</string>
+    <string name="welcome_skip">暂不</string>
+    <string name="welcome_done">完成</string>
 </resources>

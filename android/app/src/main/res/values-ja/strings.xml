@@ -23,8 +23,6 @@
     </plurals>
 
     <string name="transfer_from">%1$s から</string>
-    <string name="transfer_sending_to">%1$s に送信中</string>
-    <string name="transfer_receiving">受信中</string>
     <string name="transfer_waiting">%1$s の承認を待っています…</string>
     <string name="transfer_sent">送信しました</string>
     <string name="transfer_saved">ダウンロードに保存しました</string>
@@ -67,16 +65,15 @@
     <string name="banner_no_app">このファイルを開けるアプリがありません</string>
     <string name="looking_title">Mac を探しています…</string>
     <string name="looking_hint">Mac で NotchLink を開いてください。同じ Wi-Fi、テザリング、または USB テザリングを使用してください。</string>
-    <string name="pair_title">Mac とペアリング</string>
-    <string name="pair_hint">Mac で NotchLink を開き、メニューバーのアイコンからプライベートモードもオフにしてください。</string>
+    <string name="pair_title">Macとペアリング</string>
+    <string name="pair_hint">MacのメニューバーでNotchLinkのアイコンを開き、「スマートフォンをペアリング…」を選んでコードをスキャンします。</string>
     <string name="pair_button">ペアリング</string>
     <string name="pairing_title">ペアリング中…</string>
-    <string name="pairing_hint">Mac に何か送信するか、Mac からの送信を「常に許可」で受け入れてください。プライベートモードは自動でオンに戻ります。</string>
 
     <string name="mac_offline_banner">%1$s がネットワーク上にありません</string>
     <string name="mac_offline_footer">ネットワーク上にありません。「操作」で起動を試みます。</string>
     <string name="row_control">操作</string>
-    <string name="row_mac_notifications">Mac の通知</string>
+    <string name="row_mac_notifications">通知と着信</string>
     <string name="remote_previous">前へ</string>
     <string name="remote_playpause">再生/一時停止</string>
     <string name="remote_next">次へ</string>
@@ -149,4 +146,33 @@
     <string name="login_username">Mac のユーザ名</string>
     <string name="login_password">パスワード</string>
     <string name="login_connect">接続</string>
+
+    <!-- Pairing, connection and first-run screens -->
+    <string name="pair_scan_title">Macのコードに向けてください</string>
+    <string name="pair_scan_hint">メニューバーのアイコン → スマートフォンをペアリング…</string>
+    <string name="pair_camera_title">カメラへのアクセスが必要です</string>
+    <string name="pair_camera_hint">Macのコードを読み取るためだけに使います。</string>
+    <string name="pair_camera_button">設定を開く</string>
+    <string name="pair_wrong_code">NotchLinkのコードではありません</string>
+    <string name="pair_expired">コードの有効期限が切れました。Macで新しいコードを表示してください。</string>
+    <string name="pair_unreachable">Macに接続できません。両方を同じWi-Fiに接続し、新しいコードを表示してください。</string>
+    <string name="paired_title">ペアリングしました</string>
+    <string name="paired_with">%1$sとペアリング済み</string>
+    <string name="status_connected">接続済み</string>
+    <string name="status_looking">Macを探しています…</string>
+    <string name="section_notch">Macのノッチに表示</string>
+    <string name="section_background">バックグラウンド</string>
+    <string name="setup_mac_notifications">Macでメッセージを読んで返信し、着信音を消せます。</string>
+    <string name="row_photos">新しい写真とスクリーンショット</string>
+    <string name="setup_photos">Macに表示され、どのアプリにもドラッグできます。</string>
+    <string name="photos_need_all">設定ですべての写真へのアクセスを許可してください</string>
+    <string name="welcome_title">スマートフォンをMacのノッチに</string>
+    <string name="welcome_text">MacでNotchLinkを開き、メニューバーのアイコンから「スマートフォンをペアリング…」を選んでコードをスキャンします。</string>
+    <string name="welcome_content_title">Macに表示する内容</string>
+    <string name="welcome_content_text">自分のネットワークからMacへ直接届きます。サーバーは経由しません。</string>
+    <string name="welcome_background_title">つながったままに</string>
+    <string name="welcome_background_text">アプリを閉じていてもMacがこのスマートフォンを見つけられます。</string>
+    <string name="welcome_next">続ける</string>
+    <string name="welcome_skip">今はしない</string>
+    <string name="welcome_done">完了</string>
 </resources>

@@ -29,8 +29,6 @@
 
     <!-- Transferencias -->
     <string name="transfer_from">De %1$s</string>
-    <string name="transfer_sending_to">Enviando a %1$s</string>
-    <string name="transfer_receiving">Recibiendo</string>
     <string name="transfer_waiting">Esperando a que %1$s acepte…</string>
     <string name="transfer_sent">Enviado</string>
     <string name="transfer_saved">Guardado en Descargas</string>
@@ -77,16 +75,15 @@
     <string name="looking_title">Buscando tu Mac…</string>
     <string name="looking_hint">Abre NotchLink en tu Mac. Misma Wi-Fi, punto de acceso o USB tethering.</string>
     <string name="pair_title">Vincula tu Mac</string>
-    <string name="pair_hint">Abre NotchLink en tu Mac y desactiva también allí el Modo privado, desde su icono en la barra de menús.</string>
+    <string name="pair_hint">En tu Mac, abre el icono de NotchLink en la barra de menús, elige “Vincular un celular…” y escanea el código.</string>
     <string name="pair_button">Vincular</string>
     <string name="pairing_title">Vinculando…</string>
-    <string name="pairing_hint">Envía algo a tu Mac, o acepta algo que te envíe con “Siempre”. El Modo privado se vuelve a activar solo.</string>
 
     <!-- Sección de Mac -->
     <string name="mac_offline_banner">%1$s no está en la red</string>
     <string name="mac_offline_footer">No está en la red: \"Controlar\" intentará despertarla.</string>
     <string name="row_control">Controlar</string>
-    <string name="row_mac_notifications">Notificaciones de la Mac</string>
+    <string name="row_mac_notifications">Notificaciones y llamadas</string>
     <string name="remote_previous">Anterior</string>
     <string name="remote_playpause">Reproducir o pausar</string>
     <string name="remote_next">Siguiente</string>
@@ -166,4 +163,33 @@
     <string name="login_username">Usuario de la Mac</string>
     <string name="login_password">Contraseña</string>
     <string name="login_connect">Conectar</string>
+
+    <!-- Pairing, connection and first-run screens -->
+    <string name="pair_scan_title">Apunta al código de tu Mac</string>
+    <string name="pair_scan_hint">Icono de la barra de menús → Vincular un celular…</string>
+    <string name="pair_camera_title">NotchLink necesita la cámara</string>
+    <string name="pair_camera_hint">Solo se usa para leer el código de tu Mac.</string>
+    <string name="pair_camera_button">Abrir Ajustes</string>
+    <string name="pair_wrong_code">Ese no es un código de NotchLink</string>
+    <string name="pair_expired">Ese código venció. Muestra uno nuevo en tu Mac.</string>
+    <string name="pair_unreachable">No se pudo llegar a tu Mac. Conecta ambos a la misma Wi-Fi y muestra un código nuevo.</string>
+    <string name="paired_title">Vinculados</string>
+    <string name="paired_with">Vinculado con %1$s</string>
+    <string name="status_connected">Conectada</string>
+    <string name="status_looking">Buscando tu Mac…</string>
+    <string name="section_notch">En el notch de tu Mac</string>
+    <string name="section_background">En segundo plano</string>
+    <string name="setup_mac_notifications">Lee y responde mensajes, y silencia llamadas, desde tu Mac.</string>
+    <string name="row_photos">Fotos y capturas nuevas</string>
+    <string name="setup_photos">Cada una aparece en tu Mac, lista para arrastrar a cualquier app.</string>
+    <string name="photos_need_all">Permite el acceso a todas las fotos en Ajustes</string>
+    <string name="welcome_title">Tu celular, en el notch de tu Mac</string>
+    <string name="welcome_text">Abre NotchLink en tu Mac, elige “Vincular un celular…” en su icono de la barra de menús y escanea el código.</string>
+    <string name="welcome_content_title">Qué aparece en tu Mac</string>
+    <string name="welcome_content_text">Va directo a tu Mac por tu propia red. Nada pasa por un servidor.</string>
+    <string name="welcome_background_title">Siempre conectado</string>
+    <string name="welcome_background_text">Para que tu Mac encuentre este celular aunque la app esté cerrada.</string>
+    <string name="welcome_next">Continuar</string>
+    <string name="welcome_skip">Ahora no</string>
+    <string name="welcome_done">Listo</string>
 </resources>

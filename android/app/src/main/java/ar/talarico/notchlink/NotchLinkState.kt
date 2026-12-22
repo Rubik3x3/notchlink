@@ -70,8 +70,8 @@ object NotchLink {
         private set
     var trusted by mutableStateOf(emptySet<String>())
         private set
-    /** Private mode is off only until the first device is trusted (see [startPairing]). Not saved: a restart ends it. */
-    var pairing by mutableStateOf(false)
+    /** The user wants new photos and screenshots to appear in the Mac's notch (see LatestPhoto). */
+    var sharePhotos by mutableStateOf(false)
         private set
     var alias by mutableStateOf("")
         private set
@@ -102,6 +102,7 @@ object NotchLink {
         Identity.ensure()
         autoAccept = prefs.getBoolean("autoAccept", false)
         privateMode = prefs.getBoolean("privateMode", true)
+        sharePhotos = prefs.getBoolean("sharePhotos", false)
         trusted = prefs.getStringSet("trusted", emptySet())!!.toSet()
         // The name the user gave the phone (Settings → About phone), not an invented one.
         val deviceName = Settings.Global.getString(app.contentResolver, Settings.Global.DEVICE_NAME)
@@ -146,6 +147,7 @@ object NotchLink {
             val json = JSONObject().put("ip", peer.ip).put("info", peer.info.toJson()).toString()
             if (prefs.getString("lastMac", null) != json) prefs.edit().putString("lastMac", json).apply()
         }
+        if (!peer.info.isMobile) MacMessages.flush(app)
     }
 
     /** The Mac on the network now or, if none, the last one seen (it may be asleep). */
@@ -153,6 +155,9 @@ object NotchLink {
         val o = JSONObject(prefs.getString("lastMac", null)!!)
         Peer(DeviceInfo.from(o.getJSONObject("info")), o.getString("ip"))
     }.getOrNull()
+
+    /** [mac], only if the user trusts it: what the phone sends by itself (notifications, photos) goes nowhere else. */
+    fun trustedMac(): Peer? = mac()?.takeIf { it.id in trusted }
 
     /** Three announcements without a reply: the Mac left the network or quit NotchLink. */
     fun dropStale() = onMain {
@@ -169,8 +174,6 @@ object NotchLink {
     fun send(files: List<Outgoing>, peer: Peer) {
         val busy = transfer?.let { it.phase == Phase.Waiting || it.phase == Phase.Running } == true
         if (files.isEmpty() || busy) return
-        // While pairing, choosing a device to send to is what makes it trusted.
-        if (pairing) trust(peer.id)
         val onlyFile = files.singleOrNull()
         val title = when {
             onlyFile == null -> plural(R.plurals.files_count, files.size)
@@ -292,26 +295,20 @@ object NotchLink {
         prefs.edit().putBoolean("autoAccept", value).apply()
     }
 
-    /**
-     * Turns private mode off so a new device can find this phone. It turns back on by itself as soon as a device
-     * is trusted (by sending to it, or accepting from it with "Always"). Use it from the "Pair" button.
-     */
-    fun startPairing() {
-        pairing = true
-        updatePrivateMode(false)
+    /** The first-run screens were shown (see Onboarding). */
+    var welcomed: Boolean
+        get() = prefs.getBoolean("welcomed", false)
+        set(value) = prefs.edit().putBoolean("welcomed", value).apply()
+
+    /** Turns sending new photos to the Mac on or off. The caller asks for the permission first. */
+    fun updateSharePhotos(value: Boolean) {
+        sharePhotos = value
+        prefs.edit().putBoolean("sharePhotos", value).apply()
+        NotchLinkService.start(app, NotchLinkService.ACTION_PHOTOS)
     }
 
-    /** Stops pairing without trusting anyone and turns private mode back on. */
-    fun cancelPairing() {
-        pairing = false
-        updatePrivateMode(true)
-    }
-
-    /** Remembers a device as trusted; ends pairing if it was on. */
-    fun trust(id: String) {
-        updateTrusted(trusted + id)
-        if (pairing) cancelPairing()
-    }
+    /** Remembers a device as trusted. */
+    fun trust(id: String) = updateTrusted(trusted + id)
 
     fun updateTrusted(value: Set<String>) {
         trusted = value

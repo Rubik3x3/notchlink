@@ -130,7 +130,7 @@ class MacScreenActivity : ComponentActivity() {
         view = MacScreenView(this, screens, takeModifiers = { modifiers.toList().also { modifiers.clear() } })
         val saved = MacLogin.load(this)
         if (saved == null) phase = Phase.Login(null) else connect(saved.first, saved.second)
-        setContent { IosTheme { Screen() } }
+        setContent { NotchTheme(dark = true) { Screen() } }
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
@@ -331,18 +331,18 @@ class MacScreenActivity : ComponentActivity() {
 
     @Composable
     private fun Key(label: String, active: Boolean, onClick: () -> Unit) {
-        val c = LocalIos.current
+        val c = LocalColors.current
         Box(
             Modifier
                 .height(38.dp)
                 .widthIn(min = 44.dp)
                 .clip(RoundedCornerShape(8.dp))
-                .background(if (active) c.blue else Color(0xFF3A3A3C))
+                .background(if (active) c.accent else Color(0xFF3A3A3C))
                 .pressable(onClick)
                 .padding(horizontal = 10.dp),
             contentAlignment = Alignment.Center,
         ) {
-            Text(label, color = Color.White, fontSize = 16.sp)
+            Text(label, color = if (active) c.onAccent else Color.White, fontSize = 16.sp)
         }
     }
 
@@ -362,7 +362,7 @@ class MacScreenActivity : ComponentActivity() {
 
     @Composable
     private fun LoginCard(error: String?, onLogin: (String, String) -> Unit) {
-        val c = LocalIos.current
+        val c = LocalColors.current
         var user by remember { mutableStateOf(MacLogin.lastUser(this)) }
         var password by remember { mutableStateOf("") }
         Box(
@@ -370,7 +370,7 @@ class MacScreenActivity : ComponentActivity() {
             contentAlignment = Alignment.Center,
         ) {
             Column(Modifier.padding(24.dp).widthIn(max = 420.dp).fillMaxWidth()) {
-                Text(stringResource(R.string.control_mac), style = Type.largeTitle, color = c.label)
+                Text(stringResource(R.string.control_mac), style = Type.display, color = c.label)
                 Spacer(Modifier.height(6.dp))
                 Text(
                     error ?: stringResource(R.string.login_hint),
@@ -387,11 +387,11 @@ class MacScreenActivity : ComponentActivity() {
                         .fillMaxWidth()
                         .height(50.dp)
                         .clip(RoundedCornerShape(12.dp))
-                        .background(c.blue)
+                        .background(c.accent)
                         .pressable { if (password.isNotEmpty()) onLogin(user.trim(), password) },
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text(stringResource(R.string.login_connect), style = Type.headline, color = Color.White)
+                    Text(stringResource(R.string.login_connect), style = Type.headline, color = c.onAccent)
                 }
             }
         }
@@ -399,7 +399,7 @@ class MacScreenActivity : ComponentActivity() {
 
     @Composable
     private fun Field(value: String, hint: String, password: Boolean, onChange: (String) -> Unit) {
-        val c = LocalIos.current
+        val c = LocalColors.current
         Box(
             Modifier
                 .fillMaxWidth()
@@ -413,7 +413,7 @@ class MacScreenActivity : ComponentActivity() {
                 onChange,
                 singleLine = true,
                 textStyle = Type.body.copy(color = c.label),
-                cursorBrush = SolidColor(c.blue),
+                cursorBrush = SolidColor(c.accent),
                 modifier = Modifier.fillMaxWidth(),
                 visualTransformation = if (password) PasswordVisualTransformation() else VisualTransformation.None,
                 keyboardOptions = KeyboardOptions(

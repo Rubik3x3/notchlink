@@ -16,7 +16,10 @@ object WirelessAdb {
     private var last: Boolean? = null
 
     /** Run once on the Mac, with the phone connected by USB, to grant the permission. */
-    const val GRANT_COMMAND = "adb shell pm grant ar.talarico.notchlink android.permission.WRITE_SECURE_SETTINGS"
+    // The second half lets NotchLink read verification codes, which Android 15 and later hide from notification listeners.
+    const val GRANT_COMMAND =
+        "adb shell 'pm grant ar.talarico.notchlink android.permission.WRITE_SECURE_SETTINGS; " +
+            "appops set --uid ar.talarico.notchlink RECEIVE_SENSITIVE_NOTIFICATIONS allow'"
 
     /** true once the permission has been granted with GRANT_COMMAND. */
     fun available(context: Context) =

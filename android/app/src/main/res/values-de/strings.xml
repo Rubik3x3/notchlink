@@ -29,8 +29,6 @@
 
     <!-- Transfers -->
     <string name="transfer_from">Von %1$s</string>
-    <string name="transfer_sending_to">Wird an %1$s gesendet</string>
-    <string name="transfer_receiving">Wird empfangen</string>
     <string name="transfer_waiting">Warten, bis %1$s annimmt…</string>
     <string name="transfer_sent">Gesendet</string>
     <string name="transfer_saved">In Downloads gespeichert</string>
@@ -77,16 +75,15 @@
     <string name="looking_title">Suche deinen Mac…</string>
     <string name="looking_hint">Öffne NotchLink auf deinem Mac. Gleiches WLAN, Hotspot oder USB-Tethering.</string>
     <string name="pair_title">Mac koppeln</string>
-    <string name="pair_hint">Öffne NotchLink auf deinem Mac und schalte dort ebenfalls den privaten Modus aus, über das Symbol in der Menüleiste.</string>
+    <string name="pair_hint">Klicke auf deinem Mac auf das NotchLink-Symbol in der Menüleiste, wähle „Telefon koppeln…“ und scanne den Code.</string>
     <string name="pair_button">Koppeln</string>
     <string name="pairing_title">Wird gekoppelt…</string>
-    <string name="pairing_hint">Sende etwas an deinen Mac oder nimm etwas von ihm mit „Immer“ an. Der private Modus schaltet sich danach von selbst wieder ein.</string>
 
     <!-- Mac section -->
     <string name="mac_offline_banner">%1$s ist nicht im Netzwerk</string>
     <string name="mac_offline_footer">Nicht im Netzwerk: \"Steuern\" versucht, ihn aufzuwecken.</string>
     <string name="row_control">Steuern</string>
-    <string name="row_mac_notifications">Benachrichtigungen vom Mac</string>
+    <string name="row_mac_notifications">Mitteilungen und Anrufe</string>
     <string name="remote_previous">Zurück</string>
     <string name="remote_playpause">Wiedergabe oder Pause</string>
     <string name="remote_next">Weiter</string>
@@ -166,4 +163,33 @@
     <string name="login_username">Mac-Benutzername</string>
     <string name="login_password">Passwort</string>
     <string name="login_connect">Verbinden</string>
+
+    <!-- Pairing, connection and first-run screens -->
+    <string name="pair_scan_title">Richte die Kamera auf den Code am Mac</string>
+    <string name="pair_scan_hint">Menüleistensymbol → Telefon koppeln…</string>
+    <string name="pair_camera_title">NotchLink benötigt die Kamera</string>
+    <string name="pair_camera_hint">Sie wird nur verwendet, um den Code am Mac zu lesen.</string>
+    <string name="pair_camera_button">Einstellungen öffnen</string>
+    <string name="pair_wrong_code">Das ist kein NotchLink-Code</string>
+    <string name="pair_expired">Der Code ist abgelaufen. Zeige am Mac einen neuen an.</string>
+    <string name="pair_unreachable">Dein Mac ist nicht erreichbar. Verbinde beide mit demselben WLAN und zeige einen neuen Code an.</string>
+    <string name="paired_title">Gekoppelt</string>
+    <string name="paired_with">Gekoppelt mit %1$s</string>
+    <string name="status_connected">Verbunden</string>
+    <string name="status_looking">Mac wird gesucht…</string>
+    <string name="section_notch">In der Notch deines Mac</string>
+    <string name="section_background">Im Hintergrund</string>
+    <string name="setup_mac_notifications">Nachrichten am Mac lesen und beantworten, Anrufe stummschalten.</string>
+    <string name="row_photos">Neue Fotos und Screenshots</string>
+    <string name="setup_photos">Jedes erscheint am Mac und lässt sich in jede App ziehen.</string>
+    <string name="photos_need_all">Erlaube in den Einstellungen den Zugriff auf alle Fotos</string>
+    <string name="welcome_title">Dein Telefon in der Notch deines Mac</string>
+    <string name="welcome_text">Öffne NotchLink auf deinem Mac, wähle im Menüleistensymbol „Telefon koppeln…“ und scanne den Code.</string>
+    <string name="welcome_content_title">Was am Mac erscheint</string>
+    <string name="welcome_content_text">Alles geht über dein eigenes Netzwerk direkt an den Mac, ohne Server.</string>
+    <string name="welcome_background_title">Verbunden bleiben</string>
+    <string name="welcome_background_text">Damit dein Mac dieses Telefon auch bei geschlossener App findet.</string>
+    <string name="welcome_next">Weiter</string>
+    <string name="welcome_skip">Nicht jetzt</string>
+    <string name="welcome_done">Fertig</string>
 </resources>

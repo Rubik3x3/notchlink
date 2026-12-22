@@ -1,4 +1,4 @@
-// Shown when "NotchLink" is picked in any app's Share menu (Gallery, Files, Chrome…): displays the AirDrop-style sheet
+// Shown when "NotchLink" is picked in any app's Share menu (Gallery, Files, Chrome…): displays the share sheet
 // over that app, with a transparent background, and closes itself after sending.
 package ar.talarico.notchlink
 
@@ -27,7 +27,7 @@ class ShareActivity : ComponentActivity() {
         val files = sharedFiles(intent)
         if (files.isEmpty()) return finish()
         setContent {
-            IosTheme {
+            NotchTheme {
                 var visible by remember { mutableStateOf(false) }
                 LaunchedEffect(Unit) { visible = true }
                 ShareSheet(files, visible) {

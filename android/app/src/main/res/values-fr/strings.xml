@@ -31,8 +31,6 @@
 
     <!-- Transferts -->
     <string name="transfer_from">De %1$s</string>
-    <string name="transfer_sending_to">Envoi à %1$s</string>
-    <string name="transfer_receiving">Réception</string>
     <string name="transfer_waiting">En attente de l\'acceptation par %1$s…</string>
     <string name="transfer_sent">Envoyé</string>
     <string name="transfer_saved">Enregistré dans Téléchargements</string>
@@ -78,17 +76,16 @@
     <string name="banner_no_app">Aucune app ne peut ouvrir ceci</string>
     <string name="looking_title">Recherche de votre Mac…</string>
     <string name="looking_hint">Ouvrez NotchLink sur votre Mac. Même Wi-Fi, partage de connexion ou partage USB.</string>
-    <string name="pair_title">Associer votre Mac</string>
-    <string name="pair_hint">Ouvrez NotchLink sur votre Mac et désactivez aussi le mode privé, depuis son icône dans la barre des menus.</string>
+    <string name="pair_title">Associez votre Mac</string>
+    <string name="pair_hint">Sur votre Mac, ouvrez l’icône NotchLink dans la barre des menus, choisissez « Associer un téléphone… » et scannez le code.</string>
     <string name="pair_button">Associer</string>
     <string name="pairing_title">Association…</string>
-    <string name="pairing_hint">Envoyez quelque chose à votre Mac, ou acceptez un envoi de sa part avec « Toujours ». Le mode privé se réactive tout seul.</string>
 
     <!-- Section Mac -->
     <string name="mac_offline_banner">%1$s n\'est pas sur le réseau</string>
     <string name="mac_offline_footer">Hors réseau : « Contrôler » tentera de le réveiller.</string>
     <string name="row_control">Contrôler</string>
-    <string name="row_mac_notifications">Notifications du Mac</string>
+    <string name="row_mac_notifications">Notifications et appels</string>
     <string name="remote_previous">Précédent</string>
     <string name="remote_playpause">Lecture ou pause</string>
     <string name="remote_next">Suivant</string>
@@ -170,4 +167,33 @@
     <string name="login_username">Nom d\'utilisateur du Mac</string>
     <string name="login_password">Mot de passe</string>
     <string name="login_connect">Se connecter</string>
+
+    <!-- Pairing, connection and first-run screens -->
+    <string name="pair_scan_title">Visez le code sur votre Mac</string>
+    <string name="pair_scan_hint">Icône de la barre des menus → Associer un téléphone…</string>
+    <string name="pair_camera_title">NotchLink a besoin de l’appareil photo</string>
+    <string name="pair_camera_hint">Il sert uniquement à lire le code sur votre Mac.</string>
+    <string name="pair_camera_button">Ouvrir les réglages</string>
+    <string name="pair_wrong_code">Ce n’est pas un code NotchLink</string>
+    <string name="pair_expired">Ce code a expiré. Affichez-en un nouveau sur votre Mac.</string>
+    <string name="pair_unreachable">Votre Mac est injoignable. Connectez les deux au même Wi-Fi et affichez un nouveau code.</string>
+    <string name="paired_title">Associés</string>
+    <string name="paired_with">Associé à %1$s</string>
+    <string name="status_connected">Connecté</string>
+    <string name="status_looking">Recherche de votre Mac…</string>
+    <string name="section_notch">Dans l’encoche du Mac</string>
+    <string name="section_background">En arrière-plan</string>
+    <string name="setup_mac_notifications">Lisez et répondez aux messages, et coupez la sonnerie, depuis votre Mac.</string>
+    <string name="row_photos">Nouvelles photos et captures</string>
+    <string name="setup_photos">Chacune apparaît sur votre Mac, prête à glisser dans une app.</string>
+    <string name="photos_need_all">Autorisez l’accès à toutes les photos dans les réglages</string>
+    <string name="welcome_title">Votre téléphone dans l’encoche du Mac</string>
+    <string name="welcome_text">Ouvrez NotchLink sur votre Mac, choisissez « Associer un téléphone… » dans son icône de la barre des menus et scannez le code.</string>
+    <string name="welcome_content_title">Ce qui s’affiche sur votre Mac</string>
+    <string name="welcome_content_text">Tout va directement à votre Mac par votre réseau, sans passer par un serveur.</string>
+    <string name="welcome_background_title">Restez connecté</string>
+    <string name="welcome_background_text">Pour que votre Mac trouve ce téléphone même quand l’app est fermée.</string>
+    <string name="welcome_next">Continuer</string>
+    <string name="welcome_skip">Plus tard</string>
+    <string name="welcome_done">Terminé</string>
 </resources>

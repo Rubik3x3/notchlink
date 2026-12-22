@@ -29,8 +29,6 @@
 
     <!-- Transfers -->
     <string name="transfer_from">From %1$s</string>
-    <string name="transfer_sending_to">Sending to %1$s</string>
-    <string name="transfer_receiving">Receiving</string>
     <string name="transfer_waiting">Waiting for %1$s to accept…</string>
     <string name="transfer_sent">Sent</string>
     <string name="transfer_saved">Saved to Downloads</string>
@@ -77,16 +75,15 @@
     <string name="looking_title">Looking for your Mac…</string>
     <string name="looking_hint">Open NotchLink on your Mac. Same Wi-Fi, hotspot or USB tethering.</string>
     <string name="pair_title">Pair your Mac</string>
-    <string name="pair_hint">Open NotchLink on your Mac and turn off Private mode there too, from its menu bar icon.</string>
+    <string name="pair_hint">On your Mac, open the NotchLink menu bar icon, choose “Pair a Phone…” and scan the code.</string>
     <string name="pair_button">Pair</string>
     <string name="pairing_title">Pairing…</string>
-    <string name="pairing_hint">Send something to your Mac, or accept something from it with “Always”. Private mode turns back on by itself.</string>
 
     <!-- Mac section -->
     <string name="mac_offline_banner">%1$s isn\'t on the network</string>
     <string name="mac_offline_footer">Not on the network: \"Control\" will try to wake it.</string>
     <string name="row_control">Control</string>
-    <string name="row_mac_notifications">Notifications on Mac</string>
+    <string name="row_mac_notifications">Notifications and calls</string>
     <string name="remote_previous">Previous</string>
     <string name="remote_playpause">Play or pause</string>
     <string name="remote_next">Next</string>
@@ -166,4 +163,33 @@
     <string name="login_username">Mac username</string>
     <string name="login_password">Password</string>
     <string name="login_connect">Connect</string>
+
+    <!-- Pairing, connection and first-run screens -->
+    <string name="pair_scan_title">Point at the code on your Mac</string>
+    <string name="pair_scan_hint">Menu bar icon → Pair a Phone…</string>
+    <string name="pair_camera_title">NotchLink needs the camera</string>
+    <string name="pair_camera_hint">It is only used to read the code on your Mac.</string>
+    <string name="pair_camera_button">Open Settings</string>
+    <string name="pair_wrong_code">That isn’t a NotchLink code</string>
+    <string name="pair_expired">That code expired. Show a new one on your Mac.</string>
+    <string name="pair_unreachable">Couldn’t reach your Mac. Connect both to the same Wi-Fi and show a new code.</string>
+    <string name="paired_title">Paired</string>
+    <string name="paired_with">Paired with %1$s</string>
+    <string name="status_connected">Connected</string>
+    <string name="status_looking">Looking for your Mac…</string>
+    <string name="section_notch">In your Mac’s notch</string>
+    <string name="section_background">In the background</string>
+    <string name="setup_mac_notifications">Read and answer messages, and silence calls, from your Mac.</string>
+    <string name="row_photos">New photos and screenshots</string>
+    <string name="setup_photos">Each one appears on your Mac, ready to drag into any app.</string>
+    <string name="photos_need_all">Allow access to all photos in Settings</string>
+    <string name="welcome_title">Your phone, in your Mac’s notch</string>
+    <string name="welcome_text">Open NotchLink on your Mac, choose “Pair a Phone…” from its menu bar icon and scan the code.</string>
+    <string name="welcome_content_title">What shows up on your Mac</string>
+    <string name="welcome_content_text">It goes straight to your Mac over your own network. Nothing passes through a server.</string>
+    <string name="welcome_background_title">Stay connected</string>
+    <string name="welcome_background_text">So your Mac finds this phone even when the app is closed.</string>
+    <string name="welcome_next">Continue</string>
+    <string name="welcome_skip">Not now</string>
+    <string name="welcome_done">Done</string>
 </resources>

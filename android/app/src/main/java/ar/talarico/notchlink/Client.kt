@@ -103,6 +103,38 @@ object Client {
         if (code !in 200..299) throw SendException(context.getString(R.string.error_peer, peer.info.alias, code))
     }
 
+    /**
+     * Pairs with the Mac whose code was scanned, trying each of its addresses. Returns its details; throws
+     * SendException, with a message for the user, if the code expired or the Mac can't be reached.
+     */
+    fun pair(context: Context, link: PairLink, me: DeviceInfo): Peer {
+        val request = JSONObject().put("info", me.toJson()).put("key", link.key)
+        for (address in link.addresses) {
+            val mac = Peer(DeviceInfo("Mac", null, "desktop", link.fingerprint), address)
+            val (code, body) = try {
+                postJson(mac, "pair", request, 5000)
+            } catch (_: IOException) {
+                continue  // that network isn't ours: try the next address
+            }
+            if (code != 200) throw SendException(context.getString(R.string.pair_expired))
+            return Peer(DeviceInfo.from(JSONObject(body)).copy(fingerprint = link.fingerprint), address)
+        }
+        throw SendException(context.getString(R.string.pair_unreachable))
+    }
+
+    /** Sends a photo to the Mac's shelf. Unlike `send`, it doesn't ask or show progress. */
+    fun photo(context: Context, peer: Peer, uri: Uri, name: String, size: Long) {
+        val conn = open(peer, "photo", mapOf("name" to name), 20_000)
+        try {
+            conn.doOutput = true
+            conn.setFixedLengthStreamingMode(size)
+            context.contentResolver.openInputStream(uri)!!.use { input -> conn.outputStream.use { input.copyTo(it) } }
+            if (conn.responseCode !in 200..299) throw IOException("photo: ${conn.responseCode}")
+        } finally {
+            conn.disconnect()
+        }
+    }
+
     /** Introduces us to the peer and returns its full details (name, battery…). The fingerprint is the TLS-verified one. */
     fun register(me: DeviceInfo, peer: Peer): DeviceInfo {
         val (code, body) = postJson(peer, "register", me.toJson(), 5000)
@@ -147,31 +179,22 @@ object Client {
             for (file in files) {
                 val uri = file.uri ?: continue
                 val token = tokens.optString(file.info.id, "").ifEmpty { continue }  // the other side may accept only some files
-                val uploadQuery = mapOf("sessionId" to sessionId, "fileId" to file.info.id, "token" to token)
-                val conn = open(peer, "upload", uploadQuery, 60_000)
-                try {
-                    conn.doOutput = true
-                    conn.setRequestProperty("Content-Type", "application/octet-stream")
-                    conn.setFixedLengthStreamingMode(file.info.size)
-                    context.contentResolver.openInputStream(uri)!!.use { input ->
-                        conn.outputStream.use { out ->
-                            val buf = ByteArray(256 * 1024)
-                            while (true) {
-                                if (cancelled()) throw SendException(context.getString(R.string.error_cancelled))
-                                val n = input.read(buf)
-                                if (n < 0) break
-                                out.write(buf, 0, n)
-                                sent += n
-                                progress(sent.toFloat() / total)
-                            }
+                val query = mapOf("sessionId" to sessionId, "fileId" to file.info.id, "token" to token)
+                var offset: Long? = 0L
+                while (offset != null) {
+                    val start: Long = offset
+                    offset = try {
+                        upload(context, peer, uri, file.info.size, start, query, cancelled) { done ->
+                            progress((sent + done).toFloat() / total)
                         }
+                        null
+                    } catch (e: SendException) {
+                        throw e  // cancelled, or the other side said no
+                    } catch (e: IOException) {
+                        resumeOffset(peer, query, cancelled, e)
                     }
-                    if (conn.responseCode != 200) {
-                        throw SendException(context.getString(R.string.error_peer, peer.info.alias, conn.responseCode))
-                    }
-                } finally {
-                    conn.disconnect()
                 }
+                sent += file.info.size
             }
         } catch (e: IOException) {
             // Tell the other side to release the session; if it doesn't answer, so be it.
@@ -180,5 +203,81 @@ object Client {
             throw SendException(context.getString(R.string.error_connection_lost, peer.info.alias))
         }
         progress(1f)
+    }
+
+    /** Uploads a file from byte `start`, for when part of it already arrived. `progress` receives the bytes sent. */
+    private fun upload(
+        context: Context,
+        peer: Peer,
+        uri: Uri,
+        size: Long,
+        start: Long,
+        query: Map<String, String>,
+        cancelled: () -> Boolean,
+        progress: (Long) -> Unit,
+    ) {
+        val offset = if (start > 0) mapOf("offset" to "$start") else emptyMap()
+        val conn = open(peer, "upload", query + ("resume" to "1") + offset, 60_000)
+        try {
+            conn.doOutput = true
+            conn.setRequestProperty("Content-Type", "application/octet-stream")
+            conn.setFixedLengthStreamingMode(size - start)
+            context.contentResolver.openInputStream(uri)!!.use { input ->
+                input.skipFully(start)
+                conn.outputStream.use { out ->
+                    val buf = ByteArray(256 * 1024)
+                    var done = start
+                    while (true) {
+                        if (cancelled()) throw SendException(context.getString(R.string.error_cancelled))
+                        val n = input.read(buf)
+                        if (n < 0) break
+                        out.write(buf, 0, n)
+                        done += n
+                        progress(done)
+                    }
+                }
+            }
+            if (conn.responseCode != 200) {
+                throw SendException(context.getString(R.string.error_peer, peer.info.alias, conn.responseCode))
+            }
+        } finally {
+            conn.disconnect()
+        }
+    }
+
+    /**
+     * After a dropped connection, asks how much of the file arrived; null if it was all of it. Tries for half a minute,
+     * enough for Wi-Fi to come back, and then throws `error`. LocalSend apps can't resume, so there it throws at once.
+     */
+    private fun resumeOffset(peer: Peer, query: Map<String, String>, cancelled: () -> Boolean, error: IOException): Long? {
+        repeat(10) {
+            if (cancelled()) throw error
+            val answer = try {
+                val conn = open(peer, "resume", query, 5000)
+                conn.requestMethod = "GET"
+                try {
+                    if (conn.responseCode != 200) throw error
+                    JSONObject(conn.inputStream.use { String(it.readBytes()) })
+                } finally {
+                    conn.disconnect()
+                }
+            } catch (e: IOException) {
+                if (e === error) throw e
+                null  // still no connection
+            }
+            if (answer != null) return if (answer.getBoolean("done")) null else answer.getLong("offset")
+            Thread.sleep(3000)
+        }
+        throw error
+    }
+
+    // InputStream.skip may skip fewer bytes than asked.
+    private fun java.io.InputStream.skipFully(count: Long) {
+        var left = count
+        while (left > 0) {
+            val skipped = skip(left)
+            if (skipped <= 0) throw IOException("the file got shorter")
+            left -= skipped
+        }
     }
 }

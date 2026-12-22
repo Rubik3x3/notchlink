@@ -27,8 +27,6 @@
 
     <!-- Transfers -->
     <string name="transfer_from">De %1$s</string>
-    <string name="transfer_sending_to">Enviando para %1$s</string>
-    <string name="transfer_receiving">Recebendo</string>
     <string name="transfer_waiting">Aguardando %1$s aceitar…</string>
     <string name="transfer_sent">Enviado</string>
     <string name="transfer_saved">Salvo em Downloads</string>
@@ -74,17 +72,16 @@
     <string name="banner_no_app">Nenhum app consegue abrir isto</string>
     <string name="looking_title">Procurando seu Mac…</string>
     <string name="looking_hint">Abra o NotchLink no seu Mac. Mesmo Wi-Fi, ponto de acesso ou compartilhamento de internet por USB.</string>
-    <string name="pair_title">Parear seu Mac</string>
-    <string name="pair_hint">Abra o NotchLink no seu Mac e desative o Modo privado lá também, pelo ícone na barra de menus.</string>
+    <string name="pair_title">Pareie seu Mac</string>
+    <string name="pair_hint">No Mac, abra o ícone do NotchLink na barra de menus, escolha “Parear um celular…” e escaneie o código.</string>
     <string name="pair_button">Parear</string>
     <string name="pairing_title">Pareando…</string>
-    <string name="pairing_hint">Envie algo para o seu Mac ou aceite algo dele com “Sempre”. O Modo privado volta a ser ativado sozinho.</string>
 
     <!-- Mac section -->
     <string name="mac_offline_banner">%1$s não está na rede</string>
     <string name="mac_offline_footer">Fora da rede: \"Controlar\" vai tentar acordá-lo.</string>
     <string name="row_control">Controlar</string>
-    <string name="row_mac_notifications">Notificações no Mac</string>
+    <string name="row_mac_notifications">Notificações e chamadas</string>
     <string name="remote_previous">Anterior</string>
     <string name="remote_playpause">Reproduzir ou pausar</string>
     <string name="remote_next">Próxima</string>
@@ -164,4 +161,33 @@
     <string name="login_username">Nome de usuário do Mac</string>
     <string name="login_password">Senha</string>
     <string name="login_connect">Conectar</string>
+
+    <!-- Pairing, connection and first-run screens -->
+    <string name="pair_scan_title">Aponte para o código no Mac</string>
+    <string name="pair_scan_hint">Ícone da barra de menus → Parear um celular…</string>
+    <string name="pair_camera_title">O NotchLink precisa da câmera</string>
+    <string name="pair_camera_hint">Ela só é usada para ler o código no Mac.</string>
+    <string name="pair_camera_button">Abrir Configurações</string>
+    <string name="pair_wrong_code">Esse não é um código do NotchLink</string>
+    <string name="pair_expired">Esse código expirou. Mostre um novo no Mac.</string>
+    <string name="pair_unreachable">Não foi possível acessar o Mac. Conecte os dois à mesma rede Wi-Fi e mostre um novo código.</string>
+    <string name="paired_title">Pareados</string>
+    <string name="paired_with">Pareado com %1$s</string>
+    <string name="status_connected">Conectado</string>
+    <string name="status_looking">Procurando seu Mac…</string>
+    <string name="section_notch">No notch do Mac</string>
+    <string name="section_background">Em segundo plano</string>
+    <string name="setup_mac_notifications">Leia e responda mensagens e silencie chamadas pelo Mac.</string>
+    <string name="row_photos">Novas fotos e capturas de tela</string>
+    <string name="setup_photos">Cada uma aparece no Mac, pronta para arrastar para qualquer app.</string>
+    <string name="photos_need_all">Permita o acesso a todas as fotos nas Configurações</string>
+    <string name="welcome_title">Seu celular, no notch do Mac</string>
+    <string name="welcome_text">Abra o NotchLink no Mac, escolha “Parear um celular…” no ícone da barra de menus e escaneie o código.</string>
+    <string name="welcome_content_title">O que aparece no Mac</string>
+    <string name="welcome_content_text">Vai direto para o Mac pela sua própria rede. Nada passa por um servidor.</string>
+    <string name="welcome_background_title">Sempre conectado</string>
+    <string name="welcome_background_text">Para que o Mac encontre este celular mesmo com o app fechado.</string>
+    <string name="welcome_next">Continuar</string>
+    <string name="welcome_skip">Agora não</string>
+    <string name="welcome_done">Concluir</string>
 </resources>

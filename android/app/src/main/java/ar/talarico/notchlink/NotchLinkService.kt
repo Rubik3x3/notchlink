@@ -28,6 +28,7 @@ class NotchLinkService : Service(), Server.Listener {
     private val handler = Handler(Looper.getMainLooper())
     private lateinit var server: Server
     private lateinit var discovery: Discovery
+    private val photos by lazy { LatestPhoto(this) }
     private val ringer by lazy { Ringer(this) { notifications.cancel(ID_RING) } }
     private val notifications by lazy { getSystemService(NotificationManager::class.java) }
 
@@ -60,7 +61,7 @@ class NotchLinkService : Service(), Server.Listener {
      */
     private fun greet() {
         discovery.announce(NotchLink.me(announce = true))
-        val mac = NotchLink.mac()?.takeIf { NotchLink.allowed(it.id) } ?: return
+        val mac = NotchLink.trustedMac() ?: return
         // If the Mac isn't there this fails, and its announcement will find us later.
         thread(name = "notchlink-greet") {
             runCatching { NotchLink.seen(Peer(Client.register(NotchLink.me(), mac), mac.ip)) }
@@ -102,6 +103,7 @@ class NotchLinkService : Service(), Server.Listener {
             }
         }
         discovery.listen(NotchLink.foreground)
+        photos.update()
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -117,12 +119,14 @@ class NotchLinkService : Service(), Server.Listener {
             }
             ACTION_ANNOUNCE -> greet()
             ACTION_STOP_RINGING -> ringer.stop()
+            ACTION_PHOTOS -> photos.update()
         }
         return START_STICKY
     }
 
     override fun onDestroy() {
         ringer.stop()
+        photos.stop()
         WirelessAdb.set(this, false)
         unregisterReceiver(power)
         runCatching { getSystemService(ConnectivityManager::class.java).unregisterNetworkCallback(networkUp) }  // throws if onCreate never got to register it
@@ -169,8 +173,20 @@ class NotchLinkService : Service(), Server.Listener {
     }
 
     /** Trusted devices only: with private mode off anyone on the network can reach the server. */
-    override fun command(name: String, fingerprint: String): Boolean {
-        if (name != "ring" || fingerprint !in NotchLink.trusted) return false
+    override fun command(name: String, id: String, text: String, fingerprint: String): Boolean {
+        if (fingerprint !in NotchLink.trusted) return false
+        val notifications = NotificationForwarder.connected
+        when (name) {
+            "ring" -> ring()
+            "silence" -> return notifications?.silenceCall() == true
+            "reply" -> return notifications?.reply(id, text) == true
+            "dismiss" -> (notifications ?: return false).cancelNotification(id)
+            else -> return false
+        }
+        return true
+    }
+
+    private fun ring() {
         handler.post { ringer.start() }
         post(ID_RING, base(CHANNEL_REQUESTS)
             .setContentTitle(getString(R.string.notification_ringing))
@@ -178,7 +194,6 @@ class NotchLinkService : Service(), Server.Listener {
             .setOngoing(true)
             .addAction(action(getString(R.string.action_stop_ringing), ACTION_STOP_RINGING, 14))
             .build())
-        return true
     }
 
     override fun progress(received: Long, total: Long, from: Peer) {
@@ -292,6 +307,8 @@ class NotchLinkService : Service(), Server.Listener {
         const val ACTION_STOP = "stop"
         const val ACTION_ANNOUNCE = "announce"
         const val ACTION_STOP_RINGING = "stop-ringing"
+        /** The "new photos on the Mac" setting or its permission changed. */
+        const val ACTION_PHOTOS = "photos"
 
         /** Starts the service (or asks it to announce again if it is already running). */
         fun start(context: Context, action: String? = null) {

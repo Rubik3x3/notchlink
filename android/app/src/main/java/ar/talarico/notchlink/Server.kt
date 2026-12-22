@@ -1,17 +1,20 @@
 // LocalSend HTTPS server on port 53317: lets the phone RECEIVE files and text from the Mac.
 // Serves /register (discovery), /prepare-upload (asks permission via Listener.ask), /upload (saves to Downloads
-// through MediaStore) and /cancel. Started by NotchLinkService; one thread per connection.
+// through MediaStore), /resume (continue a file after a dropped connection), /cancel and NotchLink's own /notchlink. Started by NotchLinkService; one thread per connection.
 package ar.talarico.notchlink
 
 import android.content.ContentValues
 import android.content.Context
 import android.net.Uri
+import android.os.Handler
+import android.os.Looper
 import android.provider.MediaStore
 import org.json.JSONException
 import org.json.JSONObject
 import java.io.BufferedInputStream
 import java.io.BufferedOutputStream
 import java.io.IOException
+import java.io.OutputStream
 import java.net.InetSocketAddress
 import java.net.Socket
 import java.security.MessageDigest
@@ -33,8 +36,11 @@ class Server(private val context: Context, private val listener: Listener) {
         /** Called on a background thread; blocks until the person decides. true = accept. */
         fun ask(request: Incoming): Boolean
         fun text(text: String, from: Peer)
-        /** NotchLink command from the device with this fingerprint, e.g. "ring". false = unknown or not allowed. */
-        fun command(name: String, fingerprint: String): Boolean
+        /**
+         * Command from the Mac with this fingerprint: `ring`, `silence`, `reply` or `dismiss`; `id` is the notification
+         * it is about and `text` the answer. false = unknown, not allowed or not possible.
+         */
+        fun command(name: String, id: String, text: String, fingerprint: String): Boolean
         fun progress(received: Long, total: Long, from: Peer)
         /** `complete` is false if the sender cancelled or the connection dropped. */
         fun finished(saved: List<Received>, complete: Boolean, from: Peer)
@@ -46,14 +52,23 @@ class Server(private val context: Context, private val listener: Listener) {
         val files: Map<String, Pair<FileInfo, String>>,  // fileId → (info, token)
         val total: Long,
     ) {
-        val started = mutableSetOf<String>()
+        val partial = mutableMapOf<String, PartialFile>()
         val done = mutableSetOf<String>()
         val saved = mutableListOf<Received>()
         var received = 0L
         var reported = 0L
     }
 
+    /** A file being received. It outlives a dropped connection, so the sender can continue where it stopped. */
+    private class PartialFile(val uri: Uri, val name: String, val out: OutputStream) {
+        val digest: MessageDigest = MessageDigest.getInstance("SHA-256")
+        var received = 0L
+        /** The connection writing to it. A newer one takes over by changing it, and the old one stops. */
+        var owner = Any()
+    }
+
     private val lock = Any()
+    private val expiry = Handler(Looper.getMainLooper())
     private var session: Session? = null
     private var asking = false
     private var socket: SSLServerSocket? = null
@@ -129,11 +144,15 @@ class Server(private val context: Context, private val listener: Listener) {
                 } catch (_: JSONException) {
                     return Reply(400, keepAlive = false)
                 }
-                Reply(if (listener.command(message.optString("command"), sender)) 204 else 403)
+                val done = listener.command(
+                    message.optString("command"), message.optString("id"), message.optString("text"), sender,
+                )
+                Reply(if (done) 204 else 403)
             }
             "GET" to "info" -> Reply(200, listener.me().toJson())
             "POST" to "prepare-upload" -> prepare(req, ip, sender)
             "POST" to "upload" -> upload(req, ip)
+            "GET" to "resume" -> resume(req, ip)
             "POST" to "cancel" -> {
                 req.readBody(64 * 1024)
                 synchronized(lock) {
@@ -186,71 +205,114 @@ class Server(private val context: Context, private val listener: Listener) {
     }
 
     private fun upload(req: HttpRequest, ip: String): Reply {
-        val fileId = req.query["fileId"]
         val s: Session
         val entry: FileInfo
+        val file: PartialFile
+        val owner = Any()
         synchronized(lock) {
-            val current = session
-            val pair = current?.files?.get(fileId)
-            val allowed = current != null && pair != null &&
-                current.id == req.query["sessionId"] &&
-                current.sender.ip == ip &&
-                pair.second == req.query["token"] &&
-                fileId !in current.started
-            if (!allowed) return Reply(403, keepAlive = false)
-            current.started += fileId!!
+            val (current, info) = sessionFile(req, ip) ?: return Reply(403, keepAlive = false)
+            if (info.id in current.done) return Reply(403, keepAlive = false)
+            val interrupted = current.partial[info.id]
+            if (interrupted != null && req.query["offset"] != "${interrupted.received}") return Reply(403, keepAlive = false)
+            file = interrupted ?: createFile(info) ?: return Reply(500, keepAlive = false)
+            file.owner = owner
+            current.partial[info.id] = file
             s = current
-            entry = pair.first
+            entry = info
         }
 
-        val (folder, name) = safeDestination(entry.fileName)
-        val resolver = context.contentResolver
+        val buf = ByteArray(256 * 1024)
+        while (true) {
+            val n = try {
+                req.body.read(buf)
+            } catch (_: IOException) {
+                // The connection dropped. NotchLink senders ask to continue; others start over, so don't block them.
+                synchronized(lock) {
+                    if (session === s && file.owner === owner) {
+                        if ("resume" in req.query) expire(file, s) else end(complete = false)
+                    }
+                }
+                return Reply(500, keepAlive = false)
+            }
+            if (n < 0) break
+            synchronized(lock) {
+                // Cancelled, or the sender came back on another connection.
+                if (session !== s || file.owner !== owner) return Reply(409, keepAlive = false)
+                try {
+                    file.out.write(buf, 0, n)
+                } catch (_: IOException) {
+                    end(complete = false)  // storage full: continuing wouldn't help
+                    return Reply(500, keepAlive = false)
+                }
+                file.digest.update(buf, 0, n)
+                file.received += n
+            }
+            addProgress(s, n)
+        }
+
+        synchronized(lock) {
+            if (session !== s || file.owner !== owner) return Reply(409, keepAlive = false)
+            runCatching { file.out.close() }
+            s.partial -= entry.id
+            val expected = entry.sha256
+            val ok = expected == null || sha256HexOf(file.digest).equals(expected, ignoreCase = true)
+            if (ok) {
+                val finished = ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }
+                context.contentResolver.update(file.uri, finished, null, null)
+                s.saved += Received(file.uri, file.name, entry.fileType, entry.size)
+            } else {
+                context.contentResolver.delete(file.uri, null, null)
+            }
+            s.done += entry.id
+            if (s.done.size == s.files.size) end(complete = true)
+            return Reply(if (ok) 200 else 422)
+        }
+    }
+
+    /** Where to continue a file. Also takes it away from the old connection, which may look alive for a while. */
+    private fun resume(req: HttpRequest, ip: String): Reply = synchronized(lock) {
+        val (s, info) = sessionFile(req, ip) ?: return Reply(403, keepAlive = false)
+        val file = s.partial[info.id]
+        if (file != null) {
+            file.owner = Any()
+            expire(file, s)
+        }
+        Reply(200, JSONObject().put("offset", file?.received ?: 0L).put("done", info.id in s.done))
+    }
+
+    /** The open session and the file a request is about, if its ids and token are right. Call with `lock` held. */
+    private fun sessionFile(req: HttpRequest, ip: String): Pair<Session, FileInfo>? {
+        val s = session?.takeIf { it.id == req.query["sessionId"] && it.sender.ip == ip } ?: return null
+        val (info, token) = s.files[req.query["fileId"]] ?: return null
+        return if (token == req.query["token"]) s to info else null
+    }
+
+    /** Ends the session if nobody continues `file` in time. Call with `lock` held. */
+    private fun expire(file: PartialFile, s: Session) {
+        val owner = file.owner
+        expiry.postDelayed({
+            // Deleting files is slow: not on the main thread.
+            thread { synchronized(lock) { if (session === s && file.owner === owner) end(complete = false) } }
+        }, RESUME_WINDOW_MS)
+    }
+
+    private fun createFile(info: FileInfo): PartialFile? {
+        val (folder, name) = safeDestination(info.fileName)
         val values = ContentValues().apply {
             put(MediaStore.MediaColumns.DISPLAY_NAME, name)
-            put(MediaStore.MediaColumns.MIME_TYPE, entry.fileType)
+            put(MediaStore.MediaColumns.MIME_TYPE, info.fileType)
             put(MediaStore.MediaColumns.RELATIVE_PATH, "Download/" + folder)
             put(MediaStore.MediaColumns.IS_PENDING, 1)  // hidden from other apps until the upload finishes
         }
-        val uri: Uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
-            ?: return Reply(500, keepAlive = false)
-        val digest = MessageDigest.getInstance("SHA-256")
-        try {
-            resolver.openOutputStream(uri)!!.use { out ->
-                val buf = ByteArray(256 * 1024)
-                while (true) {
-                    val n = req.body.read(buf)
-                    if (n < 0) break
-                    if (synchronized(lock) { session !== s }) throw IOException("cancelled")
-                    out.write(buf, 0, n)
-                    digest.update(buf, 0, n)
-                    addProgress(s, n)
-                }
-            }
-        } catch (e: IOException) {
-            resolver.delete(uri, null, null)
-            // Dropped mid-file: close the session so it doesn't block the next ones.
-            synchronized(lock) { if (session === s) end(complete = false) }
-            return Reply(500, keepAlive = false)
-        }
-
-        val expected = entry.sha256
-        val ok = expected == null || sha256HexOf(digest).equals(expected, ignoreCase = true)
-        if (ok) {
-            resolver.update(uri, ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }, null, null)
-        } else {
-            resolver.delete(uri, null, null)
-        }
-        synchronized(lock) {
-            if (session !== s) return Reply(409)
-            if (ok) s.saved += Received(uri, name, entry.fileType, entry.size)
-            s.done += fileId!!
-            if (s.done.size == s.files.size) end(complete = true)
-        }
-        return Reply(if (ok) 200 else 422)
+        return runCatching {
+            val uri = context.contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)!!
+            PartialFile(uri, name, context.contentResolver.openOutputStream(uri)!!)
+        }.getOrNull()
     }
 
     private fun addProgress(s: Session, n: Int) {
         val report = synchronized(lock) {
+            if (session !== s) return
             s.received += n
             // Report every ~1% so the UI and the notification aren't flooded.
             if (s.received - s.reported >= maxOf(s.total / 100, 1) || s.received >= s.total) {
@@ -265,7 +327,15 @@ class Server(private val context: Context, private val listener: Listener) {
     private fun end(complete: Boolean) {
         val s = session ?: return
         session = null
+        for (file in s.partial.values) {
+            runCatching { file.out.close() }
+            context.contentResolver.delete(file.uri, null, null)
+        }
         listener.finished(s.saved.toList(), complete, s.sender)
+    }
+
+    private companion object {
+        const val RESUME_WINDOW_MS = 60_000L  // how long a file cut off halfway waits for its sender to come back
     }
 
     private fun sha256HexOf(d: MessageDigest) = d.digest().joinToString("") { "%02X".format(it) }
