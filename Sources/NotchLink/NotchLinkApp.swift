@@ -175,6 +175,7 @@ private struct MenuContent: View {
         Button("Open Downloads") {
             NSWorkspace.shared.open(FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask)[0])
         }
+        Button("Pair a Phone…") { model.startPairing() }
         Button("Find Devices") { model.reconnect() }
         Toggle("Open at Login", isOn: Binding(
             get: { SMAppService.mainApp.status == .enabled },

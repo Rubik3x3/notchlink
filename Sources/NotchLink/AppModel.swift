@@ -19,6 +19,12 @@ final class AppModel {
         case transfer(Transfer)
         case done(title: String, detail: String?, files: [URL])
         case text(String, from: String)
+        /// The QR code to pair a phone.
+        case pairing(PairLink)
+        case notification(PhoneNotification)
+        case call(PhoneCall)
+        /// The phone's latest photo or screenshot.
+        case photo(URL)
         case failure(String)
         /// Notice with its own icon (e.g. phone battery low).
         case notice(icon: String, title: String, detail: String)
@@ -32,6 +38,10 @@ final class AppModel {
             case .transfer: "transfer"
             case .done: "done"
             case .text: "text"
+            case .pairing: "pairing"
+            case .notification(let notification): "notification-\(notification.id ?? notification.title)"
+            case .call: "call"
+            case .photo(let url): "photo-\(url.lastPathComponent)"
             case .failure: "failure"
             case .notice: "notice"
             }
@@ -60,8 +70,7 @@ final class AppModel {
 
     private(set) var island = Island.idle
     private(set) var peers: [Peer] = []
-    /// Files received this session, newest first. Shown in the island to open or drag out.
-    private(set) var recent: [URL] = []
+    let shelf = Shelf()
     /// Brief alert in the "ears" of the closed island (like iPhone Live Activities).
     struct Pulse: Equatable {
         enum Trailing: Equatable { case dot(Color), text(String, Color) }
@@ -75,17 +84,32 @@ final class AppModel {
     /// The mouse is over the island (set by IslandPanel).
     var hovering = false {
         didSet {
-            if hovering, !oldValue { reconnect() }
+            if hovering, !oldValue {
+                shelf.refresh()
+                reconnect()
+            }
             // Notices don't auto-dismiss while hovered; they close as soon as the mouse leaves.
-            guard oldValue, !hovering else { return }
+            guard oldValue, !hovering, !writing else { return }
             switch island {
-            case .done, .text: show(.idle)
+            case .done, .text, .photo, .notification: advance()
             default: break
             }
         }
     }
     /// Files are being dragged over the island.
     var dragging = false
+    /// Files are being dragged out of the island: it stays open until they are dropped.
+    var draggingOut = false
+    /// The reply field has the keyboard: the notification stays until it is sent or left.
+    var writing = false {
+        didSet {
+            guard writing != oldValue else { return }
+            onWriting?(writing)
+            if !writing, !hovering, case .notification = island { scheduleDismiss(after: 2) }
+        }
+    }
+    /// Lets IslandPanel take and give back the keyboard.
+    var onWriting: ((Bool) -> Void)?
     var notch = NotchGeometry.current()
     var autoAccept = UserDefaults.standard.bool(forKey: "autoAccept") {
         didSet { UserDefaults.standard.set(autoAccept, forKey: "autoAccept") }
@@ -97,7 +121,7 @@ final class AppModel {
 
     var expanded: Bool {
         switch island {
-        case .idle, .transfer: hovering || dragging
+        case .idle, .transfer: hovering || dragging || draggingOut
         default: true
         }
     }
@@ -117,6 +141,10 @@ final class AppModel {
     private var dismissTask: Task<Void, Never>?
     private var pulseTask: Task<Void, Never>?
     private var receivingFrom = ""
+    /// The user cancelled the transfer being received, so its end isn't an error.
+    private var receiveCancelled = false
+    private(set) var notifications = NotificationQueue()
+    private(set) var callSilenced = false
 
     /// Private mode: only trusted devices are served, and the network announcement carries no name or model.
     /// Everyone else can neither see nor send anything.
@@ -126,12 +154,14 @@ final class AppModel {
             updateAllowed()
         }
     }
-    /// Copy for the server, which runs off the main thread: nil = serve everyone.
+    /// Copies for the server, which runs off the main thread. `allowed`: nil = serve everyone.
     private let allowed = OSAllocatedUnfairLock<Set<String>?>(initialState: nil)
+    private let trustedCopy = OSAllocatedUnfairLock<Set<String>>(initialState: [])
 
     private func updateAllowed() {
-        let value = privateMode ? trusted : nil
-        allowed.withLock { $0 = value }
+        let (current, limit) = (trusted, privateMode ? trusted : nil)
+        trustedCopy.withLock { $0 = current }
+        allowed.withLock { $0 = limit }
     }
 
     /// What goes out over multicast, readable by anyone on the network: no personal data in private mode.
@@ -208,7 +238,6 @@ final class AppModel {
             while let self {
                 self.announce()
                 await self.checkPeers()
-                await self.checkSetup()
                 try? await Task.sleep(for: .seconds(20))
             }
         }
@@ -221,10 +250,15 @@ final class AppModel {
         network.start(queue: .main)
         Task { [weak self] in
             while let self {
-                let netstat = await Task.detached { Self.output("/usr/sbin/netstat", ["-anp", "tcp"]) }.value
-                self.updateViewers(Self.parseViewers(netstat))
+                self.updateViewers(await Task.detached { SystemStatus.viewers() }.value)
                 try? await Task.sleep(for: .seconds(3))
             }
+        }
+        // The settings only matter in the menu: check them now and each time it opens.
+        Task { await checkSetup() }
+        NotificationCenter.default.addObserver(forName: NSMenu.didBeginTrackingNotification, object: nil,
+                                               queue: .main) { [weak self] _ in
+            Task { @MainActor in await self?.checkSetup() }
         }
     }
 
@@ -253,6 +287,10 @@ final class AppModel {
         handlers.notchlink = { [weak self] message, peer in
             Task { @MainActor in self?.received(message, from: peer) }
         }
+        handlers.pair = { [weak self] key, peer in await self?.pair(key: key, with: peer) ?? false }
+        handlers.trusted = { [trustedCopy] fingerprint in trustedCopy.withLock { $0.contains(fingerprint) } }
+        handlers.photoFolder = { Shelf.photoFolder }
+        handlers.photo = { [weak self] url in Task { @MainActor in self?.received(photo: url) } }
         let server = LocalSendServer(handlers: handlers)
         self.server = server
         Task {
@@ -402,22 +440,107 @@ final class AppModel {
         if let command = message.command, let error = RemoteControl.run(command) {
             show(.failure(error))
         }
+        if message.command == "dismissed", let id = message.id { dismissed(id) }
+        if let call = message.call { received(call) }
         guard let notification = message.notification else { return }
-        // Don't cover a pending request, transfer or choice.
+        if let code = notification.code {
+            copyToPasteboard(code)  // like on iPhone: ready to paste
+        }
+        notifications.add(notification)
         switch island {
-        case .idle, .notice, .text, .done: break
+        // An update of the one on screen: refresh it, unless the user is answering it.
+        case .notification(let shown) where shown.id == notification.id && !writing: show(.notification(notification))
+        case .idle, .notice: show(.idle)
+        default: break  // it waits its turn
+        }
+    }
+
+    /// Closes the notification on screen, here and on the phone, and shows the next one.
+    func dismissNotification() {
+        if case .notification(let shown) = island, let id = shown.id {
+            tellPhone(NotchLinkMessage(command: "dismiss", id: id))
+        }
+        advance()
+    }
+
+    /// Answers the notification on screen.
+    func reply(_ text: String) {
+        guard case .notification(let shown) = island, let id = shown.id, let phone, let client else { return }
+        notifications.next()
+        Task {
+            do {
+                try await client.command(NotchLinkMessage(command: "reply", id: id, text: text), to: phone)
+                show(.done(title: String(localized: "Reply sent"), detail: text, files: []))
+            } catch {
+                // Keep what they wrote: they can paste it on the phone.
+                copyToPasteboard(text)
+                show(.failure(String(localized: "Couldn't reply. Your text was copied.")))
+            }
+        }
+    }
+
+    /// Read or dismissed on the phone.
+    private func dismissed(_ id: String) {
+        guard !writing else { return }
+        if case .notification(let shown) = island, shown.id == id { advance() } else { notifications.remove(id: id) }
+    }
+
+    private func received(_ call: PhoneCall) {
+        if case .call(let shown) = island {
+            if shown.id == call.id, !call.ringing { show(.idle) }
+            return
+        }
+        guard call.ringing else { return }
+        // Don't cover a transfer request, a transfer or something the user is doing.
+        switch island {
+        case .idle, .notice, .text, .done, .photo, .failure: break
+        case .notification where !writing: break
         default: return
         }
-        var detail = notification.text
-        if let code = notification.code {
-            // Like on iPhone: the code is ready to paste.
-            NSPasteboard.general.clearContents()
-            NSPasteboard.general.setString(code, forType: .string)
-            detail = String(localized: "Code \(code) copied · ⌘V")
+        callSilenced = false
+        show(.call(call))
+    }
+
+    func silenceCall() {
+        callSilenced = true
+        tellPhone(NotchLinkMessage(command: "silence"))
+    }
+
+    /// Sends a command whose failure isn't worth interrupting for.
+    private func tellPhone(_ message: NotchLinkMessage) {
+        guard let phone, let client else { return }
+        Task { try? await client.command(message, to: phone) }
+    }
+
+    private func received(photo url: URL) {
+        shelf.add([url])
+        switch island {
+        case .idle, .notice, .photo: show(.photo(url))
+        default: break  // it's on the shelf
         }
-        let icon = notification.code == nil ? "bell.fill" : "key.fill"
-        let title = notification.title.isEmpty ? notification.app : "\(notification.app) · \(notification.title)"
-        show(.notice(icon: icon, title: title, detail: detail))
+    }
+
+    // MARK: Pairing
+
+    /// Shows the QR code in the island for two minutes.
+    func startPairing() {
+        guard let identity else { return }
+        show(.pairing(PairLink(addresses: MulticastDiscovery.addresses(), fingerprint: identity.fingerprint)))
+    }
+
+    /// A phone scanned the code. The key works only while that code is on screen.
+    private func pair(key: String, with peer: Peer) -> Bool {
+        guard case .pairing(let link) = island, key == link.key else { return false }
+        trust(peer.id)
+        seen(peer)
+        NSSound(named: "Glass")?.play()
+        show(.done(title: String(localized: "Paired"), detail: peer.info.alias, files: []))
+        return true
+    }
+
+    private func trust(_ id: String) {
+        trusted.insert(id)
+        UserDefaults.standard.set(Array(trusted), forKey: "trusted")
     }
 
     /// Makes the phone ring at full volume, even on silent, until someone stops it there.
@@ -457,64 +580,13 @@ final class AppModel {
         show(.notice(icon: Self.viewerIcon, title: String(localized: "Screen being shared"), detail: name))
     }
 
-    /// Output of a system tool, or "" if it couldn't run. Blocks: call off the main thread.
-    /// `netstat` and `pmset` are used because Screen Sharing and Wake-on-LAN are system features with no public API.
-    nonisolated static func output(_ tool: String, _ args: [String]) -> String {
-        let process = Process()
-        process.executableURL = URL(fileURLWithPath: tool)
-        process.arguments = args
-        let pipe = Pipe()
-        process.standardOutput = pipe
-        guard (try? process.run()) != nil else { return "" }
-        let data = pipe.fileHandleForReading.readDataToEndOfFile()
-        process.waitUntilExit()
-        return String(decoding: data, as: UTF8.self)
-    }
-
-    /// From `netstat -anp tcp` output: remote IPs of ESTABLISHED connections to local port 5900.
-    nonisolated static func parseViewers(_ netstat: String) -> Set<String> {
-        var ips = Set<String>()
-        for line in netstat.split(separator: "\n") {
-            // Columns: proto, recv-q, send-q, local (ip.port), remote (ip.port), state.
-            let columns = line.split(separator: " ")
-            guard columns.count >= 6, columns[5] == "ESTABLISHED", columns[3].hasSuffix(".5900") else { continue }
-            let remote = columns[4]
-            guard let lastDot = remote.lastIndex(of: ".") else { continue }
-            ips.insert(String(remote[..<lastDot]))
-        }
-        return ips
-    }
-
     // MARK: Required macOS settings
 
-    /// What is enabled on the Mac. Each missing feature appears in the menu with a shortcut to its setting.
-    struct Setup: Equatable {
-        /// Accessibility: the phone controls music, volume and lock by simulating key presses.
-        var accessibility = true
-        /// Screen Sharing (VNC on port 5900): the phone views and controls the Mac.
-        var screenSharing = true
-        /// "Wake for network access" (womp): the phone wakes the sleeping Mac.
-        var wakeOnLAN = true
-        /// Homebrew's scrcpy: window with the phone's screen and camera.
-        var scrcpy = true
-
-        var ready: Bool { accessibility && screenSharing && wakeOnLAN && scrcpy }
-    }
     private(set) var setup = Setup()
 
     func checkSetup() async {
-        let (netstat, pmset) = await Task.detached {
-            (Self.output("/usr/sbin/netstat", ["-anp", "tcp"]), Self.output("/usr/bin/pmset", ["-g"]))
-        }.value
-        let isListeningOnVNCPort = netstat.split(separator: "\n").contains {
-            $0.contains(".5900 ") && $0.contains("LISTEN")
-        }
-        let isWakeForNetworkOn = pmset.split(separator: "\n").contains { $0.split(separator: " ") == ["womp", "1"] }
-        let now = Setup(accessibility: AXIsProcessTrusted(),
-                        screenSharing: isListeningOnVNCPort,
-                        wakeOnLAN: isWakeForNetworkOn,
-                        scrcpy: PhoneTools.path("scrcpy") != nil)
-        if now != setup { setup = now }  // assigning anyway would notify the views every 20 s
+        let now = await Task.detached { SystemStatus.setup() }.value
+        if now != setup { setup = now }
     }
 
     // MARK: Screen and camera (scrcpy)
@@ -601,13 +673,27 @@ final class AppModel {
         start(files, to: peer, title: title, done: doneState)
     }
 
-    /// Manual "universal clipboard": sends the text copied on the Mac.
+    /// Manual "universal clipboard": sends whatever is copied on the Mac, be it files, an image or text.
     func sendClipboard(to peer: Peer) {
-        guard let text = NSPasteboard.general.string(forType: .string), !text.isEmpty else {
-            return show(.failure(String(localized: "The clipboard has no text")))
+        let pasteboard = NSPasteboard.general
+        let filesOnly: [NSPasteboard.ReadingOptionKey: Any] = [.urlReadingFileURLsOnly: true]
+        if let files = pasteboard.readObjects(forClasses: [NSURL.self], options: filesOnly) as? [URL], !files.isEmpty {
+            return send(files, to: peer)
+        }
+        guard let text = pasteboard.string(forType: .string), !text.isEmpty else {
+            if let image = clipboardImage(pasteboard) { return send([image], to: peer) }
+            return show(.failure(String(localized: "The clipboard is empty")))
         }
         let doneState = Island.done(title: String(localized: "Text sent to \(peer.info.alias)"), detail: text, files: [])
         start([.text(text)], to: peer, title: String(localized: "Clipboard"), done: doneState)
+    }
+
+    /// The copied image (e.g. a screenshot taken with ⌃⇧⌘4) as a PNG file, or nil if there is none.
+    private func clipboardImage(_ pasteboard: NSPasteboard) -> URL? {
+        guard let data = pasteboard.data(forType: .png) ?? pasteboard.data(forType: .tiff),
+              let png = NSBitmapImageRep(data: data)?.representation(using: .png, properties: [:]) else { return nil }
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("Clipboard.png")
+        return (try? png.write(to: url)).map { url }
     }
 
     private func start(_ files: [OutgoingFile], to peer: Peer, title: String, done: Island) {
@@ -654,13 +740,20 @@ final class AppModel {
     }
 
     func cancelTransfer() {
-        sendTask?.cancel()  // receiving can't be cancelled from here: the phone handles that
+        guard case .transfer(let transfer) = island else { return }
+        if transfer.sending {
+            sendTask?.cancel()
+        } else {
+            receiveCancelled = true
+            Task { await server?.cancelReceiving() }
+        }
     }
 
     // MARK: Receiving
 
     private func ask(_ request: IncomingRequest) async -> Bool {
         receivingFrom = request.sender.info.alias
+        receiveCancelled = false
         if autoAccept || trusted.contains(request.sender.id) { return true }
         decision?.resume(returning: false)
         show(.incoming(request))
@@ -676,8 +769,7 @@ final class AppModel {
     /// Answer to the incoming request. `always` also remembers the device so it isn't asked again.
     func decide(_ accept: Bool, always: Bool = false) {
         if always, case .incoming(let request) = island {
-            trusted.insert(request.sender.id)
-            UserDefaults.standard.set(Array(trusted), forKey: "trusted")
+            trust(request.sender.id)
         }
         guard let decision else { return }
         self.decision = nil
@@ -724,10 +816,9 @@ final class AppModel {
             }
         case .finished(let saved, let complete):
             guard !saved.isEmpty else {
-                return show(complete ? .idle : .failure(String(localized: "Transfer cancelled")))
+                return show(complete || receiveCancelled ? .idle : .failure(String(localized: "Transfer cancelled")))
             }
-            let olderFiles = recent.filter { !saved.contains($0) }
-            recent = Array((saved.reversed() + olderFiles).prefix(12))
+            shelf.add(saved.reversed())
             NSSound(named: "Glass")?.play()
             let detail = saved.count == 1
                 ? saved[0].lastPathComponent
@@ -739,13 +830,43 @@ final class AppModel {
 
     private func received(text: String, from peer: Peer) {
         // Like Apple's Universal Clipboard: whatever the phone sends ends up copied on the Mac.
-        NSPasteboard.general.clearContents()
-        NSPasteboard.general.setString(text, forType: .string)
+        copyToPasteboard(text)
         NSSound(named: "Pop")?.play()
         show(.text(text, from: peer.info.alias))
     }
 
-    // MARK: NotchLink
+    // MARK: Files at hand
+
+    func copy(_ urls: [URL]) {
+        FileActions.copy(urls)
+        show(.done(title: String(localized: "Copied"), detail: String(localized: "Paste with ⌘V"), files: []))
+    }
+
+    /// Recognizes the text in an image and copies it.
+    func copyText(in image: URL) {
+        Task {
+            let text = await Task.detached { FileActions.text(in: image) }.value
+            guard !text.isEmpty else { return show(.failure(String(localized: "No text found in the image"))) }
+            copyToPasteboard(text)
+            show(.done(title: String(localized: "Text copied"), detail: text, files: []))
+        }
+    }
+
+    func save(_ url: URL) {
+        do {
+            let saved = try FileActions.saveToDownloads(url)
+            show(.done(title: String(localized: "Saved to Downloads"), detail: saved.lastPathComponent, files: [saved]))
+        } catch {
+            show(.failure(error.localizedDescription))
+        }
+    }
+
+    private func copyToPasteboard(_ text: String) {
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(text, forType: .string)
+    }
+
+    // MARK: Island
 
     private func updateProgress(_ value: Double) {
         guard case .transfer(var transfer) = island else { return }
@@ -755,21 +876,38 @@ final class AppModel {
 
     func show(_ state: Island) {
         if case .failure(let message) = state { log.error("\(message, privacy: .public)") }
-        island = state
+        // Going back to rest is the moment for the notifications that were waiting.
+        if case .idle = state, let waiting = notifications.current {
+            island = .notification(waiting)
+        } else {
+            island = state
+        }
         dismissTask?.cancel()
-        let seconds: Double? = switch state {
-        case .done, .text: 5
-        case .failure: 7
-        case .notice: 5
+        let seconds: Double? = switch island {
+        case .done, .text, .notice: 5
+        case .notification: notifications.items.count > 1 ? 4 : 6
+        case .failure, .photo: 7
         case .choose: 30
+        case .call: 60  // in case the phone never says it ended
+        case .pairing: 120
         default: nil
         }
-        guard let seconds else { return }
+        if let seconds { scheduleDismiss(after: seconds) }
+    }
+
+    private func scheduleDismiss(after seconds: Double) {
+        dismissTask?.cancel()
         dismissTask = Task { [weak self] in
             try? await Task.sleep(for: .seconds(seconds))
-            guard !Task.isCancelled, let self, !self.hovering else { return }
-            self.island = .idle
+            guard !Task.isCancelled, let self, !self.hovering, !self.writing, !self.draggingOut else { return }
+            self.advance()
         }
+    }
+
+    /// Done with what is on screen: the next notification, or back behind the notch.
+    private func advance() {
+        if case .notification = island { notifications.next() }
+        show(.idle)
     }
 
     /// Informational notice in the island (instructions for a next step), with the info icon.

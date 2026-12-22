@@ -80,7 +80,9 @@ private struct Fixture {
 
     func randomFile(_ name: String, size: Int) throws -> URL {
         let url = folder.appendingPathComponent(name)
-        try Data((0..<size).map { UInt8(truncatingIfNeeded: $0 &* 31 ^ ($0 >> 9)) }).write(to: url)
+        var data = Data(count: size)
+        data.withUnsafeMutableBytes { arc4random_buf($0.baseAddress, size) }
+        try data.write(to: url)
         return url
     }
 }

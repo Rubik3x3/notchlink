@@ -56,6 +56,14 @@ final class IslandPanel: NSPanel {
         })
         host.sizingOptions = []
         contentView = host
+        // Only a text field takes the keyboard, so clicking a button doesn't interrupt typing in another app.
+        becomesKeyOnlyIfNeeded = true
+        model.onWriting = { [weak self] writing in
+            guard let self, !writing, self.isKeyWindow else { return }
+            // Closing a panel is the only way to return the keyboard to the app in front.
+            self.orderOut(nil)
+            self.orderFrontRegardless()
+        }
         place()
 
         let events: NSEvent.EventTypeMask = [.mouseMoved, .leftMouseDragged, .leftMouseDown, .leftMouseUp]
@@ -69,6 +77,9 @@ final class IslandPanel: NSPanel {
         }
         if let localMonitor { monitors.append(localMonitor) }
     }
+
+    // Borderless panels refuse the keyboard by default; the reply field needs it.
+    override var canBecomeKey: Bool { true }
 
     private func handle(_ event: NSEvent) {
         track()
@@ -107,6 +118,7 @@ final class IslandPanel: NSPanel {
 
     /// Enables clicks only over the island and tells the model whether the mouse entered or left.
     private func track() {
+        guard !model.draggingOut else { return }
         // A few extra points around the island make the notch easy to hit.
         var hit = CGRect(x: frame.midX - islandSize.width / 2 - 8, y: frame.maxY - islandSize.height - 8,
                          width: islandSize.width + 16, height: islandSize.height + 8)

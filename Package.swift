@@ -10,6 +10,7 @@ let package = Package(
         .target(name: "LocalSendKit"),
         .executableTarget(name: "NotchLink", dependencies: ["LocalSendKit"]),
         .testTarget(name: "LocalSendKitTests", dependencies: ["LocalSendKit"]),
+        .testTarget(name: "NotchLinkTests", dependencies: ["NotchLink"]),
     ],
     swiftLanguageModes: [.v5]
 )
