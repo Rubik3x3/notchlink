@@ -1,0 +1,39 @@
+name: Bug report
+description: Something doesn't work as the README says
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: mac
+    attributes:
+      label: Mac
+      placeholder: MacBook Air M4, macOS 15.2
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Phone
+      description: Include the vendor skin. Many background problems are specific to one.
+      placeholder: Xiaomi 14T, Android 16, HyperOS 3
+    validations:
+      required: true
+  - type: dropdown
+    id: network
+    attributes:
+      label: Connection
+      options: [Same Wi-Fi, Phone hotspot, USB tethering]
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: See "Troubleshooting" in the README for the commands. Remove anything private first.
+      render: text
