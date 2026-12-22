@@ -21,7 +21,6 @@
 "No files to send" = "送信するファイルがありません";
 "%lld files" = "%lld 個のファイル";
 "Sent to %@" = "%@ に送信しました";
-"The clipboard has no text" = "クリップボードにテキストがありません";
 "Clipboard" = "クリップボード";
 "Text sent to %@" = "%@ にテキストを送信しました";
 "A transfer is already in progress" = "転送は既に進行中です";
@@ -112,3 +111,37 @@
 "Reconnect %@" = "%@ に再接続";
 "Ringing…" = "鳴らしています…";
 "Tap Stop on %@ when you find it" = "見つけたら %@ で「停止」をタップしてください";
+
+/* Pairing, messages, calls, photos and the shelf */
+"Pair a Phone…" = "スマートフォンをペアリング…";
+"Pair Your Phone" = "スマートフォンをペアリング";
+"Pair your phone" = "スマートフォンをペアリング";
+"Tap Pair and point it at this code" = "「ペアリング」をタップしてこのコードに向ける";
+"Both devices stay paired. The code only works once." = "2台はペアリングされたままになります。コードは1回だけ有効です。";
+"Pairing code" = "ペアリングコード";
+"Paired" = "ペアリングしました";
+"Dismiss on both devices" = "両方のデバイスで消去";
+"Reply…" = "返信…";
+"Reply sent" = "返信しました";
+"Couldn't reply. Your text was copied." = "返信できませんでした。テキストはコピーされました。";
+"Incoming call" = "着信";
+"Silence" = "消音";
+"Silenced" = "消音しました";
+"New photo" = "新しい写真";
+"Drag it into any app" = "どのアプリにもドラッグできます";
+"Copy" = "コピー";
+"Copy Text" = "テキストをコピー";
+"Copy Text in Image" = "画像内のテキストをコピー";
+"Save" = "保存";
+"Save to Downloads" = "「ダウンロード」に保存";
+"Saved to Downloads" = "「ダウンロード」に保存しました";
+"Copied" = "コピーしました";
+"Text copied" = "テキストをコピーしました";
+"Paste with ⌘V" = "⌘Vでペースト";
+"No text found in the image" = "画像にテキストが見つかりません";
+"Shelf" = "シェルフ";
+"Remove from Shelf" = "シェルフから削除";
+"Send with AirDrop" = "AirDropで送信";
+"Show in Finder" = "Finderに表示";
+"The clipboard is empty" = "クリップボードは空です";
+"%lld more" = "他%lld件";

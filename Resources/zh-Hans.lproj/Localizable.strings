@@ -21,7 +21,6 @@
 "No files to send" = "没有可发送的文件";
 "%lld files" = "%lld 个文件";
 "Sent to %@" = "已发送至 %@";
-"The clipboard has no text" = "剪贴板中没有文本";
 "Clipboard" = "剪贴板";
 "Text sent to %@" = "文本已发送至 %@";
 "A transfer is already in progress" = "已有传输正在进行";
@@ -112,3 +111,37 @@
 "Reconnect %@" = "重新连接 %@";
 "Ringing…" = "正在响铃…";
 "Tap Stop on %@ when you find it" = "找到后在 %@ 上点按“停止”";
+
+/* Pairing, messages, calls, photos and the shelf */
+"Pair a Phone…" = "配对手机…";
+"Pair Your Phone" = "配对你的手机";
+"Pair your phone" = "配对你的手机";
+"Tap Pair and point it at this code" = "轻点“配对”并对准此二维码";
+"Both devices stay paired. The code only works once." = "两台设备将保持配对。二维码仅可使用一次。";
+"Pairing code" = "配对二维码";
+"Paired" = "已配对";
+"Dismiss on both devices" = "在两台设备上关闭";
+"Reply…" = "回复…";
+"Reply sent" = "已回复";
+"Couldn't reply. Your text was copied." = "无法回复，你的文字已拷贝。";
+"Incoming call" = "来电";
+"Silence" = "静音";
+"Silenced" = "已静音";
+"New photo" = "新照片";
+"Drag it into any app" = "拖入任意 App";
+"Copy" = "拷贝";
+"Copy Text" = "拷贝文字";
+"Copy Text in Image" = "拷贝图像中的文字";
+"Save" = "存储";
+"Save to Downloads" = "存储到“下载”";
+"Saved to Downloads" = "已存储到“下载”";
+"Copied" = "已拷贝";
+"Text copied" = "文字已拷贝";
+"Paste with ⌘V" = "按 ⌘V 粘贴";
+"No text found in the image" = "图像中未找到文字";
+"Shelf" = "暂存架";
+"Remove from Shelf" = "从暂存架移除";
+"Send with AirDrop" = "用隔空投送发送";
+"Show in Finder" = "在访达中显示";
+"The clipboard is empty" = "剪贴板为空";
+"%lld more" = "还有 %lld 条";

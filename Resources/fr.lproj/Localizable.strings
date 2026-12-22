@@ -21,7 +21,6 @@
 "No files to send" = "Aucun fichier à envoyer";
 "%lld files" = "%lld fichiers";
 "Sent to %@" = "Envoyé à %@";
-"The clipboard has no text" = "Le presse-papiers ne contient pas de texte";
 "Clipboard" = "Presse-papiers";
 "Text sent to %@" = "Texte envoyé à %@";
 "A transfer is already in progress" = "Un transfert est déjà en cours";
@@ -112,3 +111,37 @@
 "Reconnect %@" = "Reconnecter %@";
 "Ringing…" = "Sonnerie en cours…";
 "Tap Stop on %@ when you find it" = "Touchez Arrêter sur %@ une fois retrouvé";
+
+/* Pairing, messages, calls, photos and the shelf */
+"Pair a Phone…" = "Associer un téléphone…";
+"Pair Your Phone" = "Associer votre téléphone";
+"Pair your phone" = "Associez votre téléphone";
+"Tap Pair and point it at this code" = "Touchez Associer et visez ce code";
+"Both devices stay paired. The code only works once." = "Les deux appareils restent associés. Le code ne sert qu’une fois.";
+"Pairing code" = "Code d’association";
+"Paired" = "Associé";
+"Dismiss on both devices" = "Ignorer sur les deux appareils";
+"Reply…" = "Répondre…";
+"Reply sent" = "Réponse envoyée";
+"Couldn't reply. Your text was copied." = "Réponse impossible. Votre texte a été copié.";
+"Incoming call" = "Appel entrant";
+"Silence" = "Silence";
+"Silenced" = "Sonnerie coupée";
+"New photo" = "Nouvelle photo";
+"Drag it into any app" = "Glissez-la dans une app";
+"Copy" = "Copier";
+"Copy Text" = "Copier le texte";
+"Copy Text in Image" = "Copier le texte de l’image";
+"Save" = "Enregistrer";
+"Save to Downloads" = "Enregistrer dans Téléchargements";
+"Saved to Downloads" = "Enregistré dans Téléchargements";
+"Copied" = "Copié";
+"Text copied" = "Texte copié";
+"Paste with ⌘V" = "Collez avec ⌘V";
+"No text found in the image" = "Aucun texte trouvé dans l’image";
+"Shelf" = "Étagère";
+"Remove from Shelf" = "Retirer de l’étagère";
+"Send with AirDrop" = "Envoyer avec AirDrop";
+"Show in Finder" = "Afficher dans le Finder";
+"The clipboard is empty" = "Le presse-papiers est vide";
+"%lld more" = "%lld de plus";

@@ -21,7 +21,6 @@
 "No files to send" = "No files to send";
 "%lld files" = "%lld files";
 "Sent to %@" = "Sent to %@";
-"The clipboard has no text" = "The clipboard has no text";
 "Clipboard" = "Clipboard";
 "Text sent to %@" = "Text sent to %@";
 "A transfer is already in progress" = "A transfer is already in progress";
@@ -112,3 +111,37 @@
 "Reconnect %@" = "Reconnect %@";
 "Ringing…" = "Ringing…";
 "Tap Stop on %@ when you find it" = "Tap Stop on %@ when you find it";
+
+/* Pairing, messages, calls, photos and the shelf */
+"Pair a Phone…" = "Pair a Phone…";
+"Pair Your Phone" = "Pair Your Phone";
+"Pair your phone" = "Pair your phone";
+"Tap Pair and point it at this code" = "Tap Pair and point it at this code";
+"Both devices stay paired. The code only works once." = "Both devices stay paired. The code only works once.";
+"Pairing code" = "Pairing code";
+"Paired" = "Paired";
+"Dismiss on both devices" = "Dismiss on both devices";
+"Reply…" = "Reply…";
+"Reply sent" = "Reply sent";
+"Couldn't reply. Your text was copied." = "Couldn't reply. Your text was copied.";
+"Incoming call" = "Incoming call";
+"Silence" = "Silence";
+"Silenced" = "Silenced";
+"New photo" = "New photo";
+"Drag it into any app" = "Drag it into any app";
+"Copy" = "Copy";
+"Copy Text" = "Copy Text";
+"Copy Text in Image" = "Copy Text in Image";
+"Save" = "Save";
+"Save to Downloads" = "Save to Downloads";
+"Saved to Downloads" = "Saved to Downloads";
+"Copied" = "Copied";
+"Text copied" = "Text copied";
+"Paste with ⌘V" = "Paste with ⌘V";
+"No text found in the image" = "No text found in the image";
+"Shelf" = "Shelf";
+"Remove from Shelf" = "Remove from Shelf";
+"Send with AirDrop" = "Send with AirDrop";
+"Show in Finder" = "Show in Finder";
+"The clipboard is empty" = "The clipboard is empty";
+"%lld more" = "%lld more";
