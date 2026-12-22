@@ -14,3 +14,10 @@ import Testing
     #expect(message.notification?.code == "123456")
     #expect(message.command == nil)
 }
+
+@Test func pairLinkCarriesEveryAddress() {
+    let link = PairLink(addresses: ["192.168.0.5", "172.20.10.2"], fingerprint: "AB12")
+    #expect(link.text == "notchlink:pair?ip=192.168.0.5&ip=172.20.10.2&fp=AB12&key=\(link.key)")
+    #expect(link.key.count == 32)
+    #expect(link.key != PairLink(addresses: [], fingerprint: "").key)
+}

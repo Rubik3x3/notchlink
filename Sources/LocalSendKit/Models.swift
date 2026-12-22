@@ -44,25 +44,6 @@ public struct DeviceInfo: Codable, Hashable, Sendable {
     }
 }
 
-/// NotchLink extension (POST /api/localsend/v2/notchlink, unused by LocalSend): a phone notification to show
-/// in the notch, or a command: remote control of the Mac (see RemoteControl in the app), or "ring" for the phone.
-public struct NotchLinkMessage: Codable, Sendable {
-    public var notification: PhoneNotification?
-    public var command: String?
-
-    public init(command: String) {
-        self.command = command
-    }
-}
-
-public struct PhoneNotification: Codable, Sendable {
-    public var app: String
-    public var title: String
-    public var text: String
-    /// Verification code the phone found in the text, if any.
-    public var code: String?
-}
-
 public struct FileMetadata: Codable, Hashable, Sendable {
     public var modified: String?
     public var accessed: String?

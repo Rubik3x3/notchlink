@@ -1,6 +1,7 @@
 // LocalSend HTTPS server: RECEIVES files and text from the phone.
 // Serves /register (discovery), /prepare-upload (the request; the UI asks whether to accept),
-// /upload (each file's bytes, straight to disk) and /cancel. Started by AppModel.
+// /upload (each file's bytes, straight to disk), /resume (continue a file after a dropped connection) and /cancel,
+// plus NotchLink's own /pair, /notchlink and /photo. Started by AppModel.
 import CryptoKit
 import Foundation
 import Network
@@ -34,6 +35,13 @@ public actor LocalSendServer {
         public var allow: @Sendable (String) -> Bool
         /// NotchLink message (notification or command). The Peer carries the certificate's fingerprint.
         public var notchlink: @Sendable (NotchLinkMessage, Peer) -> Void = { _, _ in }
+        /// Someone scanned the pairing code. Return true if the key is the one on screen; the app then trusts the Peer.
+        public var pair: @Sendable (String, Peer) async -> Bool = { _, _ in false }
+        /// Whether the user trusts this fingerprint. With private mode off, `allow` lets in devices that aren't.
+        public var trusted: @Sendable (String) -> Bool = { _ in false }
+        /// Folder for the phone's latest photos, and what to do when one arrives.
+        public var photoFolder: @Sendable () -> URL = { FileManager.default.temporaryDirectory }
+        public var photo: @Sendable (URL) -> Void = { _ in }
 
         public init(info: @escaping @Sendable () -> DeviceInfo,
                     destination: @escaping @Sendable () -> URL,
@@ -59,11 +67,26 @@ public actor LocalSendServer {
         let senderIP: String
         let files: [String: (info: FileInfo, token: String)]
         let total: Int64
-        var started: Set<String> = []
+        var partial: [String: PartialFile] = [:]
         var done: Set<String> = []
         var saved: [URL] = []
         var received: Int64 = 0
         var reported: Int64 = 0
+    }
+
+    /// A file being received. It outlives a dropped connection, so the sender can continue where it stopped.
+    private final class PartialFile {
+        let url: URL
+        let handle: FileHandle
+        var hasher = SHA256()
+        var received: Int64 = 0
+        /// The connection writing to it. A newer one takes over by changing it, and the old one stops.
+        var owner = UUID()
+
+        init(url: URL) throws {
+            self.url = url
+            handle = try FileHandle(forWritingTo: url)
+        }
     }
 
     private struct Reply {
@@ -71,6 +94,10 @@ public actor LocalSendServer {
         var body = Data()
         var keepAlive = true
     }
+
+    private static let api = "/api/localsend/v2/"
+    /// How long a file cut off halfway waits for its sender to come back.
+    private static let resumeWindow = Duration.seconds(60)
 
     private let handlers: Handlers
     private var listener: NWListener?
@@ -119,7 +146,9 @@ public actor LocalSendServer {
         do {
             while let head = try await reader.readHead() {
                 // TLS handshake is done: without a certificate or permission, nothing is answered (not even /info).
-                guard let sender = Self.fingerprint(of: connection), handlers.allow(sender) else {
+                // Only /pair is open to strangers: it checks the key in the QR code.
+                guard let sender = Self.fingerprint(of: connection),
+                      handlers.allow(sender) || head.path == Self.api + "pair" else {
                     try await connection.sendAll(HTTPResponse.encode(status: 403, body: Data(), keepAlive: false))
                     return
                 }
@@ -146,9 +175,8 @@ public actor LocalSendServer {
     }
 
     private func route(_ head: HTTPRequestHead, _ reader: HTTPReader, _ ip: String, _ sender: String) async -> Reply {
-        let api = "/api/localsend/v2/"
-        guard head.path.hasPrefix(api) else { return Reply(status: 404, keepAlive: false) }
-        switch (head.method, String(head.path.dropFirst(api.count))) {
+        guard head.path.hasPrefix(Self.api) else { return Reply(status: 404, keepAlive: false) }
+        switch (head.method, String(head.path.dropFirst(Self.api.count))) {
         case ("POST", "register"):
             guard var info: DeviceInfo = await json(reader, limit: 64 * 1024) else {
                 return Reply(status: 400, keepAlive: false)
@@ -165,12 +193,27 @@ public actor LocalSendServer {
                                   port: nil, protocol: nil)
             handlers.notchlink(message, Peer(info: info, ip: ip))
             return Reply(status: 204)
+        case ("POST", "pair"):
+            guard let request: PairRequest = await json(reader, limit: 64 * 1024) else {
+                return Reply(status: 400, keepAlive: false)
+            }
+            var info = request.info
+            info.fingerprint = sender
+            guard await handlers.pair(request.key, Peer(info: info, ip: ip)) else {
+                return Reply(status: 403, keepAlive: false)
+            }
+            return Reply(status: 200, body: encode(handlers.info()))
+        case ("POST", "photo"):
+            guard handlers.trusted(sender) else { return Reply(status: 403, keepAlive: false) }
+            return await photo(named: head.query["name"] ?? "photo.jpg", reader)
         case ("GET", "info"):
             return Reply(status: 200, body: encode(handlers.info()))
         case ("POST", "prepare-upload"):
             return await prepare(reader, ip, sender)
         case ("POST", "upload"):
             return await upload(head.query, reader, ip)
+        case ("GET", "resume"):
+            return resume(head.query, ip)
         case ("POST", "cancel"):
             _ = try? await reader.readBody(limit: 64 * 1024)
             if let current = session, current.id == head.query["sessionId"], current.senderIP == ip {
@@ -214,62 +257,124 @@ public actor LocalSendServer {
     }
 
     private func upload(_ query: [String: String], _ reader: HTTPReader, _ ip: String) async -> Reply {
-        guard let current = session, current.id == query["sessionId"], current.senderIP == ip,
-              let fileId = query["fileId"], let entry = current.files[fileId], entry.token == query["token"],
-              !current.started.contains(fileId)
+        guard let (current, fileId, entry) = sessionFile(query, ip), !current.done.contains(fileId)
         else { return Reply(status: 403, keepAlive: false) }
-        session?.started.insert(fileId)
 
-        // No `await` between picking the name and creating the file: the actor guarantees two uploads never
-        // pick the same one.
-        let destination = uniqueDestination(for: entry.info.fileName, in: handlers.destination())
-        let handle: FileHandle
-        do {
-            let folder = destination.deletingLastPathComponent()
-            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-            let created = FileManager.default.createFile(atPath: destination.path, contents: nil)
-            guard created else { throw CocoaError(.fileWriteUnknown) }
-            handle = try FileHandle(forWritingTo: destination)
-        } catch {
-            return Reply(status: 500, keepAlive: false)
-        }
-
-        var hasher = SHA256()
-        do {
-            while let chunk = try await reader.nextBodyChunk() {
-                guard session?.id == current.id else { throw CancellationError() }  // cancelled mid-upload
-                try handle.write(contentsOf: chunk)
-                hasher.update(data: chunk)
-                addProgress(chunk.count)
+        let file: PartialFile
+        if let interrupted = current.partial[fileId] {
+            guard query["offset"] == String(interrupted.received) else { return Reply(status: 403, keepAlive: false) }
+            file = interrupted
+        } else {
+            // No `await` between picking the name and creating the file: the actor guarantees two uploads never
+            // pick the same one.
+            guard let created = try? createFile(entry.info.fileName, in: handlers.destination()) else {
+                return Reply(status: 500, keepAlive: false)
             }
-            try handle.close()
-        } catch {
-            try? handle.close()
-            try? FileManager.default.removeItem(at: destination)
-            // Connection dropped mid-file: close the session so it doesn't block the next ones.
-            if session?.id == current.id { end(complete: false) }
-            return Reply(status: 500, keepAlive: false)
+            file = created
+            session?.partial[fileId] = file
         }
-        guard session?.id == current.id else {
-            try? FileManager.default.removeItem(at: destination)
-            return Reply(status: 409)
+        let owner = UUID()
+        file.owner = owner
+
+        while true {
+            let chunk: Data?
+            do {
+                chunk = try await reader.nextBodyChunk()
+            } catch {
+                // The connection dropped. NotchLink senders ask to continue; others start over, so don't block them.
+                guard session?.id == current.id, file.owner == owner else { return Reply(status: 409, keepAlive: false) }
+                if query["resume"] == nil { end(complete: false) } else { expire(file, in: current.id) }
+                return Reply(status: 500, keepAlive: false)
+            }
+            // Cancelled, or the sender came back on another connection.
+            guard session?.id == current.id, file.owner == owner else { return Reply(status: 409, keepAlive: false) }
+            guard let chunk else { break }
+            do {
+                try file.handle.write(contentsOf: chunk)
+            } catch {
+                end(complete: false)  // disk full, or the folder is gone: continuing wouldn't help
+                return Reply(status: 500, keepAlive: false)
+            }
+            file.hasher.update(data: chunk)
+            file.received += Int64(chunk.count)
+            addProgress(chunk.count)
         }
+        try? file.handle.close()
+        session?.partial[fileId] = nil
 
         var status = 200
-        let actualHash = hexString(hasher.finalize())
+        let actualHash = hexString(file.hasher.finalize())
         let hashMismatch = entry.info.sha256.map { actualHash.caseInsensitiveCompare($0) != .orderedSame } ?? false
         if hashMismatch {
-            try? FileManager.default.removeItem(at: destination)
+            try? FileManager.default.removeItem(at: file.url)
             status = 422
         } else {
             if let modifiedText = entry.info.metadata?.modified, let date = Self.parseDate(modifiedText) {
-                try? FileManager.default.setAttributes([.modificationDate: date], ofItemAtPath: destination.path)
+                try? FileManager.default.setAttributes([.modificationDate: date], ofItemAtPath: file.url.path)
             }
-            session?.saved.append(destination)
+            session?.saved.append(file.url)
         }
         session?.done.insert(fileId)
         if let updated = session, updated.done.count == updated.files.count { end(complete: true) }
         return Reply(status: status)
+    }
+
+    /// Where to continue a file. Also takes it away from the old connection, which may look alive for a while.
+    private func resume(_ query: [String: String], _ ip: String) -> Reply {
+        guard let (current, fileId, _) = sessionFile(query, ip) else { return Reply(status: 403, keepAlive: false) }
+        let file = current.partial[fileId]
+        if let file {
+            file.owner = UUID()
+            expire(file, in: current.id)
+        }
+        let answer = ResumeResponse(offset: file?.received ?? 0, done: current.done.contains(fileId))
+        return Reply(status: 200, body: encode(answer))
+    }
+
+    /// The open session and the file a request is about, if its ids and token are right.
+    private func sessionFile(_ query: [String: String], _ ip: String) -> (Session, String, (info: FileInfo, token: String))? {
+        guard let current = session, current.id == query["sessionId"], current.senderIP == ip,
+              let fileId = query["fileId"], let entry = current.files[fileId], entry.token == query["token"]
+        else { return nil }
+        return (current, fileId, entry)
+    }
+
+    /// Ends the session if nobody continues `file` in time.
+    private func expire(_ file: PartialFile, in sessionId: String) {
+        let owner = file.owner
+        Task {
+            try? await Task.sleep(for: Self.resumeWindow)
+            if session?.id == sessionId, file.owner == owner { end(complete: false) }
+        }
+    }
+
+    private func createFile(_ name: String, in folder: URL) throws -> PartialFile {
+        let url = uniqueDestination(for: name, in: folder)
+        try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+        guard FileManager.default.createFile(atPath: url.path, contents: nil) else { throw CocoaError(.fileWriteUnknown) }
+        return try PartialFile(url: url)
+    }
+
+    /// Saves the phone's latest photo. Separate from transfers so it never blocks one or asks for permission.
+    private func photo(named name: String, _ reader: HTTPReader) async -> Reply {
+        guard let file = try? createFile(name, in: handlers.photoFolder()) else {
+            return Reply(status: 500, keepAlive: false)
+        }
+        do {
+            while let chunk = try await reader.nextBodyChunk() { try file.handle.write(contentsOf: chunk) }
+            try file.handle.close()
+        } catch {
+            try? file.handle.close()
+            try? FileManager.default.removeItem(at: file.url)
+            return Reply(status: 500, keepAlive: false)
+        }
+        handlers.photo(file.url)
+        return Reply(status: 204)
+    }
+
+    /// Stops the transfer being received. The sender sees the connection close.
+    public func cancelReceiving() {
+        end(complete: false)
     }
 
     private func addProgress(_ byteCount: Int) {
@@ -288,6 +393,10 @@ public actor LocalSendServer {
     private func end(complete: Bool) {
         guard let finishedSession = session else { return }
         session = nil
+        for file in finishedSession.partial.values {
+            try? file.handle.close()
+            try? FileManager.default.removeItem(at: file.url)
+        }
         handlers.event(.finished(saved: finishedSession.saved, complete: complete))
     }
 

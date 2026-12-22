@@ -425,7 +425,7 @@ final class AppModel {
         guard let client else { return }
         Task {
             do {
-                try await client.command("ring", to: peer)
+                try await client.command(NotchLinkMessage(command: "ring"), to: peer)
                 show(.notice(icon: "bell.and.waves.left.and.right.fill", title: String(localized: "Ringing…"),
                              detail: String(localized: "Tap Stop on \(peer.info.alias) when you find it")))
             } catch {

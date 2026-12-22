@@ -110,6 +110,11 @@ public final class MulticastDiscovery: @unchecked Sendable {
         onMessage?(info, String(cString: ip))
     }
 
+    /// This Mac's addresses on every network it is on, as text ("192.168.0.5"). For the pairing code.
+    public static func addresses() -> [String] {
+        interfaces().map { String(cString: inet_ntoa($0)) }
+    }
+
     /// IPv4 addresses of active multicast-capable interfaces (no loopback).
     static func interfaces() -> [in_addr] {
         var list: UnsafeMutablePointer<ifaddrs>?

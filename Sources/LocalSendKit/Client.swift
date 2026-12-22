@@ -91,8 +91,8 @@ public final class LocalSendClient: NSObject, URLSessionDelegate, @unchecked Sen
     }
 
     /// Runs a NotchLink command on the phone, such as "ring". LocalSend phones answer 404, which throws.
-    public func command(_ name: String, to peer: Peer) async throws {
-        let (_, status) = try await post(peer, "notchlink", json: NotchLinkMessage(command: name), timeout: 5)
+    public func command(_ message: NotchLinkMessage, to peer: Peer) async throws {
+        let (_, status) = try await post(peer, "notchlink", json: message, timeout: 5)
         guard (200..<300).contains(status) else { throw SendError.http(status) }
     }
 
@@ -118,13 +118,16 @@ public final class LocalSendClient: NSObject, URLSessionDelegate, @unchecked Sen
                 // The other side may accept only some of the files.
                 guard let url = file.url, let token = answer.files[file.info.id] else { continue }
                 let query = ["sessionId": answer.sessionId, "fileId": file.info.id, "token": token]
-                var request = URLRequest(url: peer.url("upload", query: query))
-                request.httpMethod = "POST"
-                request.setValue("application/octet-stream", forHTTPHeaderField: "Content-Type")
-                pin(peer)
-                let (_, response) = try await session.upload(for: request, fromFile: url, delegate: counter)
-                let code = (response as? HTTPURLResponse)?.statusCode ?? 0
-                guard code == 200 else { throw SendError.http(code) }
+                var offset: Int64? = 0
+                while let start = offset {
+                    counter.startFile(at: start)
+                    do {
+                        try await upload(url, size: file.info.size, from: start, to: peer, query: query, counter: counter)
+                        offset = nil
+                    } catch let error as URLError where error.code != .cancelled {
+                        offset = try await resumeOffset(peer, query: query, after: error)
+                    }
+                }
                 counter.finishFile(file.info.size)
             }
         } catch {
@@ -136,15 +139,62 @@ public final class LocalSendClient: NSObject, URLSessionDelegate, @unchecked Sen
         progress(1)
     }
 
-    private func post<T: Encodable>(_ peer: Peer, _ endpoint: String, query: [String: String] = [:], json: T,
+    /// Uploads a file, skipping the first `start` bytes if part of it already arrived.
+    private func upload(_ url: URL, size: Int64, from start: Int64, to peer: Peer, query: [String: String],
+                        counter: ProgressCounter) async throws {
+        var query = query
+        query["resume"] = "1"
+        if start > 0 { query["offset"] = String(start) }
+        // The timeout counts time without progress, so a dead connection is noticed soon enough to resume.
+        var request = URLRequest(url: peer.url("upload", query: query), timeoutInterval: 20)
+        request.httpMethod = "POST"
+        request.setValue("application/octet-stream", forHTTPHeaderField: "Content-Type")
+        pin(peer)
+        let response: URLResponse
+        if start == 0 {
+            (_, response) = try await session.upload(for: request, fromFile: url, delegate: counter)
+        } else {
+            guard let stream = InputStream(url: url) else { throw CocoaError(.fileReadUnknown) }
+            stream.setProperty(NSNumber(value: start), forKey: .fileCurrentOffsetKey)
+            request.httpBodyStream = stream
+            request.setValue(String(size - start), forHTTPHeaderField: "Content-Length")
+            (_, response) = try await session.data(for: request, delegate: counter)
+        }
+        let code = (response as? HTTPURLResponse)?.statusCode ?? 0
+        guard code == 200 else { throw SendError.http(code) }
+    }
+
+    /// After a dropped connection, asks how much of the file arrived; nil if it was all of it. Tries for half a minute,
+    /// enough for Wi-Fi to come back, and then throws `error`. LocalSend apps can't resume, so there it throws at once.
+    private func resumeOffset(_ peer: Peer, query: [String: String], after error: URLError) async throws -> Int64? {
+        for _ in 0..<10 {
+            var request = URLRequest(url: peer.url("resume", query: query), timeoutInterval: 5)
+            request.httpMethod = "GET"
+            pin(peer)
+            if let (data, response) = try? await session.data(for: request) {
+                guard (response as? HTTPURLResponse)?.statusCode == 200,
+                      let answer = try? JSONDecoder().decode(ResumeResponse.self, from: data) else { throw error }
+                return answer.done ? nil : answer.offset
+            }
+            try await Task.sleep(for: .seconds(3))
+        }
+        throw error
+    }
+
+    func post<T: Encodable>(_ peer: Peer, _ endpoint: String, query: [String: String] = [:], json: T,
                                     timeout: TimeInterval) async throws -> (Data, Int) {
         var request = URLRequest(url: peer.url(endpoint, query: query), timeoutInterval: timeout)
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.httpBody = try JSONEncoder().encode(json)
         pin(peer)
-        let (data, response) = try await session.data(for: request)
-        return (data, (response as? HTTPURLResponse)?.statusCode ?? 0)
+        do {
+            let (data, response) = try await session.data(for: request)
+            return (data, (response as? HTTPURLResponse)?.statusCode ?? 0)
+        } catch let error as URLError where error.code == .clientCertificateRequired {
+            // URLSession reads a 403 as "wrong client certificate" and hides the answer. Here it just means "no".
+            return (Data(), 403)
+        }
     }
 
     private func pin(_ peer: Peer) {
@@ -179,6 +229,8 @@ private final class ProgressCounter: NSObject, URLSessionTaskDelegate, @unchecke
     private let total: Int64
     private let report: @Sendable (Double) -> Void
     private var finished: Int64 = 0
+    /// Bytes of the current file that had arrived before this connection.
+    private var resumed: Int64 = 0
 
     init(total: Int64, report: @escaping @Sendable (Double) -> Void) {
         self.total = total
@@ -187,10 +239,15 @@ private final class ProgressCounter: NSObject, URLSessionTaskDelegate, @unchecke
 
     func urlSession(_ session: URLSession, task: URLSessionTask, didSendBodyData bytesSent: Int64,
                     totalBytesSent: Int64, totalBytesExpectedToSend: Int64) {
-        report(min(Double(finished + totalBytesSent) / Double(total), 1))
+        report(min(Double(finished + resumed + totalBytesSent) / Double(total), 1))
+    }
+
+    func startFile(at offset: Int64) {
+        resumed = offset
     }
 
     func finishFile(_ size: Int64) {
         finished += size
+        resumed = 0
     }
 }
