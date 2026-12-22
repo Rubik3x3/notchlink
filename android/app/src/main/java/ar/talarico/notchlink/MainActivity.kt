@@ -4,6 +4,7 @@ package ar.talarico.notchlink
 
 import android.Manifest
 import android.app.DownloadManager
+import android.app.NotificationManager
 import android.content.ClipboardManager
 import android.content.ClipData
 import android.os.PowerManager
@@ -99,10 +100,8 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         notificationAccess = NotificationForwarder.enabled(this)
-        val notificationsGranted =
-            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
         setup = Setup(
-            notifications = notificationsGranted,
+            notifications = getSystemService(NotificationManager::class.java).areNotificationsEnabled(),
             battery = getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(packageName),
             wirelessAdb = WirelessAdb.available(this),
         )

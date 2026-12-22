@@ -3,7 +3,6 @@
 // Started by MainActivity and ShareActivity.
 package ar.talarico.notchlink
 
-import android.Manifest
 import android.app.DownloadManager
 import android.app.Notification
 import android.app.NotificationChannel
@@ -14,7 +13,6 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.IntentFilter
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
 import android.net.ConnectivityManager
 import android.net.Network
@@ -241,9 +239,8 @@ class NotchLinkService : Service(), Server.Listener {
     }
 
     private fun post(id: Int, notification: Notification) {
-        if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) {
-            notifications.notify(id, notification)
-        }
+        // Not checkSelfPermission: POST_NOTIFICATIONS doesn't exist before Android 13, where it always reads as denied.
+        if (notifications.areNotificationsEnabled()) notifications.notify(id, notification)
     }
 
     companion object {
