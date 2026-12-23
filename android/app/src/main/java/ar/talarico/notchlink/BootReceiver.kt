@@ -10,7 +10,13 @@ import android.content.Intent
 class BootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         when (intent.action) {
-            Intent.ACTION_BOOT_COMPLETED -> NotchLinkService.start(context)
+            // Android 15 also sends this when the app is opened after a force stop, and then refuses the service:
+            // `revive` tolerates that, and the screen being opened starts it anyway.
+            Intent.ACTION_BOOT_COMPLETED -> {
+                NotchLink.init(context)
+                NotchLink.turnedOff = false
+                KeepAlive.revive(context)
+            }
             Intent.ACTION_MY_PACKAGE_REPLACED, ACTION_WAKE -> KeepAlive.revive(context)
         }
     }
