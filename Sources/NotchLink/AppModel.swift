@@ -23,6 +23,8 @@ final class AppModel {
         case pairing(PairLink)
         case notification(PhoneNotification)
         case call(PhoneCall)
+        /// This phone is ringing because the Mac asked it to.
+        case ringing(Peer)
         /// The phone's latest photo or screenshot.
         case photo(URL)
         case failure(String)
@@ -41,6 +43,7 @@ final class AppModel {
             case .pairing: "pairing"
             case .notification(let notification): "notification-\(notification.id ?? notification.title)"
             case .call: "call"
+            case .ringing: "ringing"
             case .photo(let url): "photo-\(url.lastPathComponent)"
             case .failure: "failure"
             case .notice: "notice"
@@ -92,7 +95,7 @@ final class AppModel {
             guard oldValue, !hovering, !writing else { return }
             switch island {
             case .done, .text, .photo, .notification: advance()
-            default: break
+            default: if overdue { advance() }
             }
         }
     }
@@ -139,6 +142,8 @@ final class AppModel {
     private var decision: CheckedContinuation<Bool, Never>?
     private var sendTask: Task<Void, Never>?
     private var dismissTask: Task<Void, Never>?
+    /// What is on screen ran out of time while the mouse held it open: it closes when the mouse leaves.
+    private var overdue = false
     private var pulseTask: Task<Void, Never>?
     private var receivingFrom = ""
     /// The user cancelled the transfer being received, so its end isn't an error.
@@ -441,6 +446,7 @@ final class AppModel {
             show(.failure(error))
         }
         if message.command == "dismissed", let id = message.id { dismissed(id) }
+        if message.command == "ringstopped" { ringingEnded(on: peer) }
         if let call = message.call { received(call) }
         guard let notification = message.notification else { return }
         if let code = notification.code {
@@ -543,18 +549,34 @@ final class AppModel {
         UserDefaults.standard.set(Array(trusted), forKey: "trusted")
     }
 
-    /// Makes the phone ring at full volume, even on silent, until someone stops it there.
+    /// Makes the phone ring at full volume, even on silent, until someone stops it on either side.
     func ring(_ peer: Peer) {
         guard let client else { return }
         Task {
             do {
                 try await client.command(NotchLinkMessage(command: "ring"), to: peer)
-                show(.notice(icon: "bell.and.waves.left.and.right.fill", title: String(localized: "Ringing…"),
-                             detail: String(localized: "Tap Stop on \(peer.info.alias) when you find it")))
+                show(.ringing(peer))
             } catch {
                 show(.failure(String(localized: "\(peer.info.alias) didn't respond")))
             }
         }
+    }
+
+    /// Stops what `ring` started. The card stays until the phone confirms, so it never says it's quiet when it isn't.
+    func stopRinging(_ peer: Peer) {
+        guard let client else { return }
+        Task {
+            do {
+                try await client.command(NotchLinkMessage(command: "stopring"), to: peer)
+                ringingEnded(on: peer)
+            } catch {
+                show(.failure(String(localized: "\(peer.info.alias) didn't respond")))
+            }
+        }
+    }
+
+    private func ringingEnded(on peer: Peer) {
+        if case .ringing(let shown) = island, shown.id == peer.id { show(.idle) }
     }
 
     // MARK: Screen Sharing (VNC)
@@ -883,12 +905,13 @@ final class AppModel {
             island = state
         }
         dismissTask?.cancel()
+        overdue = false
         let seconds: Double? = switch island {
         case .done, .text, .notice: 5
         case .notification: notifications.items.count > 1 ? 4 : 6
         case .failure, .photo: 7
         case .choose: 30
-        case .call: 60  // in case the phone never says it ended
+        case .call, .ringing: 60  // in case the phone never says it ended
         case .pairing: 120
         default: nil
         }
@@ -899,9 +922,13 @@ final class AppModel {
         dismissTask?.cancel()
         dismissTask = Task { [weak self] in
             try? await Task.sleep(for: .seconds(seconds))
-            guard !Task.isCancelled, let self, !self.hovering, !self.writing, !self.draggingOut else { return }
-            self.advance()
+            if !Task.isCancelled { self?.timeUp() }
         }
+    }
+
+    /// What is on screen has been there long enough: closes it, unless the user is on it.
+    func timeUp() {
+        if hovering || writing || draggingOut { overdue = true } else { advance() }
     }
 
     /// Done with what is on screen: the next notification, or back behind the notch.

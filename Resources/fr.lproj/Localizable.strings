@@ -111,6 +111,7 @@
 "Reconnect %@" = "Reconnecter %@";
 "Ringing…" = "Sonnerie en cours…";
 "Tap Stop on %@ when you find it" = "Touchez Arrêter sur %@ une fois retrouvé";
+"Stop" = "Arrêter";
 
 /* Pairing, messages, calls, photos and the shelf */
 "Pair a Phone…" = "Associer un téléphone…";

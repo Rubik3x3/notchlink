@@ -37,8 +37,8 @@ class Server(private val context: Context, private val listener: Listener) {
         fun ask(request: Incoming): Boolean
         fun text(text: String, from: Peer)
         /**
-         * Command from the Mac with this fingerprint: `ring`, `silence`, `reply` or `dismiss`; `id` is the notification
-         * it is about and `text` the answer. false = unknown, not allowed or not possible.
+         * Command from the Mac with this fingerprint: `ring`, `stopring`, `silence`, `reply` or `dismiss`; `id` is the
+         * notification it is about and `text` the answer. false = unknown, not allowed or not possible.
          */
         fun command(name: String, id: String, text: String, fingerprint: String): Boolean
         fun progress(received: Long, total: Long, from: Peer)

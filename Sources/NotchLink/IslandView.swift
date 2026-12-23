@@ -168,6 +168,7 @@ struct IslandView: View {
                 case .notification(let notification):
                     NotificationCard(notification: notification, waiting: model.notifications.items.count - 1, model: model)
                 case .call(let call): CallCard(call: call, silenced: model.callSilenced) { model.silenceCall() }
+                case .ringing(let peer): RingingCard(phone: peer.info.alias) { model.stopRinging(peer) }
                 case .photo(let url): PhotoCard(url: url, model: model)
                 case .text(let text, let from): textReceived(text, from: from)
                 case .failure(let message):

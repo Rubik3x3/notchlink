@@ -60,6 +60,8 @@ object NotchLink {
         private set
     /** Short notice at the top of the screen (e.g. "Copied from Mac"). */
     var banner by mutableStateOf<String?>(null)
+    /** The Mac is making this phone ring (see Ringer). Written by NotchLinkService; RingActivity closes when it ends. */
+    var ringing by mutableStateOf(false)
     var autoAccept by mutableStateOf(false)
         private set
     /**

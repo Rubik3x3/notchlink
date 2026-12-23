@@ -111,6 +111,7 @@
 "Reconnect %@" = "重新连接 %@";
 "Ringing…" = "正在响铃…";
 "Tap Stop on %@ when you find it" = "找到后在 %@ 上点按“停止”";
+"Stop" = "停止";
 
 /* Pairing, messages, calls, photos and the shelf */
 "Pair a Phone…" = "配对手机…";

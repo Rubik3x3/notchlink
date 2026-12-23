@@ -54,3 +54,14 @@ private func notification(_ id: String, _ text: String = "") throws -> PhoneNoti
     #expect(SystemStatus.isRunning("launchd"))
     #expect(!SystemStatus.isRunning("no-such-process"))
 }
+
+/// Whoever clicks in the island has the mouse on it, so its answer always runs out of time under the mouse.
+@MainActor @Test func noticeThatRanOutUnderTheMouseClosesWhenItLeaves() {
+    let model = AppModel()
+    model.hovering = true
+    model.explain("Title", "Detail")
+    model.timeUp()
+    #expect(model.island.kind == "notice")
+    model.hovering = false
+    #expect(model.island.kind == "idle")
+}

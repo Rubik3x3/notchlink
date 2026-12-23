@@ -103,6 +103,27 @@ struct CallCard: View {
     }
 }
 
+/// The phone is ringing because the user is looking for it, with a button to stop it from here.
+struct RingingCard: View {
+    let phone: String
+    let stop: () -> Void
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        HStack(spacing: 12) {
+            CardIcon(name: "bell.fill")
+                .symbolEffect(.wiggle, options: .repeating, isActive: !reduceMotion)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Ringing…").font(.system(size: 15, weight: .semibold))
+                Text("Tap Stop on \(phone) when you find it")
+                    .font(.system(size: 12)).foregroundStyle(.white.opacity(0.6)).lineLimit(2)
+            }
+            Spacer(minLength: 8)
+            PillButton(title: "Stop", action: stop).fixedSize()
+        }
+    }
+}
+
 /// The photo or screenshot just taken on the phone, ready to drag, copy or read.
 struct PhotoCard: View {
     let url: URL

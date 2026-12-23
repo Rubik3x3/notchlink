@@ -22,6 +22,7 @@ import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
 import android.text.format.Formatter
+import org.json.JSONObject
 import kotlin.concurrent.thread
 
 class NotchLinkService : Service(), Server.Listener {
@@ -29,7 +30,7 @@ class NotchLinkService : Service(), Server.Listener {
     private lateinit var server: Server
     private lateinit var discovery: Discovery
     private val photos by lazy { LatestPhoto(this) }
-    private val ringer by lazy { Ringer(this) { notifications.cancel(ID_RING) } }
+    private val ringer by lazy { Ringer(this, ::ringingEnded) }
     private val notifications by lazy { getSystemService(NotificationManager::class.java) }
 
     private val announceLoop = object : Runnable {
@@ -177,7 +178,8 @@ class NotchLinkService : Service(), Server.Listener {
         if (fingerprint !in NotchLink.trusted) return false
         val notifications = NotificationForwarder.connected
         when (name) {
-            "ring" -> ring()
+            "ring" -> handler.post(::ring)
+            "stopring" -> handler.post(ringer::stop)
             "silence" -> return notifications?.silenceCall() == true
             "reply" -> return notifications?.reply(id, text) == true
             "dismiss" -> (notifications ?: return false).cancelNotification(id)
@@ -186,14 +188,30 @@ class NotchLinkService : Service(), Server.Listener {
         return true
     }
 
+    /** Rings and puts the Stop button in front: over the lock screen, over the app, or as a notification that stays. */
     private fun ring() {
-        handler.post { ringer.start() }
+        ringer.start()
+        NotchLink.ringing = true
+        val screen = Intent(this, RingActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        val openScreen = PendingIntent.getActivity(this, 3, screen, PendingIntent.FLAG_IMMUTABLE)
+        val stop = action(getString(R.string.action_stop_ringing), ACTION_STOP_RINGING, 14)
         post(ID_RING, base(CHANNEL_REQUESTS)
             .setContentTitle(getString(R.string.notification_ringing))
             .setCategory(Notification.CATEGORY_ALARM)
             .setOngoing(true)
-            .addAction(action(getString(R.string.action_stop_ringing), ACTION_STOP_RINGING, 14))
+            .setContentIntent(openScreen)
+            .setFullScreenIntent(openScreen, true)
+            // Since Android 14 even an ongoing notification can be swiped away, and it holds the Stop button.
+            .setDeleteIntent(stop.actionIntent)
+            .addAction(stop)
             .build())
+        if (NotchLink.foreground) startActivity(screen)
+    }
+
+    private fun ringingEnded() {
+        NotchLink.ringing = false
+        notifications.cancel(ID_RING)
+        MacMessages.send(this, JSONObject().put("command", "ringstopped"))
     }
 
     override fun progress(received: Long, total: Long, from: Peer) {

@@ -111,6 +111,7 @@
 "Reconnect %@" = "%@ に再接続";
 "Ringing…" = "鳴らしています…";
 "Tap Stop on %@ when you find it" = "見つけたら %@ で「停止」をタップしてください";
+"Stop" = "停止";
 
 /* Pairing, messages, calls, photos and the shelf */
 "Pair a Phone…" = "スマートフォンをペアリング…";

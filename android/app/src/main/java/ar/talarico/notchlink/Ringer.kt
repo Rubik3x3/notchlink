@@ -1,5 +1,5 @@
 // "Make it ring": the Mac makes a misplaced phone sound at full volume, even on silent. NotchLinkService starts it when
-// the "ring" command arrives and stops it from the notification's button; it also stops by itself after a minute.
+// the "ring" command arrives and stops it from RingActivity, the notification or the Mac; it also stops by itself after a minute.
 package ar.talarico.notchlink
 
 import android.content.Context

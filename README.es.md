@@ -51,7 +51,7 @@ Envía archivos, carpetas y texto en ambos sentidos, muestra las notificaciones 
 - **Notificaciones que puedes responder.** Las notificaciones del celular aparecen en el notch, una tras otra. Responde mensajes desde ahí o descártalas en los dos dispositivos. Si la Mac no está disponible, esperan hasta cinco minutos. Los códigos de verificación se copian al portapapeles de la Mac, listos para pegar.
 - **Llamadas.** Mira quién llama y silencia el celular sin tocarlo. El timbre vuelve a como estaba cuando termina la llamada.
 - **Última foto.** Saca una foto o una captura en el celular y aparece en el notch: arrástrala a cualquier app, cópiala o copia el texto que contiene. Desactivado hasta que lo actives.
-- **Encontrar el celular.** Un clic en el notch lo hace sonar a todo volumen, aunque esté en silencio, hasta que toques **Detener** en él.
+- **Encontrar el celular.** Un clic en el notch lo hace sonar a todo volumen, aunque esté en silencio, hasta que toques **Detener** en cualquiera de los dos.
 - **Batería.** El nivel de batería del celular se muestra en el notch, con una advertencia debajo del 20% y un ícono cuando lo conectas a la corriente.
 - **Pantalla y cámara del celular en la Mac.** Con un clic abres la pantalla del celular en una ventana que puedes usar con mouse y teclado, o su cámara frontal o trasera como una ventana tipo webcam. Funciona por USB o Wi-Fi, usando [scrcpy](https://github.com/Genymobile/scrcpy).
 - **Controla la Mac desde el celular.** El celular se convierte en un trackpad para Compartir pantalla de macOS: mueve el cursor entre pantallas, desplázate, haz clic derecho, cambia de escritorio y escribe. Si la Mac está suspendida, el celular la despierta con Wake-on-LAN.

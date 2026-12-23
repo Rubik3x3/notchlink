@@ -3,7 +3,7 @@
 import Foundation
 
 /// Body of POST /notchlink. From the phone: a notification, a call, or a remote-control command for the Mac (see
-/// RemoteControl). From the Mac: `ring`, `silence`, `reply` or `dismiss`.
+/// RemoteControl). From the Mac: `ring`, `stopring`, `silence`, `reply` or `dismiss`.
 public struct NotchLinkMessage: Codable, Sendable {
     public var notification: PhoneNotification?
     public var call: PhoneCall?

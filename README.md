@@ -55,7 +55,7 @@ It sends files, folders and text both ways, shows your phone's notifications and
 - **Phone screen and camera on the Mac.** One click opens the phone's screen in a window you can use with mouse and keyboard, or its front or back camera as a webcam-style window. Works over USB or Wi-Fi, using [scrcpy](https://github.com/Genymobile/scrcpy).
 - **Control the Mac from the phone.** The phone becomes a trackpad for macOS Screen Sharing: move between displays, scroll, right-click, switch Spaces and type. If the Mac is asleep, the phone wakes it up with Wake-on-LAN.
 - **Remote.** Play/pause, next, previous, volume, mute, lock and sleep, without opening the screen.
-- **Find the phone.** One click in the notch makes it ring at full volume, even on silent, until you tap **Stop** on it.
+- **Find the phone.** One click in the notch makes it ring at full volume, even on silent, until you tap **Stop** on either one.
 - **Quick Settings tiles.** *Send clipboard* and *Control Mac*, one tap from anywhere on Android.
 
 ## Install
