@@ -52,7 +52,6 @@
 "View and control the screen (USB or Wi-Fi)" = "Bildschirm ansehen und steuern (USB oder WLAN)";
 "Front Camera" = "Frontkamera";
 "Rear Camera" = "Rückkamera";
-"View the camera in a window" = "Kamera im Fenster ansehen";
 "Show All" = "Alle zeigen";
 "1 file" = "1 Datei";
 "%@ wants to send you" = "%@ möchte dir etwas senden";
@@ -146,3 +145,31 @@
 "Show in Finder" = "Im Finder zeigen";
 "The clipboard is empty" = "Die Zwischenablage ist leer";
 "%lld more" = "%lld weitere";
+
+/* History, shortcuts and scanner */
+"History" = "Verlauf";
+"Notification history" = "Mitteilungsverlauf";
+"No notifications yet" = "Noch keine Mitteilungen";
+"Clear History…" = "Verlauf löschen…";
+"Clear the notification history?" = "Mitteilungsverlauf löschen?";
+"This can't be undone." = "Das kann nicht rückgängig gemacht werden.";
+"Clear" = "Löschen";
+"Settings…" = "Einstellungen…";
+"NotchLink Settings" = "NotchLink-Einstellungen";
+"Keyboard shortcuts" = "Tastaturkurzbefehle";
+"They work from any app. Use ⌘ or ⌃ with another key." = "Sie funktionieren in jeder App. Verwende ⌘ oder ⌃ mit einer weiteren Taste.";
+"Notifications" = "Mitteilungen";
+"Keep notification history" = "Mitteilungsverlauf speichern";
+"Kept only on this Mac, for 7 days. Verification codes are never saved." = "Wird nur auf diesem Mac 7 Tage lang gespeichert. Bestätigungscodes werden nie gespeichert.";
+"Open the notch" = "Notch öffnen";
+"Scan a document" = "Dokument scannen";
+"Press the keys…" = "Tasten drücken…";
+"Record" = "Aufnehmen";
+"Remove shortcut" = "Kurzbefehl entfernen";
+"Another app already uses these keys" = "Eine andere App verwendet diese Tasten bereits";
+"Continue on %@" = "Weiter auf %@";
+"Your phone isn't connected" = "Dein Smartphone ist nicht verbunden";
+"Scan %@" = "Scan %@";
+"Scan ready" = "Scan fertig";
+"Couldn't make the PDF. The photos are in Downloads." = "PDF konnte nicht erstellt werden. Die Fotos sind in „Downloads“.";
+"Camera and scanner" = "Kamera und Scanner";

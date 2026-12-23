@@ -52,7 +52,6 @@
 "View and control the screen (USB or Wi-Fi)" = "View and control the screen (USB or Wi-Fi)";
 "Front Camera" = "Front Camera";
 "Rear Camera" = "Rear Camera";
-"View the camera in a window" = "View the camera in a window";
 "Show All" = "Show All";
 "1 file" = "1 file";
 "%@ wants to send you" = "%@ wants to send you";
@@ -146,3 +145,31 @@
 "Show in Finder" = "Show in Finder";
 "The clipboard is empty" = "The clipboard is empty";
 "%lld more" = "%lld more";
+
+/* History, shortcuts and scanner */
+"History" = "History";
+"Notification history" = "Notification history";
+"No notifications yet" = "No notifications yet";
+"Clear History…" = "Clear History…";
+"Clear the notification history?" = "Clear the notification history?";
+"This can't be undone." = "This can't be undone.";
+"Clear" = "Clear";
+"Settings…" = "Settings…";
+"NotchLink Settings" = "NotchLink Settings";
+"Keyboard shortcuts" = "Keyboard shortcuts";
+"They work from any app. Use ⌘ or ⌃ with another key." = "They work from any app. Use ⌘ or ⌃ with another key.";
+"Notifications" = "Notifications";
+"Keep notification history" = "Keep notification history";
+"Kept only on this Mac, for 7 days. Verification codes are never saved." = "Kept only on this Mac, for 7 days. Verification codes are never saved.";
+"Open the notch" = "Open the notch";
+"Scan a document" = "Scan a document";
+"Press the keys…" = "Press the keys…";
+"Record" = "Record";
+"Remove shortcut" = "Remove shortcut";
+"Another app already uses these keys" = "Another app already uses these keys";
+"Continue on %@" = "Continue on %@";
+"Your phone isn't connected" = "Your phone isn't connected";
+"Scan %@" = "Scan %@";
+"Scan ready" = "Scan ready";
+"Couldn't make the PDF. The photos are in Downloads." = "Couldn't make the PDF. The photos are in Downloads.";
+"Camera and scanner" = "Camera and scanner";

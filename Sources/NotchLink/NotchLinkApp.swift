@@ -124,6 +124,7 @@ private struct MenuContent: View {
                         Button("View Screen") { model.mirror(peer) }
                         Button("Front Camera") { model.mirror(peer, camera: "front") }
                         Button("Rear Camera") { model.mirror(peer, camera: "back") }
+                        Button("Scan a document") { model.scan(with: peer) }
                         Button("Pair over Wi-Fi…") { model.pairWireless() }
                     }
                 }
@@ -177,6 +178,8 @@ private struct MenuContent: View {
         }
         Button("Pair a Phone…") { model.startPairing() }
         Button("Find Devices") { model.reconnect() }
+        if model.history.enabled { Button("Notification history") { model.toggleHistory() } }
+        Button("Settings…") { SettingsWindow.show(model) }.keyboardShortcut(",")
         Toggle("Open at Login", isOn: Binding(
             get: { SMAppService.mainApp.status == .enabled },
             set: { on in

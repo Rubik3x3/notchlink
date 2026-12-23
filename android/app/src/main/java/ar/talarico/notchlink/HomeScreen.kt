@@ -29,6 +29,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Bedtime
 import androidx.compose.material.icons.rounded.ContentPaste
 import androidx.compose.material.icons.rounded.DesktopMac
+import androidx.compose.material.icons.rounded.DocumentScanner
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.Lock
@@ -107,6 +108,9 @@ fun HomeScreen() {
                         pickMedia.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo))
                     }
                     ListRow(stringResource(R.string.row_files), Icons.Rounded.Folder) { pickFiles.launch("*/*") }
+                    ListRow(stringResource(R.string.row_scan), Icons.Rounded.DocumentScanner) {
+                        context.startActivity(Intent(context, ScanActivity::class.java))
+                    }
                     ListRow(stringResource(R.string.row_clipboard), Icons.Rounded.ContentPaste, divider = false) {
                         val clip = context.getSystemService(ClipboardManager::class.java).primaryClip
                         val text = clip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(context)?.toString()

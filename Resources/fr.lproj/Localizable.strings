@@ -52,7 +52,6 @@
 "View and control the screen (USB or Wi-Fi)" = "Voir et contrôler l'écran (USB ou Wi-Fi)";
 "Front Camera" = "Caméra avant";
 "Rear Camera" = "Caméra arrière";
-"View the camera in a window" = "Afficher la caméra dans une fenêtre";
 "Show All" = "Tout afficher";
 "1 file" = "1 fichier";
 "%@ wants to send you" = "%@ veut vous envoyer";
@@ -146,3 +145,31 @@
 "Show in Finder" = "Afficher dans le Finder";
 "The clipboard is empty" = "Le presse-papiers est vide";
 "%lld more" = "%lld de plus";
+
+/* History, shortcuts and scanner */
+"History" = "Historique";
+"Notification history" = "Historique des notifications";
+"No notifications yet" = "Aucune notification pour l’instant";
+"Clear History…" = "Effacer l’historique…";
+"Clear the notification history?" = "Effacer l’historique des notifications ?";
+"This can't be undone." = "Cette action est irréversible.";
+"Clear" = "Effacer";
+"Settings…" = "Réglages…";
+"NotchLink Settings" = "Réglages de NotchLink";
+"Keyboard shortcuts" = "Raccourcis clavier";
+"They work from any app. Use ⌘ or ⌃ with another key." = "Ils fonctionnent depuis n’importe quelle app. Utilisez ⌘ ou ⌃ avec une autre touche.";
+"Notifications" = "Notifications";
+"Keep notification history" = "Conserver l’historique des notifications";
+"Kept only on this Mac, for 7 days. Verification codes are never saved." = "Conservé uniquement sur ce Mac, pendant 7 jours. Les codes de vérification ne sont jamais enregistrés.";
+"Open the notch" = "Ouvrir l’encoche";
+"Scan a document" = "Scanner un document";
+"Press the keys…" = "Appuyez sur les touches…";
+"Record" = "Enregistrer";
+"Remove shortcut" = "Supprimer le raccourci";
+"Another app already uses these keys" = "Une autre app utilise déjà ces touches";
+"Continue on %@" = "Continuez sur %@";
+"Your phone isn't connected" = "Votre téléphone n’est pas connecté";
+"Scan %@" = "Scan %@";
+"Scan ready" = "Scan prêt";
+"Couldn't make the PDF. The photos are in Downloads." = "Impossible de créer le PDF. Les photos sont dans Téléchargements.";
+"Camera and scanner" = "Appareil photo et scanner";

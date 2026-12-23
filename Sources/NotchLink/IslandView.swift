@@ -59,7 +59,7 @@ struct IslandView: View {
 
     /// Changes when the shape or state changes (not on every progress update): that is what gets animated.
     private var layoutKey: String {
-        "\(mode)-\(model.island.kind)-\(model.shelf.files.count)-\(model.notifications.items.count)-\(model.callSilenced)-\(model.peers.count)-\(model.missingPhone == nil)-\(model.dragging)"
+        "\(mode)-\(model.island.kind)-\(model.shelf.files.count)-\(model.notifications.items.count)-\(model.callSilenced)-\(model.peers.count)-\(model.missingPhone == nil)-\(model.dragging)-\(model.history.entries.count)"
     }
 
     /// States that share a card, so it changes in place instead of being swapped for another.
@@ -169,6 +169,7 @@ struct IslandView: View {
                     NotificationCard(notification: notification, waiting: model.notifications.items.count - 1, model: model)
                 case .call(let call): CallCard(call: call, silenced: model.callSilenced) { model.silenceCall() }
                 case .ringing(let peer): RingingCard(phone: peer.info.alias) { model.stopRinging(peer) }
+                case .history: HistoryCard(entries: model.history.entries) { model.copyToPasteboard($0) }
                 case .photo(let url): PhotoCard(url: url, model: model)
                 case .text(let text, let from): textReceived(text, from: from)
                 case .failure(let message):
@@ -205,8 +206,18 @@ struct IslandView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             Spacer(minLength: notch.width)
             HStack(spacing: 6) {
-                if case .choose = model.island {
-                    IconButton(icon: "xmark", help: "Cancel") { model.show(.idle) }
+                switch model.island {
+                case .idle:
+                    if model.history.enabled {
+                        IconButton(icon: "clock.arrow.circlepath", help: "Notification history") { model.toggleHistory() }
+                    }
+                case .history:
+                    if !model.history.entries.isEmpty {
+                        IconButton(icon: "trash", help: "Clear History…") { model.clearHistory() }
+                    }
+                    IconButton(icon: "xmark", help: "Close") { model.show(.idle) }
+                case .choose: IconButton(icon: "xmark", help: "Cancel") { model.show(.idle) }
+                default: EmptyView()
                 }
             }
             .frame(maxWidth: .infinity, alignment: .trailing)
@@ -217,6 +228,7 @@ struct IslandView: View {
     private var headerTitle: String {
         switch model.island {
         case .incoming: String(localized: "Request")
+        case .history: String(localized: "History")
         case .transfer(let transfer):
             transfer.sending ? String(localized: "Sending") : String(localized: "Receiving")
         default: "NotchLink"
@@ -356,12 +368,14 @@ struct IslandView: View {
                         Menu {
                             Button("Front Camera") { model.mirror(peer, camera: "front") }
                             Button("Rear Camera") { model.mirror(peer, camera: "back") }
+                            Divider()
+                            Button("Scan a document") { model.scan(with: peer) }
                         } label: {
                             RoundActionLabel(icon: "camera.fill")
                         }
                         .menuStyle(.button).menuIndicator(.hidden).buttonStyle(.plain).fixedSize()
-                        .help("View the camera in a window")
-                        .accessibilityLabel(Text("View the camera in a window"))
+                        .help("Camera and scanner")
+                        .accessibilityLabel(Text("Camera and scanner"))
                     }
                 }
             }

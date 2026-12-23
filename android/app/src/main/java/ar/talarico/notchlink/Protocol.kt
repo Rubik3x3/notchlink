@@ -73,6 +73,8 @@ data class FileInfo(
     val fileType: String,
     val sha256: String? = null,
     val preview: String? = null,
+    /** NotchLink extension: a photo of a page, which the Mac turns into a PDF with the others of the transfer. */
+    val scan: Boolean = false,
 ) {
     fun toJson(): JSONObject = JSONObject().apply {
         put("id", id)
@@ -81,6 +83,7 @@ data class FileInfo(
         put("fileType", fileType)
         if (sha256 != null) put("sha256", sha256)
         if (preview != null) put("preview", preview)
+        if (scan) put("scan", true)
     }
 
     companion object {

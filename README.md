@@ -51,6 +51,9 @@ It sends files, folders and text both ways, shows your phone's notifications and
 - **Notifications you can answer.** Phone notifications appear in the notch, one after another. Reply to messages from there, or dismiss them on both devices. If the Mac isn't reachable, they wait up to five minutes. Verification codes are copied to the Mac clipboard, ready to paste.
 - **Calls.** See who is calling and silence the phone without touching it. The ringer goes back to how it was when the call ends.
 - **Latest photo.** Take a photo or a screenshot on the phone and it shows up in the notch: drag it into any app, copy it, or copy the text in it. Off until you turn it on.
+- **Scan a document.** Photograph the pages with the phone and get a PDF on the Mac, with each sheet cropped, straightened and cleaned up. Start it from the phone or from the camera button in the notch. The PDF is made on the Mac.
+- **Notification history.** What the phone received in the last 7 days, one click away in the notch. Verification codes are never saved, and you can turn it off in the settings.
+- **Keyboard shortcuts.** Open the notch (⌃⌥N), send the clipboard (⌃⌥V) or open the history (⌃⌥H) from any app. Change them, or add one to scan or to find the phone, in the menu bar → **Settings…**
 - **Battery.** The phone's battery level is shown in the notch, with a warning below 20% and a sign when you plug it in.
 - **Phone screen and camera on the Mac.** One click opens the phone's screen in a window you can use with mouse and keyboard, or its front or back camera as a webcam-style window. Works over USB or Wi-Fi, using [scrcpy](https://github.com/Genymobile/scrcpy).
 - **Control the Mac from the phone.** The phone becomes a trackpad for macOS Screen Sharing: move between displays, scroll, right-click, switch Spaces and type. If the Mac is asleep, the phone wakes it up with Wake-on-LAN.
@@ -184,6 +187,7 @@ The pointer moves to the next display when it crosses the edge of the current on
 - **Pairing by code.** The QR code carries the Mac's fingerprint and a random 128-bit key that only works once, while the code is on screen. The phone checks the fingerprint before sending anything.
 - **Remote commands only from trusted devices.** Notifications, media keys, lock and sleep are ignored unless they come from a device you trusted.
 - **Screen over Wi-Fi uses Android's Wireless debugging**, which is TLS-encrypted and only accepts computers paired with a code. NotchLink turns it on only while your Mac is around. The unencrypted `adb tcpip` mode is never used.
+- **Notification history stays on the Mac**, in a file only your user can read, for 7 days. Turning the history off deletes it.
 - **Someone watching?** While anyone is viewing the Mac through Screen Sharing, a red dot pulses in the notch.
 
 Found a vulnerability? Please report it privately through [GitHub security advisories](https://github.com/Rubik3x3/notchlink/security/advisories/new) instead of opening a public issue.

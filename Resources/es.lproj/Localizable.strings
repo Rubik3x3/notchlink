@@ -52,7 +52,6 @@
 "View and control the screen (USB or Wi-Fi)" = "Ver y controlar la pantalla (USB o Wi-Fi)";
 "Front Camera" = "Cámara frontal";
 "Rear Camera" = "Cámara trasera";
-"View the camera in a window" = "Ver la cámara en una ventana";
 "Show All" = "Mostrar todo";
 "1 file" = "1 archivo";
 "%@ wants to send you" = "%@ quiere enviarte";
@@ -146,3 +145,31 @@
 "Show in Finder" = "Mostrar en el Finder";
 "The clipboard is empty" = "El portapapeles está vacío";
 "%lld more" = "%lld más";
+
+/* History, shortcuts and scanner */
+"History" = "Historial";
+"Notification history" = "Historial de notificaciones";
+"No notifications yet" = "Todavía no hay notificaciones";
+"Clear History…" = "Borrar historial…";
+"Clear the notification history?" = "¿Borrar el historial de notificaciones?";
+"This can't be undone." = "Esta acción no se puede deshacer.";
+"Clear" = "Borrar";
+"Settings…" = "Ajustes…";
+"NotchLink Settings" = "Ajustes de NotchLink";
+"Keyboard shortcuts" = "Atajos de teclado";
+"They work from any app. Use ⌘ or ⌃ with another key." = "Funcionan desde cualquier app. Usa ⌘ o ⌃ con otra tecla.";
+"Notifications" = "Notificaciones";
+"Keep notification history" = "Guardar historial de notificaciones";
+"Kept only on this Mac, for 7 days. Verification codes are never saved." = "Se guarda solo en esta Mac, durante 7 días. Los códigos de verificación nunca se guardan.";
+"Open the notch" = "Abrir el notch";
+"Scan a document" = "Escanear un documento";
+"Press the keys…" = "Presiona las teclas…";
+"Record" = "Grabar";
+"Remove shortcut" = "Quitar atajo";
+"Another app already uses these keys" = "Otra app ya usa estas teclas";
+"Continue on %@" = "Continúa en %@";
+"Your phone isn't connected" = "Tu celular no está conectado";
+"Scan %@" = "Escaneo %@";
+"Scan ready" = "Escaneo listo";
+"Couldn't make the PDF. The photos are in Downloads." = "No se pudo crear el PDF. Las fotos están en Descargas.";
+"Camera and scanner" = "Cámara y escáner";

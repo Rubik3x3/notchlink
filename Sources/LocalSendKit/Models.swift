@@ -62,6 +62,8 @@ public struct FileInfo: Codable, Hashable, Sendable {
     public var sha256: String?
     public var preview: String?
     public var metadata: FileMetadata?
+    /// NotchLink extension: a photo of a page, which the Mac turns into a PDF with the others of the transfer.
+    public var scan: Bool?
 
     public init(id: String, fileName: String, size: Int64, fileType: String,
                 sha256: String? = nil, preview: String? = nil, metadata: FileMetadata? = nil) {

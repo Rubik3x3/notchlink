@@ -52,7 +52,6 @@
 "View and control the screen (USB or Wi-Fi)" = "查看并控制屏幕（USB 或 Wi-Fi）";
 "Front Camera" = "前置摄像头";
 "Rear Camera" = "后置摄像头";
-"View the camera in a window" = "在窗口中查看摄像头";
 "Show All" = "全部显示";
 "1 file" = "1 个文件";
 "%@ wants to send you" = "%@ 想要发送给你";
@@ -146,3 +145,31 @@
 "Show in Finder" = "在访达中显示";
 "The clipboard is empty" = "剪贴板为空";
 "%lld more" = "还有 %lld 条";
+
+/* History, shortcuts and scanner */
+"History" = "历史";
+"Notification history" = "通知历史";
+"No notifications yet" = "还没有通知";
+"Clear History…" = "清除历史…";
+"Clear the notification history?" = "清除通知历史？";
+"This can't be undone." = "此操作无法撤销。";
+"Clear" = "清除";
+"Settings…" = "设置…";
+"NotchLink Settings" = "NotchLink 设置";
+"Keyboard shortcuts" = "键盘快捷键";
+"They work from any app. Use ⌘ or ⌃ with another key." = "可在任何 App 中使用。请将 ⌘ 或 ⌃ 与其他键组合。";
+"Notifications" = "通知";
+"Keep notification history" = "保留通知历史";
+"Kept only on this Mac, for 7 days. Verification codes are never saved." = "仅在此 Mac 上保留 7 天。验证码绝不会保存。";
+"Open the notch" = "打开刘海";
+"Scan a document" = "扫描文稿";
+"Press the keys…" = "请按下按键…";
+"Record" = "录制";
+"Remove shortcut" = "移除快捷键";
+"Another app already uses these keys" = "其他 App 已在使用这些按键";
+"Continue on %@" = "请在 %@ 上继续";
+"Your phone isn't connected" = "你的手机未连接";
+"Scan %@" = "扫描 %@";
+"Scan ready" = "扫描完成";
+"Couldn't make the PDF. The photos are in Downloads." = "无法创建 PDF。照片在“下载”中。";
+"Camera and scanner" = "相机和扫描仪";

@@ -25,6 +25,8 @@ final class AppModel {
         case call(PhoneCall)
         /// This phone is ringing because the Mac asked it to.
         case ringing(Peer)
+        /// The notifications of the last days.
+        case history
         /// The phone's latest photo or screenshot.
         case photo(URL)
         case failure(String)
@@ -44,6 +46,7 @@ final class AppModel {
             case .notification(let notification): "notification-\(notification.id ?? notification.title)"
             case .call: "call"
             case .ringing: "ringing"
+            case .history: "history"
             case .photo(let url): "photo-\(url.lastPathComponent)"
             case .failure: "failure"
             case .notice: "notice"
@@ -74,6 +77,8 @@ final class AppModel {
     private(set) var island = Island.idle
     private(set) var peers: [Peer] = []
     let shelf = Shelf()
+    let history = NotificationHistory()
+    let shortcuts = Shortcuts()
     /// Brief alert in the "ears" of the closed island (like iPhone Live Activities).
     struct Pulse: Equatable {
         enum Trailing: Equatable { case dot(Color), text(String, Color) }
@@ -93,12 +98,15 @@ final class AppModel {
             }
             // Notices don't auto-dismiss while hovered; they close as soon as the mouse leaves.
             guard oldValue, !hovering, !writing else { return }
+            if pinned { return unpin() }
             switch island {
-            case .done, .text, .photo, .notification: advance()
+            case .done, .text, .photo, .notification, .history: advance()
             default: if overdue { advance() }
             }
         }
     }
+    /// Opened with the keyboard: stays open without the mouse on it.
+    private(set) var pinned = false
     /// Files are being dragged over the island.
     var dragging = false
     /// Files are being dragged out of the island: it stays open until they are dropped.
@@ -124,7 +132,7 @@ final class AppModel {
 
     var expanded: Bool {
         switch island {
-        case .idle, .transfer: hovering || dragging || draggingOut
+        case .idle, .transfer: hovering || pinned || dragging || draggingOut
         default: true
         }
     }
@@ -148,6 +156,8 @@ final class AppModel {
     private var receivingFrom = ""
     /// The user cancelled the transfer being received, so its end isn't an error.
     private var receiveCancelled = false
+    /// What is being received are photos of pages, to turn into a PDF.
+    private var receivingScan = false
     private(set) var notifications = NotificationQueue()
     private(set) var callSilenced = false
 
@@ -259,6 +269,8 @@ final class AppModel {
                 try? await Task.sleep(for: .seconds(3))
             }
         }
+        shortcuts.onPress = { [weak self] in self?.perform($0) }
+        shortcuts.resume()
         // The settings only matter in the menu: check them now and each time it opens.
         Task { await checkSetup() }
         NotificationCenter.default.addObserver(forName: NSMenu.didBeginTrackingNotification, object: nil,
@@ -452,6 +464,7 @@ final class AppModel {
         if let code = notification.code {
             copyToPasteboard(code)  // like on iPhone: ready to paste
         }
+        history.add(notification)
         notifications.add(notification)
         switch island {
         // An update of the one on screen: refresh it, unless the user is answering it.
@@ -499,7 +512,7 @@ final class AppModel {
         guard call.ringing else { return }
         // Don't cover a transfer request, a transfer or something the user is doing.
         switch island {
-        case .idle, .notice, .text, .done, .photo, .failure: break
+        case .idle, .notice, .text, .done, .photo, .failure, .history: break
         case .notification where !writing: break
         default: return
         }
@@ -577,6 +590,70 @@ final class AppModel {
 
     private func ringingEnded(on peer: Peer) {
         if case .ringing(let shown) = island, shown.id == peer.id { show(.idle) }
+    }
+
+    /// Asks the phone to open its document scanner. The PDF arrives like any other file.
+    func scan(with peer: Peer) {
+        guard let client else { return }
+        Task {
+            do {
+                try await client.command(NotchLinkMessage(command: "scan"), to: peer)
+                show(.notice(icon: "doc.viewfinder", title: String(localized: "Scan a document"),
+                             detail: String(localized: "Continue on \(peer.info.alias)")))
+            } catch {
+                show(.failure(String(localized: "\(peer.info.alias) didn't respond")))
+            }
+        }
+    }
+
+    // MARK: Keyboard shortcuts and history
+
+    /// Does what a keyboard shortcut asks for.
+    func perform(_ action: ShortcutAction) {
+        switch action {
+        case .open: togglePinned()
+        case .history: toggleHistory()
+        case .clipboard, .scan, .ring:
+            guard let phone else { return show(.failure(String(localized: "Your phone isn't connected"))) }
+            switch action {
+            case .clipboard: sendClipboard(to: phone)
+            case .scan: scan(with: phone)
+            default: ring(phone)
+            }
+        }
+    }
+
+    /// Opens the island without the mouse, or closes it. Leaves alone whatever else it is showing.
+    private func togglePinned() {
+        switch island {
+        case .idle, .transfer: break
+        case .history: return show(.idle)
+        default: return
+        }
+        if pinned { return unpin() }
+        pinned = true
+        shelf.refresh()
+        reconnect()
+        scheduleDismiss(after: 8)
+    }
+
+    /// Closes what the keyboard opened. A transfer in progress goes back to the ears of the notch.
+    private func unpin() {
+        dismissTask?.cancel()
+        pinned = false
+    }
+
+    func toggleHistory() {
+        switch island {
+        case .history: show(.idle)
+        case .idle, .notice, .done, .text, .photo, .failure, .notification: show(.history)
+        default: break  // it would cover something that needs an answer
+        }
+    }
+
+    func clearHistory() {
+        if confirm(String(localized: "Clear the notification history?"), String(localized: "This can't be undone."),
+                   action: String(localized: "Clear")) { history.clear() }
     }
 
     // MARK: Screen Sharing (VNC)
@@ -775,6 +852,7 @@ final class AppModel {
 
     private func ask(_ request: IncomingRequest) async -> Bool {
         receivingFrom = request.sender.info.alias
+        receivingScan = request.files.allSatisfy { $0.scan == true }
         receiveCancelled = false
         if autoAccept || trusted.contains(request.sender.id) { return true }
         decision?.resume(returning: false)
@@ -840,6 +918,7 @@ final class AppModel {
             guard !saved.isEmpty else {
                 return show(complete || receiveCancelled ? .idle : .failure(String(localized: "Transfer cancelled")))
             }
+            if receivingScan, complete { return finishScan(saved) }
             shelf.add(saved.reversed())
             NSSound(named: "Glass")?.play()
             let detail = saved.count == 1
@@ -847,6 +926,28 @@ final class AppModel {
                 : String(localized: "\(saved.count) files from \(receivingFrom)")
             let title = complete ? String(localized: "Received") : String(localized: "Partially received")
             show(.done(title: title, detail: detail, files: saved))
+        }
+    }
+
+    /// Replaces the photos of the pages with a PDF. If that fails the photos stay: nothing is lost.
+    private func finishScan(_ photos: [URL]) {
+        // The phone numbers the pages in the file names; they may finish arriving in another order.
+        let pages = photos.sorted { $0.lastPathComponent < $1.lastPathComponent }
+        let date = Date.now.formatted(.verbatim("\(year: .defaultDigits)-\(month: .twoDigits)-\(day: .twoDigits) \(hour: .twoDigits(clock: .twentyFourHour, hourCycle: .zeroBased)).\(minute: .twoDigits)",
+                                                timeZone: .current, calendar: .init(identifier: .gregorian)))
+        let name = String(localized: "Scan \(date)") + ".pdf"
+        let pdf = uniqueDestination(for: name, in: pages[0].deletingLastPathComponent())
+        Task {
+            do {
+                try await Task.detached { try Scan.makePDF(from: pages, to: pdf) }.value
+                for page in pages { try? FileManager.default.removeItem(at: page) }
+                shelf.add([pdf])
+                NSSound(named: "Glass")?.play()
+                show(.done(title: String(localized: "Scan ready"), detail: pdf.lastPathComponent, files: [pdf]))
+            } catch {
+                shelf.add(pages)
+                show(.failure(String(localized: "Couldn't make the PDF. The photos are in Downloads.")))
+            }
         }
     }
 
@@ -883,7 +984,7 @@ final class AppModel {
         }
     }
 
-    private func copyToPasteboard(_ text: String) {
+    func copyToPasteboard(_ text: String) {
         NSPasteboard.general.clearContents()
         NSPasteboard.general.setString(text, forType: .string)
     }
@@ -906,10 +1007,12 @@ final class AppModel {
         }
         dismissTask?.cancel()
         overdue = false
+        pinned = false
         let seconds: Double? = switch island {
         case .done, .text, .notice: 5
         case .notification: notifications.items.count > 1 ? 4 : 6
         case .failure, .photo: 7
+        case .history: 20
         case .choose: 30
         case .call, .ringing: 60  // in case the phone never says it ended
         case .pairing: 120
@@ -928,7 +1031,13 @@ final class AppModel {
 
     /// What is on screen has been there long enough: closes it, unless the user is on it.
     func timeUp() {
-        if hovering || writing || draggingOut { overdue = true } else { advance() }
+        if hovering || writing || draggingOut {
+            overdue = true
+        } else if pinned {
+            unpin()
+        } else {
+            advance()
+        }
     }
 
     /// Done with what is on screen: the next notification, or back behind the notch.

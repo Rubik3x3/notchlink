@@ -173,9 +173,10 @@ object NotchLink {
 
     // MARK: Sending
 
-    fun send(files: List<Outgoing>, peer: Peer) {
+    /** Sends in the background; follow it in [transfer]. false if another transfer is in progress. */
+    fun send(files: List<Outgoing>, peer: Peer): Boolean {
         val busy = transfer?.let { it.phase == Phase.Waiting || it.phase == Phase.Running } == true
-        if (files.isEmpty() || busy) return
+        if (files.isEmpty() || busy) return false
         val onlyFile = files.singleOrNull()
         val title = when {
             onlyFile == null -> plural(R.plurals.files_count, files.size)
@@ -199,6 +200,7 @@ object NotchLink {
                 clearTransferLater()
             }
         }
+        return true
     }
 
     fun cancelSend() {

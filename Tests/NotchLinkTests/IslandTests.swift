@@ -65,3 +65,80 @@ private func notification(_ id: String, _ text: String = "") throws -> PhoneNoti
     model.hovering = false
     #expect(model.island.kind == "idle")
 }
+
+private func temporaryDefaults() -> UserDefaults { UserDefaults(suiteName: "test-\(UUID().uuidString)")! }
+
+@MainActor @Test func historyKeepsWhatMattersAndForgetsTheRest() throws {
+    let file = FileManager.default.temporaryDirectory.appending(path: "\(UUID().uuidString)/history.json")
+    defer { try? FileManager.default.removeItem(at: file.deletingLastPathComponent()) }
+    let defaults = temporaryDefaults()
+    let history = NotificationHistory(file: file, defaults: defaults)
+    history.add(try notification("old", "last week"), at: .now.addingTimeInterval(-8 * 24 * 60 * 60))
+    history.add(try notification("a", "first"))
+    history.add(try notification("a", "first"))
+    history.add(try notification("a", "second"))
+    var code = try notification("b", "Your code is 123456")
+    code.code = "123456"
+    history.add(code)
+    #expect(history.entries.map(\.text) == ["second", "first"])
+    #expect(NotificationHistory(file: file, defaults: defaults).entries == history.entries)
+    let permissions = try FileManager.default.attributesOfItem(atPath: file.path)[.posixPermissions] as? Int
+    #expect(permissions == 0o600)
+    history.enabled = false
+    history.add(try notification("c", "third"))
+    #expect(history.entries.isEmpty)
+    #expect(!FileManager.default.fileExists(atPath: file.path))
+}
+
+@MainActor @Test func shortcutsAreSavedAndNeverShared() {
+    let defaults = temporaryDefaults()
+    let shortcuts = Shortcuts(defaults: defaults)
+    let combo = shortcuts.combos[.open]!
+    #expect(combo.label == "⌃⌥N")
+    shortcuts.set(combo, for: .ring)
+    shortcuts.set(nil, for: .history)
+    let saved = Shortcuts(defaults: defaults).combos
+    #expect(saved[.ring] == combo)
+    #expect(saved[.open] == nil && saved[.history] == nil && saved[.clipboard] != nil)
+}
+
+@MainActor @Test func openingWithTheKeyboardDoesNotHideATransfer() {
+    let model = AppModel()
+    model.show(.transfer(.init(title: "", sending: true, progress: 0.5, totalBytes: 1)))
+    model.perform(.open)
+    #expect(model.expanded)
+    model.timeUp()
+    #expect(!model.expanded)
+    #expect(model.island.kind == "transfer")
+}
+
+/// A tilted white sheet with a line of text on a dark table comes out straight, with the proportions of the sheet.
+@Test func scanStraightensThePage() throws {
+    let folder = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let context = CGContext(data: nil, width: 1500, height: 2000, bitsPerComponent: 8, bytesPerRow: 0,
+                            space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                            bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)!
+    context.setFillColor(CGColor(red: 0.25, green: 0.17, blue: 0.1, alpha: 1))
+    context.fill(CGRect(x: 0, y: 0, width: 1500, height: 2000))
+    context.translateBy(x: 750, y: 1000)
+    context.rotate(by: 0.15)
+    context.setFillColor(CGColor(gray: 0.93, alpha: 1))
+    context.fill(CGRect(x: -450, y: -636, width: 900, height: 1272))
+    context.setFillColor(CGColor(gray: 0.1, alpha: 1))
+    for line in 0..<16 { context.fill(CGRect(x: -360, y: 500 - line * 60, width: line % 4 == 3 ? 400 : 720, height: 18)) }
+    let photo = folder.appending(path: "1.jpg")
+    try CIContext().writeJPEGRepresentation(of: CIImage(cgImage: context.makeImage()!), to: photo,
+                                            colorSpace: CGColorSpace(name: CGColorSpace.sRGB)!)
+    let pdf = folder.appending(path: "scan.pdf")
+    try Scan.makePDF(from: [photo, photo], to: pdf)
+    let document = try #require(CGPDFDocument(pdf as CFURL))
+    #expect(document.numberOfPages == 2)
+    let box = try #require(document.page(at: 1)).getBoxRect(.mediaBox)
+    #expect(abs(box.height / box.width - 1272.0 / 900) < 0.05)
+    let broken = folder.appending(path: "2.jpg")
+    try Data("not a photo".utf8).write(to: broken)
+    #expect(throws: (any Error).self) { try Scan.makePDF(from: [photo, broken], to: folder.appending(path: "b.pdf")) }
+    #expect(!FileManager.default.fileExists(atPath: folder.appending(path: "b.pdf").path))
+}

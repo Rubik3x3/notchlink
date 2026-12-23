@@ -188,4 +188,11 @@
     <string name="welcome_next">继续</string>
     <string name="welcome_skip">暂不</string>
     <string name="welcome_done">完成</string>
+
+    <!-- Document scanner -->
+    <string name="row_scan">扫描文稿</string>
+    <string name="notification_scan">你的 Mac 正在等待。点按以打开相机。</string>
+    <string name="scan_add_page">添加页面</string>
+    <string name="scan_send">发送到 Mac</string>
+    <string name="scan_remove_page">移除页面</string>
 </resources>

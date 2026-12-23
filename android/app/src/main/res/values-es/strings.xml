@@ -192,4 +192,11 @@
     <string name="welcome_next">Continuar</string>
     <string name="welcome_skip">Ahora no</string>
     <string name="welcome_done">Listo</string>
+
+    <!-- Document scanner -->
+    <string name="row_scan">Escanear un documento</string>
+    <string name="notification_scan">Tu Mac lo está esperando. Toca para abrir la cámara.</string>
+    <string name="scan_add_page">Agregar página</string>
+    <string name="scan_send">Enviar a la Mac</string>
+    <string name="scan_remove_page">Quitar página</string>
 </resources>

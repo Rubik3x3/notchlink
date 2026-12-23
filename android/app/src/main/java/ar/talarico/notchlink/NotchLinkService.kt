@@ -179,6 +179,7 @@ class NotchLinkService : Service(), Server.Listener {
         val notifications = NotificationForwarder.connected
         when (name) {
             "ring" -> handler.post(::ring)
+            "scan" -> handler.post(::askToScan)
             "stopring" -> handler.post(ringer::stop)
             "silence" -> return notifications?.silenceCall() == true
             "reply" -> return notifications?.reply(id, text) == true
@@ -212,6 +213,19 @@ class NotchLinkService : Service(), Server.Listener {
         NotchLink.ringing = false
         notifications.cancel(ID_RING)
         MacMessages.send(this, JSONObject().put("command", "ringstopped"))
+    }
+
+    /** The Mac wants a document. Android only lets an app in the background open a screen if the user taps for it. */
+    private fun askToScan() {
+        val scanner = Intent(this, ScanActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        if (NotchLink.foreground) return startActivity(scanner)
+        post(ID_SCAN, base(CHANNEL_REQUESTS)
+            .setContentTitle(getString(R.string.row_scan))
+            .setContentText(getString(R.string.notification_scan))
+            .setContentIntent(PendingIntent.getActivity(this, 4, scanner, PendingIntent.FLAG_IMMUTABLE))
+            .setAutoCancel(true)
+            .setTimeoutAfter(5 * 60_000)
+            .build())
     }
 
     override fun progress(received: Long, total: Long, from: Peer) {
@@ -319,6 +333,7 @@ class NotchLinkService : Service(), Server.Listener {
         private const val ID_PROGRESS = 3
         private const val ID_RESULT = 4
         private const val ID_RING = 5
+        private const val ID_SCAN = 6
         const val ACTION_ACCEPT = "accept"
         const val ACTION_ALWAYS = "always"
         const val ACTION_DECLINE = "decline"

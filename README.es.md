@@ -52,6 +52,9 @@ Envía archivos, carpetas y texto en ambos sentidos, muestra las notificaciones 
 - **Llamadas.** Mira quién llama y silencia el celular sin tocarlo. El timbre vuelve a como estaba cuando termina la llamada.
 - **Última foto.** Saca una foto o una captura en el celular y aparece en el notch: arrástrala a cualquier app, cópiala o copia el texto que contiene. Desactivado hasta que lo actives.
 - **Encontrar el celular.** Un clic en el notch lo hace sonar a todo volumen, aunque esté en silencio, hasta que toques **Detener** en cualquiera de los dos.
+- **Escanear un documento.** Fotografía las páginas con el celular y recibe un PDF en la Mac, con cada hoja recortada, enderezada y limpia. Empieza desde el celular o desde el botón de la cámara en el notch. El PDF se arma en la Mac.
+- **Historial de notificaciones.** Lo que recibió el celular en los últimos 7 días, a un clic en el notch. Los códigos de verificación nunca se guardan, y puedes desactivarlo en los ajustes.
+- **Atajos de teclado.** Abre el notch (⌃⌥N), envía el portapapeles (⌃⌥V) o abre el historial (⌃⌥H) desde cualquier app. Cámbialos, o agrega uno para escanear o encontrar el celular, en la barra de menús → **Ajustes…**
 - **Batería.** El nivel de batería del celular se muestra en el notch, con una advertencia debajo del 20% y un ícono cuando lo conectas a la corriente.
 - **Pantalla y cámara del celular en la Mac.** Con un clic abres la pantalla del celular en una ventana que puedes usar con mouse y teclado, o su cámara frontal o trasera como una ventana tipo webcam. Funciona por USB o Wi-Fi, usando [scrcpy](https://github.com/Genymobile/scrcpy).
 - **Controla la Mac desde el celular.** El celular se convierte en un trackpad para Compartir pantalla de macOS: mueve el cursor entre pantallas, desplázate, haz clic derecho, cambia de escritorio y escribe. Si la Mac está suspendida, el celular la despierta con Wake-on-LAN.
@@ -184,6 +187,7 @@ El cursor pasa a la siguiente pantalla cuando cruza el borde de la actual.
 - **Vinculación por código.** El código QR lleva la huella de la Mac y una clave aleatoria de 128 bits que sirve una sola vez, mientras el código está en pantalla. El celular verifica la huella antes de enviar nada.
 - **Comandos remotos solo desde dispositivos de confianza.** Las notificaciones, las teclas multimedia, el bloqueo y la suspensión se ignoran si no vienen de un dispositivo que hayas marcado como confiable.
 - **La pantalla por Wi-Fi usa la Depuración inalámbrica de Android**, que va cifrada con TLS y solo acepta computadoras vinculadas con un código. NotchLink la activa solo mientras tu Mac está cerca. El modo `adb tcpip` sin cifrar nunca se usa.
+- **El historial de notificaciones queda en la Mac**, en un archivo que solo tu usuario puede leer, durante 7 días. Al desactivarlo se borra.
 - **¿Alguien mirando?** Mientras alguien vea la Mac por Compartir pantalla, un punto rojo pulsa en el notch.
 
 ¿Encontraste una vulnerabilidad? Repórtala en privado por los [avisos de seguridad de GitHub](https://github.com/Rubik3x3/notchlink/security/advisories/new) en lugar de abrir un issue público.

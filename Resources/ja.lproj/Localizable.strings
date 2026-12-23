@@ -52,7 +52,6 @@
 "View and control the screen (USB or Wi-Fi)" = "画面を表示・操作 (USB または Wi-Fi)";
 "Front Camera" = "インカメラ";
 "Rear Camera" = "アウトカメラ";
-"View the camera in a window" = "カメラをウインドウで表示";
 "Show All" = "すべて表示";
 "1 file" = "1 個のファイル";
 "%@ wants to send you" = "%@ がファイルを送信しようとしています";
@@ -146,3 +145,31 @@
 "Show in Finder" = "Finderに表示";
 "The clipboard is empty" = "クリップボードは空です";
 "%lld more" = "他%lld件";
+
+/* History, shortcuts and scanner */
+"History" = "履歴";
+"Notification history" = "通知の履歴";
+"No notifications yet" = "通知はまだありません";
+"Clear History…" = "履歴を消去…";
+"Clear the notification history?" = "通知の履歴を消去しますか?";
+"This can't be undone." = "この操作は取り消せません。";
+"Clear" = "消去";
+"Settings…" = "設定…";
+"NotchLink Settings" = "NotchLink の設定";
+"Keyboard shortcuts" = "キーボードショートカット";
+"They work from any app. Use ⌘ or ⌃ with another key." = "どのアプリからでも使えます。⌘ または ⌃ と別のキーを組み合わせてください。";
+"Notifications" = "通知";
+"Keep notification history" = "通知の履歴を保存";
+"Kept only on this Mac, for 7 days. Verification codes are never saved." = "この Mac にのみ 7 日間保存されます。確認コードは保存されません。";
+"Open the notch" = "ノッチを開く";
+"Scan a document" = "書類をスキャン";
+"Press the keys…" = "キーを押してください…";
+"Record" = "記録";
+"Remove shortcut" = "ショートカットを削除";
+"Another app already uses these keys" = "ほかのアプリがこのキーを使用しています";
+"Continue on %@" = "%@ で続けてください";
+"Your phone isn't connected" = "スマホが接続されていません";
+"Scan %@" = "スキャン %@";
+"Scan ready" = "スキャン完了";
+"Couldn't make the PDF. The photos are in Downloads." = "PDF を作成できませんでした。写真は「ダウンロード」にあります。";
+"Camera and scanner" = "カメラとスキャナ";

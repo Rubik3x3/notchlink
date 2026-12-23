@@ -196,4 +196,11 @@
     <string name="welcome_next">Continuer</string>
     <string name="welcome_skip">Plus tard</string>
     <string name="welcome_done">Terminé</string>
+
+    <!-- Document scanner -->
+    <string name="row_scan">Scanner un document</string>
+    <string name="notification_scan">Votre Mac l’attend. Touchez pour ouvrir l’appareil photo.</string>
+    <string name="scan_add_page">Ajouter une page</string>
+    <string name="scan_send">Envoyer au Mac</string>
+    <string name="scan_remove_page">Supprimer la page</string>
 </resources>

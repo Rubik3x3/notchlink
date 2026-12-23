@@ -175,4 +175,11 @@
     <string name="welcome_next">続ける</string>
     <string name="welcome_skip">今はしない</string>
     <string name="welcome_done">完了</string>
+
+    <!-- Document scanner -->
+    <string name="row_scan">書類をスキャン</string>
+    <string name="notification_scan">Mac が待っています。タップしてカメラを開きます。</string>
+    <string name="scan_add_page">ページを追加</string>
+    <string name="scan_send">Mac に送信</string>
+    <string name="scan_remove_page">ページを削除</string>
 </resources>
