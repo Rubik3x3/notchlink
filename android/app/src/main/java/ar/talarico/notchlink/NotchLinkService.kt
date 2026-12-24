@@ -10,6 +10,8 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
 import android.content.BroadcastReceiver
+import android.content.ClipData
+import android.content.ContentResolver
 import android.content.Context
 import android.content.IntentFilter
 import android.content.Intent
@@ -18,6 +20,7 @@ import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
 import android.net.NetworkRequest
+import android.net.Uri
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
@@ -105,6 +108,9 @@ class NotchLinkService : Service(), Server.Listener {
         }
         discovery.listen(NotchLink.foreground)
         photos.update()
+        // After killing the app, Android usually repeats ACTION_SEND, which brings back the access to the files. Xiaomi
+        // may not: then try without it, and if that fails at least the Mac hears that the transfer is over.
+        handler.postDelayed({ if (NotchLink.hasInterruptedSend()) NotchLink.runPendingSend() }, 3000)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -121,8 +127,26 @@ class NotchLinkService : Service(), Server.Listener {
             ACTION_ANNOUNCE -> greet()
             ACTION_STOP_RINGING -> ringer.stop()
             ACTION_PHOTOS -> photos.update()
+            ACTION_SEND -> {
+                if (flags and START_FLAG_REDELIVERY != 0) {
+                    // Android drops an intent after repeating it a few times. A fresh copy starts the count again.
+                    startService(intent)
+                    stopSelf(startId)
+                    return START_STICKY
+                }
+                NotchLink.runPendingSend { forget(startId) }
+                return START_REDELIVER_INTENT
+            }
         }
         return START_STICKY
+    }
+
+    /** Tells Android not to repeat the intent `startId` anymore. */
+    private fun forget(startId: Int) {
+        if (NotchLink.turnedOff) return
+        // stopSelf stops the whole service if that intent was the last one, so send another first.
+        startService(Intent(this, NotchLinkService::class.java))
+        stopSelf(startId)
     }
 
     override fun onDestroy() {
@@ -342,10 +366,26 @@ class NotchLinkService : Service(), Server.Listener {
         const val ACTION_STOP_RINGING = "stop-ringing"
         /** The "new photos on the Mac" setting or its permission changed. */
         const val ACTION_PHOTOS = "photos"
+        private const val ACTION_SEND = "send"
 
         /** Starts the service (or asks it to announce again if it is already running). */
         fun start(context: Context, action: String? = null) {
             context.startForegroundService(Intent(context, NotchLinkService::class.java).setAction(action))
+        }
+
+        /**
+         * Sends what NotchLink.send saved. The files go in the intent because the permission to read them belongs to
+         * the screen where they were picked and ends with it; this passes it on to the service.
+         */
+        fun send(context: Context, uris: List<Uri>) {
+            val intent = Intent(context, NotchLinkService::class.java).setAction(ACTION_SEND)
+            val shared = uris.filter { it.scheme == ContentResolver.SCHEME_CONTENT }
+            if (shared.isNotEmpty()) {
+                intent.clipData = ClipData("files", arrayOf("*/*"), ClipData.Item(shared[0]))
+                    .apply { shared.drop(1).forEach { addItem(ClipData.Item(it)) } }
+                intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            context.startForegroundService(intent)
         }
     }
 }

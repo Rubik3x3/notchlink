@@ -35,6 +35,10 @@
 "%lld files from %@" = "来自 %@ 的 %lld 个文件";
 "Received" = "已接收";
 "Partially received" = "部分接收";
+"%lld of %lld files from %@" = "来自%3$@的%2$lld个文件中的%1$lld个";
+"Waiting for the other device…" = "正在等待另一台设备…";
+"Delete" = "删除";
+"Keep" = "保留";
 "Something went wrong" = "出错了";
 "Close" = "关闭";
 "Request" = "请求";

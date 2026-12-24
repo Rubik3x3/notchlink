@@ -5,7 +5,9 @@ package ar.talarico.notchlink
 
 import android.content.Context
 import android.net.Uri
+import android.os.SystemClock
 import android.provider.OpenableColumns
+import android.util.Log
 import org.json.JSONObject
 import java.io.IOException
 import java.net.HttpURLConnection
@@ -46,6 +48,8 @@ data class Outgoing(val info: FileInfo, val uri: Uri?) {
 }
 
 object Client {
+    private const val RESUME_WINDOW_MS = 300_000L  // less than resumeWindow in the Mac's Server.swift
+
     private fun open(
         peer: Peer,
         endpoint: String,
@@ -145,6 +149,9 @@ object Client {
     /**
      * Sends files or text, blocking the thread. `progress` receives 0..1. If `cancelled()` turns true it stops and
      * calls /cancel on the other side. Throws SendException with a message ready to show the user.
+     *
+     * `accepted` receives the session the other side opened. Passing it back as `session` continues that same transfer
+     * after the app was killed, without asking again or repeating what already arrived.
      */
     fun send(
         context: Context,
@@ -153,24 +160,28 @@ object Client {
         peer: Peer,
         progress: (Float) -> Unit,
         cancelled: () -> Boolean,
+        session: JSONObject? = null,
+        accepted: (JSONObject) -> Unit = {},
     ) {
-        val req = JSONObject()
-            .put("info", me.toJson())
-            .put("files", JSONObject().apply { files.forEach { put(it.info.id, it.info.toJson()) } })
-        // 2 minutes: the Mac doesn't answer until the person taps "Accept".
-        val (code, text) = postJson(peer, "prepare-upload", req, 120_000)
-        when (code) {
-            200 -> Unit
-            204 -> {
-                progress(1f)
-                return
+        val answer = session ?: run {
+            val req = JSONObject()
+                .put("info", me.toJson())
+                .put("files", JSONObject().apply { files.forEach { put(it.info.id, it.info.toJson()) } })
+            // 2 minutes: the Mac doesn't answer until the person taps "Accept".
+            val (code, text) = postJson(peer, "prepare-upload", req, 120_000)
+            when (code) {
+                200 -> Unit
+                204 -> {
+                    progress(1f)
+                    return
+                }
+                401 -> throw SendException(context.getString(R.string.error_pin_required, peer.info.alias))
+                403 -> throw SendException(context.getString(R.string.error_declined, peer.info.alias))
+                409, 429 -> throw SendException(context.getString(R.string.error_busy, peer.info.alias))
+                else -> throw SendException(context.getString(R.string.error_peer, peer.info.alias, code))
             }
-            401 -> throw SendException(context.getString(R.string.error_pin_required, peer.info.alias))
-            403 -> throw SendException(context.getString(R.string.error_declined, peer.info.alias))
-            409, 429 -> throw SendException(context.getString(R.string.error_busy, peer.info.alias))
-            else -> throw SendException(context.getString(R.string.error_peer, peer.info.alias, code))
+            JSONObject(text).also(accepted)
         }
-        val answer = JSONObject(text)
         val sessionId = answer.getString("sessionId")
         val tokens = answer.getJSONObject("files")
         val total = maxOf(files.sumOf { it.info.size }, 1L)
@@ -180,7 +191,7 @@ object Client {
                 val uri = file.uri ?: continue
                 val token = tokens.optString(file.info.id, "").ifEmpty { continue }  // the other side may accept only some files
                 val query = mapOf("sessionId" to sessionId, "fileId" to file.info.id, "token" to token)
-                var offset: Long? = 0L
+                var offset = if (session == null) 0L else resumeOffset(context, peer, query, cancelled, IOException())
                 while (offset != null) {
                     val start: Long = offset
                     offset = try {
@@ -191,7 +202,7 @@ object Client {
                     } catch (e: SendException) {
                         throw e  // cancelled, or the other side said no
                     } catch (e: IOException) {
-                        resumeOffset(peer, query, cancelled, e)
+                        resumeOffset(context, peer, query, cancelled, e)
                     }
                 }
                 sent += file.info.size
@@ -222,14 +233,18 @@ object Client {
             conn.doOutput = true
             conn.setRequestProperty("Content-Type", "application/octet-stream")
             conn.setFixedLengthStreamingMode(size - start)
-            context.contentResolver.openInputStream(uri)!!.use { input ->
-                input.skipFully(start)
+            reading(context) { context.contentResolver.openInputStream(uri)!! }.use { input ->
+                reading(context) { input.skipFully(start) }
                 conn.outputStream.use { out ->
                     val buf = ByteArray(256 * 1024)
                     var done = start
                     while (true) {
                         if (cancelled()) throw SendException(context.getString(R.string.error_cancelled))
-                        val n = input.read(buf)
+                        val n = reading(context) { input.read(buf) }
+                        // The file changed since it was picked, or its app gave a wrong size.
+                        if (if (n < 0) done != size else done + n > size) {
+                            throw SendException(context.getString(R.string.send_failed))
+                        }
                         if (n < 0) break
                         out.write(buf, 0, n)
                         done += n
@@ -246,29 +261,50 @@ object Client {
     }
 
     /**
-     * After a dropped connection, asks how much of the file arrived; null if it was all of it. Tries for half a minute,
-     * enough for Wi-Fi to come back, and then throws `error`. LocalSend apps can't resume, so there it throws at once.
+     * After a dropped connection, asks how much of the file arrived; null if it was all of it. Tries for five
+     * minutes, enough for Wi-Fi to come back, and then throws `error`. LocalSend apps can't resume, so there it throws at
+     * once.
      */
-    private fun resumeOffset(peer: Peer, query: Map<String, String>, cancelled: () -> Boolean, error: IOException): Long? {
-        repeat(10) {
-            if (cancelled()) throw error
+    private fun resumeOffset(
+        context: Context,
+        peer: Peer,
+        query: Map<String, String>,
+        cancelled: () -> Boolean,
+        error: IOException,
+    ): Long? {
+        val deadline = SystemClock.elapsedRealtime() + RESUME_WINDOW_MS
+        while (SystemClock.elapsedRealtime() < deadline) {
+            if (cancelled()) throw SendException(context.getString(R.string.error_cancelled))
             val answer = try {
                 val conn = open(peer, "resume", query, 5000)
                 conn.requestMethod = "GET"
                 try {
+                    // 403: the transfer is over there, because someone cancelled it or it waited too long.
+                    if (conn.responseCode == 403) throw SendException(context.getString(R.string.transfer_cancelled))
                     if (conn.responseCode != 200) throw error
                     JSONObject(conn.inputStream.use { String(it.readBytes()) })
                 } finally {
                     conn.disconnect()
                 }
             } catch (e: IOException) {
-                if (e === error) throw e
+                if (e === error || e is SendException) throw e
                 null  // still no connection
             }
             if (answer != null) return if (answer.getBoolean("done")) null else answer.getLong("offset")
             Thread.sleep(3000)
         }
         throw error
+    }
+
+    /**
+     * Runs a `block` that reads the file being sent. If it fails (deleted, no permission) throws SendException: as an
+     * IOException it would look like a dropped connection, and the file would be tried again forever.
+     */
+    private inline fun <T> reading(context: Context, block: () -> T): T = try {
+        block()
+    } catch (e: Exception) {
+        Log.w("NotchLink", "can't read the file to send", e)
+        throw SendException(context.getString(R.string.send_failed))
     }
 
     // InputStream.skip may skip fewer bytes than asked.

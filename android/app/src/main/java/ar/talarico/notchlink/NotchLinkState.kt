@@ -51,6 +51,8 @@ object NotchLink {
     private val lastSeen = ConcurrentHashMap<String, Long>()
     private var decision: CompletableFuture<Boolean>? = null
     @Volatile private var cancelSend = false
+    /** A thread is sending [PendingSend]. Main thread only. */
+    private var sending = false
 
     val peers = mutableStateListOf<Peer>()
     val recent = mutableStateListOf<Received>()
@@ -176,32 +178,58 @@ object NotchLink {
     /** Sends in the background; follow it in [transfer]. false if another transfer is in progress. */
     fun send(files: List<Outgoing>, peer: Peer): Boolean {
         val busy = transfer?.let { it.phase == Phase.Waiting || it.phase == Phase.Running } == true
-        if (files.isEmpty() || busy) return false
+        if (files.isEmpty() || busy || sending) return false
+        cancelSend = false
+        val pending = PendingSend(peer, files, System.currentTimeMillis())
+        transfer = transferOf(pending)
+        pending.save(prefs)
+        NotchLinkService.send(app, files.mapNotNull { it.uri })
+        return true
+    }
+
+    private fun transferOf(pending: PendingSend): Transfer {
+        val (peer, files) = pending
         val onlyFile = files.singleOrNull()
         val title = when {
             onlyFile == null -> plural(R.plurals.files_count, files.size)
             onlyFile.uri == null -> str(R.string.text)
             else -> onlyFile.info.fileName
         }
-        cancelSend = false
-        transfer = Transfer(peer.id, peer.info.alias, title, sending = true, total = files.sumOf { it.info.size })
+        val total = files.sumOf { it.info.size }
+        return Transfer(peer.id, peer.info.alias, title, sending = true, total = total, started = pending.started)
+    }
+
+    /**
+     * Sends what [send] left saved, or continues it if the app was killed meanwhile. Called by NotchLinkService on the
+     * main thread; `onEnd` runs there when there is nothing left to send. Does nothing if it is already being sent.
+     */
+    fun runPendingSend(onEnd: () -> Unit = {}) {
+        if (sending) return
+        val pending = PendingSend.load(prefs) ?: return onEnd()
+        sending = true
+        if (transfer == null) transfer = transferOf(pending)
         thread(name = "notchlink-send") {
             val result = runCatching {
-                Client.send(app, files, me(), peer, progress = { p ->
+                Client.send(app, pending.files, me(), pending.peer, progress = { p ->
                     onMain { transfer = transfer?.copy(progress = p, phase = Phase.Running) }
-                }, cancelled = { cancelSend })
+                }, cancelled = { cancelSend }, session = pending.session, accepted = { pending.copy(session = it).save(prefs) })
             }
+            PendingSend.clear(prefs)
             onMain {
+                sending = false
                 transfer = transfer?.copy(
                     phase = if (result.isSuccess) Phase.Done else Phase.Failed,
                     progress = if (result.isSuccess) 1f else transfer?.progress ?: 0f,
                     message = result.exceptionOrNull()?.let { it.message ?: str(R.string.send_failed) },
                 )
                 clearTransferLater()
+                onEnd()
             }
         }
-        return true
     }
+
+    /** A send the other device had accepted was cut short when the app died. */
+    fun hasInterruptedSend() = !sending && PendingSend.load(prefs)?.session != null
 
     fun cancelSend() {
         cancelSend = true

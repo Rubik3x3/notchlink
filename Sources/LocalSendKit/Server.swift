@@ -72,6 +72,9 @@ public actor LocalSendServer {
         var saved: [URL] = []
         var received: Int64 = 0
         var reported: Int64 = 0
+        var reportedAt = SuspendingClock.now
+        /// When the last bytes arrived (see `watch`).
+        var lastActivity = SuspendingClock.now
     }
 
     /// A file being received. It outlives a dropped connection, so the sender can continue where it stopped.
@@ -96,16 +99,18 @@ public actor LocalSendServer {
     }
 
     private static let api = "/api/localsend/v2/"
-    /// How long a file cut off halfway waits for its sender to come back.
-    private static let resumeWindow = Duration.seconds(60)
 
     private let handlers: Handlers
+    /// How long a transfer without news waits for its sender to come back. Longer than the 15 minutes that Android can
+    /// take to restart the app after killing it (KeepAlive.kt); meanwhile the user can cancel it in the notch.
+    private let resumeWindow: Duration
     private var listener: NWListener?
     private var session: Session?
     private var asking = false
 
-    public init(handlers: Handlers) {
+    public init(handlers: Handlers, resumeWindow: Duration = .seconds(20 * 60)) {
         self.handlers = handlers
+        self.resumeWindow = resumeWindow
     }
 
     public func start(port: UInt16, identity: Identity) throws {
@@ -251,6 +256,7 @@ public actor LocalSendServer {
         let totalSize = files.reduce(0) { $0 + $1.size }
         let newSession = Session(id: UUID().uuidString, senderIP: ip, files: filesWithTokens, total: totalSize)
         session = newSession
+        watch(newSession.id)
         handlers.event(.progress(received: 0, total: newSession.total))
         let tokens = filesWithTokens.mapValues { $0.token }
         return Reply(status: 200, body: encode(PrepareUploadResponse(sessionId: newSession.id, files: tokens)))
@@ -283,7 +289,7 @@ public actor LocalSendServer {
             } catch {
                 // The connection dropped. NotchLink senders ask to continue; others start over, so don't block them.
                 guard session?.id == current.id, file.owner == owner else { return Reply(status: 409, keepAlive: false) }
-                if query["resume"] == nil { end(complete: false) } else { expire(file, in: current.id) }
+                if query["resume"] == nil { end(complete: false) }
                 return Reply(status: 500, keepAlive: false)
             }
             // Cancelled, or the sender came back on another connection.
@@ -323,10 +329,7 @@ public actor LocalSendServer {
     private func resume(_ query: [String: String], _ ip: String) -> Reply {
         guard let (current, fileId, _) = sessionFile(query, ip) else { return Reply(status: 403, keepAlive: false) }
         let file = current.partial[fileId]
-        if let file {
-            file.owner = UUID()
-            expire(file, in: current.id)
-        }
+        file?.owner = UUID()
         let answer = ResumeResponse(offset: file?.received ?? 0, done: current.done.contains(fileId))
         return Reply(status: 200, body: encode(answer))
     }
@@ -339,12 +342,17 @@ public actor LocalSendServer {
         return (current, fileId, entry)
     }
 
-    /// Ends the session if nobody continues `file` in time.
-    private func expire(_ file: PartialFile, in sessionId: String) {
-        let owner = file.owner
+    /// Ends the session when nothing arrives for `resumeWindow`. A phone that is killed between two files or leaves the
+    /// network never says so, and its transfer would stay in the notch forever. Only received bytes count: a sender
+    /// that keeps asking where to continue but sends nothing doesn't hold it open.
+    private func watch(_ sessionId: String) {
         Task {
-            try? await Task.sleep(for: Self.resumeWindow)
-            if session?.id == sessionId, file.owner == owner { end(complete: false) }
+            while let current = session, current.id == sessionId {
+                // This clock stops while the Mac sleeps, so waking up doesn't end a transfer that could continue.
+                let left = resumeWindow - current.lastActivity.duration(to: .now)
+                if left <= .zero { return end(complete: false) }
+                try? await Task.sleep(for: left, clock: .suspending)
+            }
         }
     }
 
@@ -380,10 +388,14 @@ public actor LocalSendServer {
     private func addProgress(_ byteCount: Int) {
         guard var current = session else { return }
         current.received += Int64(byteCount)
-        // Report every ~0.5 % so the UI isn't flooded with thousands of events.
+        current.lastActivity = .now
+        // Report every ~0.5 % so the UI isn't flooded with thousands of events, but at least every second: the UI takes
+        // a longer silence for a sender that is gone.
         let reportStep = max(current.total / 200, 1)
         let isDue = current.received - current.reported >= reportStep || current.received >= current.total
+            || current.reportedAt.duration(to: .now) >= .seconds(1)
         if isDue {
+            current.reportedAt = .now
             current.reported = current.received
             handlers.event(.progress(received: current.received, total: current.total))
         }

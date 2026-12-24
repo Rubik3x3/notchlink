@@ -50,7 +50,7 @@ private struct Fixture {
     var inbox: URL { folder.appendingPathComponent("inbox") }
 
     /// Starts a server on `port`. The client connects to `via` if given (a Cutter), and is trusted unless told otherwise.
-    init(port: UInt16, via: UInt16? = nil, trustClient: Bool = true) async throws {
+    init(port: UInt16, via: UInt16? = nil, trustClient: Bool = true, resumeWindow: Duration = .seconds(300)) async throws {
         let mac = try Identity.loadOrCreate(in: folder.appendingPathComponent("mac"))
         let phone = try Identity.loadOrCreate(in: folder.appendingPathComponent("phone"))
         func info(_ identity: Identity, _ port: UInt16) -> DeviceInfo {
@@ -73,7 +73,7 @@ private struct Fixture {
             trusted.withLock { _ = $0.insert(peer.id) }
             return true
         }
-        server = LocalSendServer(handlers: handlers)
+        server = LocalSendServer(handlers: handlers, resumeWindow: resumeWindow)
         try await server.start(port: port, identity: mac)
         try await Task.sleep(for: .milliseconds(200))
     }
@@ -102,19 +102,31 @@ private struct Fixture {
     #expect(last.withLock { $0 } == 1)
 }
 
-@Test func cancellingRemovesTheHalfReceivedFile() async throws {
+@Test func cancellingRemovesOnlyTheHalfReceivedFile() async throws {
     let fixture = try await Fixture(port: 53992)
-    let file = try fixture.randomFile("big.bin", size: 60_000_000)
+    let files = [try fixture.randomFile("small.bin", size: 1000), try fixture.randomFile("big.bin", size: 60_000_000)]
     let server = fixture.server
     let once = OSAllocatedUnfairLock(initialState: false)
     await #expect(throws: (any Error).self) {
-        try await fixture.client.send(OutgoingFile.from([file]), from: fixture.me, to: fixture.peer) { value in
+        try await fixture.client.send(OutgoingFile.from(files), from: fixture.me, to: fixture.peer) { value in
             guard value > 0.05, once.withLock({ done in defer { done = true }; return !done }) else { return }
             Task { await server.cancelReceiving() }
         }
     }
     #expect(fixture.finished.withLock { $0 } == false)
-    #expect(try FileManager.default.contentsOfDirectory(atPath: fixture.inbox.path).isEmpty)
+    #expect(try FileManager.default.contentsOfDirectory(atPath: fixture.inbox.path) == ["small.bin"])
+}
+
+/// A phone killed between two files: its connection is gone and it never says /cancel.
+@Test func aSenderThatNeverComesBackDoesNotHoldTheTransferOpen() async throws {
+    let fixture = try await Fixture(port: 53994, resumeWindow: .seconds(1))
+    let file = OutgoingFile.from([try fixture.randomFile("a.bin", size: 1000)])[0].info
+    let request = PrepareUploadRequest(info: fixture.me, files: [file.id: file])
+    let (_, status) = try await fixture.client.post(fixture.peer, "prepare-upload", json: request, timeout: 5)
+    #expect(status == 200)
+    #expect(fixture.finished.withLock { $0 } == nil)
+    try await Task.sleep(for: .seconds(2))
+    #expect(fixture.finished.withLock { $0 } == false)
 }
 
 @Test func pairingNeedsTheKeyOnScreen() async throws {

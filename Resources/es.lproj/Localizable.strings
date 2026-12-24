@@ -35,6 +35,10 @@
 "%lld files from %@" = "%lld archivos de %@";
 "Received" = "Recibido";
 "Partially received" = "Recibido parcialmente";
+"%lld of %lld files from %@" = "%lld de %lld archivos de %@";
+"Waiting for the other device…" = "Esperando al otro dispositivo…";
+"Delete" = "Borrar";
+"Keep" = "Conservar";
 "Something went wrong" = "Algo salió mal";
 "Close" = "Cerrar";
 "Request" = "Solicitud";

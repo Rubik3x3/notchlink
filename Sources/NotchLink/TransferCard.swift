@@ -5,7 +5,7 @@ import SwiftUI
 struct TransferCard: View {
     enum Stage {
         case running(AppModel.Transfer)
-        case done(title: String, detail: String?, files: [URL])
+        case done(title: String, detail: String?, files: [URL], partial: Bool)
     }
 
     let stage: Stage
@@ -32,7 +32,7 @@ struct TransferCard: View {
         switch stage {
         case .running(let transfer):
             StatusBadge(progress: transfer.progress, sending: transfer.sending, done: false)
-        case .done(_, _, let files):
+        case .done(_, _, let files, _):
             if files.isEmpty {
                 StatusBadge(progress: 1, sending: true, done: true)
             } else {
@@ -58,7 +58,7 @@ struct TransferCard: View {
                     Text(transfer.detail)
                         .font(.system(size: 11).monospacedDigit()).foregroundStyle(.white.opacity(0.55))
                 }
-            case .done(let title, let detail, _):
+            case .done(let title, let detail, _, _):
                 Text(title).font(.system(size: 13, weight: .semibold)).lineLimit(1)
                 if let detail {
                     Text(detail).font(.system(size: 12)).foregroundStyle(.white.opacity(0.6))
@@ -76,11 +76,16 @@ struct TransferCard: View {
                 .contentTransition(.numericText(value: transfer.progress))
                 .animation(.snappy, value: transfer.progress)
             IconButton(icon: "xmark", help: "Cancel") { model.cancelTransfer() }
-        case .done(_, _, let files):
+        case .done(_, _, let files, let partial):
             if !files.isEmpty {
                 HStack(spacing: 8) {
-                    PillButton(title: "Copy") { model.copy(files) }
-                    PillButton(title: "Show", prominent: true) { model.reveal(files) }
+                    if partial {
+                        PillButton(title: "Delete") { model.discard(files) }
+                        PillButton(title: "Keep", prominent: true) { model.show(.idle) }
+                    } else {
+                        PillButton(title: "Copy") { model.copy(files) }
+                        PillButton(title: "Show", prominent: true) { model.reveal(files) }
+                    }
                 }
                 .fixedSize()
             }

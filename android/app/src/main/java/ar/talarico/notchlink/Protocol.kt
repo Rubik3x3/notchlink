@@ -94,6 +94,7 @@ data class FileInfo(
             fileType = o.optString("fileType", "application/octet-stream"),
             sha256 = o.optStringOrNull("sha256"),
             preview = o.optStringOrNull("preview"),
+            scan = o.optBoolean("scan"),
         )
     }
 }

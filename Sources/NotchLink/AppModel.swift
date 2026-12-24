@@ -17,7 +17,8 @@ final class AppModel {
         case choose([URL])
         case incoming(IncomingRequest)
         case transfer(Transfer)
-        case done(title: String, detail: String?, files: [URL])
+        /// `partial`: the transfer was cut short and `files` are the ones that did arrive; the user keeps or deletes them.
+        case done(title: String, detail: String?, files: [URL], partial: Bool = false)
         case text(String, from: String)
         /// The QR code to pair a phone.
         case pairing(PairLink)
@@ -57,9 +58,22 @@ final class AppModel {
     struct Transfer {
         var title: String
         var sending: Bool
-        var progress: Double
+        var progress: Double {
+            didSet { updated = .now }
+        }
         var totalBytes: Int64
         var started = Date.now
+        private var updated = Date.now
+
+        init(title: String, sending: Bool, progress: Double, totalBytes: Int64) {
+            self.title = title
+            self.sending = sending
+            self.progress = progress
+            self.totalBytes = totalBytes
+        }
+
+        /// Nothing has moved for a while: the other device left the network or its app was closed. It may come back.
+        var stalled: Bool { progress > 0 && Date.now.timeIntervalSince(updated) > 5 }
 
         /// Bytes per second since the start; nil in the first moments, while the figure is still unreliable.
         var speed: Double? {
@@ -154,6 +168,7 @@ final class AppModel {
     private var overdue = false
     private var pulseTask: Task<Void, Never>?
     private var receivingFrom = ""
+    private var receivingCount = 0
     /// The user cancelled the transfer being received, so its end isn't an error.
     private var receiveCancelled = false
     /// What is being received are photos of pages, to turn into a PDF.
@@ -844,7 +859,11 @@ final class AppModel {
             sendTask?.cancel()
         } else {
             receiveCancelled = true
-            Task { await server?.cancelReceiving() }
+            Task {
+                await server?.cancelReceiving()
+                // The server says nothing if the transfer was already over: don't leave its card behind.
+                if case .transfer(let transfer) = island, !transfer.sending { show(.idle) }
+            }
         }
     }
 
@@ -852,6 +871,7 @@ final class AppModel {
 
     private func ask(_ request: IncomingRequest) async -> Bool {
         receivingFrom = request.sender.info.alias
+        receivingCount = request.files.count
         receivingScan = request.files.allSatisfy { $0.scan == true }
         receiveCancelled = false
         if autoAccept || trusted.contains(request.sender.id) { return true }
@@ -921,12 +941,26 @@ final class AppModel {
             if receivingScan, complete { return finishScan(saved) }
             shelf.add(saved.reversed())
             NSSound(named: "Glass")?.play()
+            guard complete else {
+                let detail = String(localized: "\(saved.count) of \(receivingCount) files from \(receivingFrom)")
+                return show(.done(title: String(localized: "Partially received"), detail: detail, files: saved, partial: true))
+            }
             let detail = saved.count == 1
                 ? saved[0].lastPathComponent
                 : String(localized: "\(saved.count) files from \(receivingFrom)")
-            let title = complete ? String(localized: "Received") : String(localized: "Partially received")
-            show(.done(title: title, detail: detail, files: saved))
+            show(.done(title: String(localized: "Received"), detail: detail, files: saved))
         }
+    }
+
+    /// Throws away what arrived of a transfer that was cut short. To the Trash, in case it was a slip.
+    func discard(_ files: [URL]) {
+        do {
+            for file in files { try FileManager.default.trashItem(at: file, resultingItemURL: nil) }
+            show(.idle)
+        } catch {
+            show(.failure(error.localizedDescription))
+        }
+        shelf.refresh()
     }
 
     /// Replaces the photos of the pages with a PDF. If that fails the photos stay: nothing is lost.
@@ -1009,6 +1043,7 @@ final class AppModel {
         overdue = false
         pinned = false
         let seconds: Double? = switch island {
+        case .done(_, _, _, partial: true): 20  // it asks something
         case .done, .text, .notice: 5
         case .notification: notifications.items.count > 1 ? 4 : 6
         case .failure, .photo: 7

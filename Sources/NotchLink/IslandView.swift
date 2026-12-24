@@ -162,8 +162,8 @@ struct IslandView: View {
                 case .incoming(let request): incoming(request)
                 case .transfer(let transfer):
                     TransferCard(stage: .running(transfer), model: model, badge: badge)
-                case .done(let title, let detail, let files):
-                    TransferCard(stage: .done(title: title, detail: detail, files: files), model: model, badge: badge)
+                case .done(let title, let detail, let files, let partial):
+                    TransferCard(stage: .done(title: title, detail: detail, files: files, partial: partial), model: model, badge: badge)
                 case .pairing(let link): PairingView(link: link) { model.show(.idle) }
                 case .notification(let notification):
                     NotificationCard(notification: notification, waiting: model.notifications.items.count - 1, model: model)

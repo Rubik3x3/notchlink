@@ -35,6 +35,10 @@
 "%lld files from %@" = "%@ から %lld 個のファイル";
 "Received" = "受信済み";
 "Partially received" = "一部を受信しました";
+"%lld of %lld files from %@" = "%3$@からの%2$lldファイル中%1$lldファイル";
+"Waiting for the other device…" = "相手のデバイスを待っています…";
+"Delete" = "削除";
+"Keep" = "残す";
 "Something went wrong" = "問題が発生しました";
 "Close" = "閉じる";
 "Request" = "リクエスト";

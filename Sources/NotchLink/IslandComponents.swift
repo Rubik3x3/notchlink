@@ -45,6 +45,7 @@ extension AppModel.Transfer {
     var color: Color { sending ? .accentColor : .green }
 
     var detail: String {
+        if stalled { return String(localized: "Waiting for the other device…") }
         let doneBytes = Int64(progress * Double(totalBytes))
         let done = ByteCountFormatter.string(fromByteCount: doneBytes, countStyle: .file)
         let total = ByteCountFormatter.string(fromByteCount: totalBytes, countStyle: .file)
