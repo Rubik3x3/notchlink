@@ -1,4 +1,4 @@
-// Records the README clips: the app's real IslandView, driven by a script, inside a window with a drawn desktop.
+// Records the README clips and the still pictures of the store: the app's real IslandView, driven by a script, inside a window with a drawn desktop.
 // Built and run by record.sh, never part of the app. It captures only its own window, by number, and refuses to start
 // with the user's real home folder, so nothing personal can end up in a clip.
 import AppKit
@@ -56,6 +56,8 @@ final class Stage {
     /// The note is under a drag.
     var noteTargeted = false
     var files: [URL] = []
+    /// 24 on Macs without a notch.
+    var menuBarHeight: CGFloat = 32
 }
 
 /// Where things are in the scene, to aim the pointer at them.
@@ -151,7 +153,7 @@ private struct Desktop: View {
         .font(.system(size: 13, weight: .medium))
         .foregroundStyle(.white)
         .padding(.horizontal, 16)
-        .frame(width: sceneSize.width, height: 32)
+        .frame(width: sceneSize.width, height: stage.menuBarHeight)
     }
 
     private func window(_ title: String, width: CGFloat, height: CGFloat, @ViewBuilder content: () -> some View) -> some View {
@@ -642,7 +644,42 @@ private final class Director {
         model.show(.idle)
     }
 
+    // MARK: Stills
+
+    /// One picture of the notch as `setUp` leaves it, in `<name>/0000.png`, without a pointer.
+    private func still(_ name: String, setUp: () -> Void) async throws {
+        stage.desk = .empty
+        stage.cursor = CGPoint(x: -100, y: 440)
+        model.hovering = false
+        setUp()
+        await pause(1.5)  // animations and thumbnails settle
+        let capture = Capture(window: window.windowNumber)
+        capture.takeFrame()
+        try capture.finish(in: output.appending(path: name))
+    }
+
+    private func stills() async throws {
+        var half = AppModel.Transfer(title: "Sunset.jpg → Pixel 9", sending: true, progress: 0.62, totalBytes: 48_600_000)
+        half.started = .now - 3
+        model.shelf.add(stage.files)
+        try await still("devices") { model.show(.idle); model.hovering = true }
+        try await still("notification") {
+            model.notifications.add(PhoneNotification(id: "1", app: "Messages", title: "Ana",
+                                                      text: "Dinner at 8? I got us a table by the river", canReply: true))
+            model.show(.idle)
+        }
+        model.notifications.next()
+        try await still("call") { model.show(.call(PhoneCall(id: "1", name: "Leo", ringing: true))) }
+
+        model.notch = NotchGeometry(screen: nil, width: 120, height: 24, drawn: true)  // iMac
+        stage.menuBarHeight = 24
+        try await still("drawn-idle") { model.show(.idle) }
+        try await still("drawn-transfer") { model.show(.transfer(half)) }
+        try await still("drawn-devices") { model.show(.idle); model.hovering = true }
+    }
+
     func run(_ names: [String]) async throws {
+        if names.contains("stills") { try await stills() }
         if names.contains("send") { try await record("send", .folder, sendClip) }
         if names.contains("receive") { try await record("receive", .note, receiveClip) }
         if names.contains("reply") { try await record("reply", .empty, replyClip) }

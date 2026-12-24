@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- The store pictures, one per #id. export.sh photographs each one with Chrome. Texts follow Google Play's rules: no
+     calls to action, prices or rankings, and at most a fifth of the picture. Colors and type come from docs/brand. -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<style>
+  * { box-sizing: border-box; margin: 0 }
+  body { font-family: "InterDisplay", "Inter Display", Inter, sans-serif; color: #0b0b0f }
+  .frame { position: relative; overflow: hidden; background: #f4f4f6; display: none }
+  .frame:target { display: block }
+  .shot { width: 1080px; height: 1920px }
+  .ink { background: #0b0b0f; color: #f4f4f6 }
+  h1 { font-weight: 700; letter-spacing: -.025em; line-height: 1.06 }
+  .shot h1 { position: absolute; left: 80px; right: 80px; top: 104px; font-size: 92px }
+  .phone { position: absolute; width: 780px; border: 16px solid #0b0b0f; border-radius: 72px; overflow: hidden; background: #0b0b0f }
+  .ink .phone, .phone.dark { border-color: #2c2c2e }
+  .phone img { display: block; width: 100%; border-radius: 56px }
+  .mac { position: absolute; border: 18px solid #0b0b0f; border-radius: 48px; overflow: hidden; background: #0b0b0f }
+  .ink .mac { border-color: #2c2c2e }
+  .mac img { display: block; width: 100%; border-radius: 30px }
+</style>
+
+<div class="frame shot" id="1"><h1>Your Android, in your Mac’s notch</h1>
+  <div class="mac" style="left:-240px;top:400px;width:1560px"><img src="raw/mac-devices.png"></div>
+  <div class="phone dark" style="left:200px;top:980px;width:680px"><img src="raw/android-home-dark.png"></div></div>
+<div class="frame shot" id="2"><h1>Files both ways, over your own network</h1>
+  <div class="phone" style="left:150px;top:420px"><img src="raw/android-transfer.png"></div></div>
+<div class="frame shot ink" id="3"><h1>Answer messages from your Mac</h1>
+  <div class="mac" style="left:-300px;top:400px;width:1680px;height:700px"><img src="raw/mac-notification.png"></div>
+  <div class="mac" style="left:-300px;top:1180px;width:1680px"><img src="raw/mac-call.png"></div></div>
+<div class="frame shot" id="4"><h1>Nothing arrives without your OK</h1>
+  <div class="phone" style="left:150px;top:420px"><img src="raw/android-request.png"></div></div>
+<div class="frame shot ink" id="5"><h1>Works on Macs without a notch too</h1>
+  <div class="mac" style="left:-300px;top:400px;width:1680px;height:640px"><img src="raw/mac-drawn-transfer.png"></div>
+  <div class="mac" style="left:-300px;top:1120px;width:1680px"><img src="raw/mac-drawn-devices.png"></div></div>
+
+<!-- Google Play feature graphic: no device pictures, nothing important near the edges. -->
+<div class="frame" id="feature" style="width:1024px;height:500px">
+  <svg style="position:absolute;left:322px;top:0" width="380" height="122" viewBox="0 0 380 122">
+    <path d="M0 0H380A14 14 0 0 0 366 14V72A50 50 0 0 1 316 122H64A50 50 0 0 1 14 72V14A14 14 0 0 0 0 0Z" fill="#0b0b0f"/>
+    <circle cx="308" cy="60" r="18" fill="#30d158"/></svg>
+  <img src="../brand/wordmark.svg" style="position:absolute;left:262px;width:500px;top:196px">
+  <p style="position:absolute;left:0;right:0;top:340px;text-align:center;font-size:36px;font-weight:500;letter-spacing:-.01em">Your Android, right in your Mac’s notch</p></div>
+
+<!-- For the README and posts. -->
+<div class="frame" id="mockup" style="width:1600px;height:960px">
+  <div class="mac" style="left:110px;top:70px;width:1240px;border-radius:36px"><img src="raw/mac-notification.png" style="border-radius:20px"></div>
+  <div style="position:absolute;left:0;top:800px;width:1460px;height:34px;background:#d5d5da;border-radius:6px 6px 30px 30px"></div>
+  <div class="phone dark" style="left:1130px;top:180px;width:350px;border-width:10px;border-radius:38px"><img src="raw/android-transfer.png" style="border-radius:28px"></div></div>
+<div class="frame" id="no-notch" style="width:1600px;height:460px;background:#0b0b0f">
+  <img src="raw/mac-drawn-idle.png" style="position:absolute;left:0;top:0;width:1600px;height:215px;object-fit:cover;object-position:top">
+  <img src="raw/mac-drawn-transfer.png" style="position:absolute;left:0;top:235px;width:1600px;height:225px;object-fit:cover;object-position:top"></div>
