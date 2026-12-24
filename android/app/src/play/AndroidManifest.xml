@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Google Play version: takes out the permissions that Play only allows to other kinds of apps. The app hides the rows
+     of the features that need them (Context.declares in Setup.kt). Everything else is the same as the GitHub version. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Only for alarm and calling apps. Without it, "find my phone" shows a normal notification with Stop. -->
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" tools:node="remove" />
+    <!-- Only for apps whose main purpose is managing photos. Without it there is no "latest photo". -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" tools:node="remove" />
+    <!-- Granted by hand with adb, which a store app shouldn't ask for. Without it, screen over Wi-Fi is set up by hand. -->
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" tools:node="remove" />
+</manifest>

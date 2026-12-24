@@ -8,6 +8,7 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.PowerManager
@@ -70,7 +71,11 @@ data class Setup(
 fun MacContentRows() {
     val context = LocalContext.current
     SetupRow(R.string.row_mac_notifications, R.string.setup_mac_notifications, Icons.Rounded.NotificationsActive,
-        Setup.current.notificationAccess) { context.open(NotificationForwarder.settings(context)) }
+        Setup.current.notificationAccess, divider = context.declares(LatestPhoto.PERMISSION)) {
+        // Turning it off needs no explanation; turning it on does, before leaving for the system's screen.
+        if (Setup.current.notificationAccess) context.open(NotificationForwarder.settings(context)) else consentShown = true
+    }
+    if (!context.declares(LatestPhoto.PERMISSION)) return
 
     val askForPhotos = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (granted) NotchLink.updateSharePhotos(true) else NotchLink.banner = context.getString(R.string.photos_need_all)
@@ -115,6 +120,7 @@ fun BackgroundRows() {
 @Composable
 fun WirelessScreenRow() {
     val context = LocalContext.current
+    if (!context.declares(Manifest.permission.WRITE_SECURE_SETTINGS)) return
     SetupRow(R.string.row_screen_wifi, R.string.setup_screen_wifi, Icons.Rounded.Wifi, Setup.current.wirelessAdb, divider = false) {
         context.getSystemService(ClipboardManager::class.java)
             .setPrimaryClip(ClipData.newPlainText("adb", WirelessAdb.GRANT_COMMAND))
@@ -144,7 +150,11 @@ private fun SetupRow(title: Int, why: Int, icon: ImageVector, ok: Boolean, divid
     )
 }
 
+/** Whether this version of the app can ask for `permission`: the Google Play one leaves some out (see src/play). */
+private fun Context.declares(permission: String) = packageManager
+    .getPackageInfo(packageName, PackageManager.GET_PERMISSIONS).requestedPermissions.orEmpty().contains(permission)
+
 /** Opens a system screen; vendors remove some of them, and that must not close the app. */
-private fun Context.open(intent: Intent) {
+fun Context.open(intent: Intent) {
     runCatching { startActivity(intent) }.onFailure { NotchLink.banner = getString(R.string.banner_no_app) }
 }

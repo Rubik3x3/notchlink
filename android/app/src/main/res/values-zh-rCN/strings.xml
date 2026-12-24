@@ -195,4 +195,13 @@
     <string name="scan_add_page">添加页面</string>
     <string name="scan_send">发送到 Mac</string>
     <string name="scan_remove_page">移除页面</string>
+
+    <!-- Before asking for notification access, and the About section -->
+    <string name="consent_title">在 Mac 上显示通知？</string>
+    <string name="consent_text">NotchLink 将读取此手机的通知：应用、标题、正文（包括消息和验证码）以及来电者。用途是在你的 Mac 上显示，方便你回复或清除。\n\n通知经加密后通过本地网络发送，且只发送到你已配对的 Mac。除验证码外，Mac 最多保存 7 天，你也可以关闭保存。其他任何人都不会收到，包括我们。</string>
+    <string name="consent_agree">同意</string>
+    <string name="consent_decline">暂不</string>
+    <string name="section_about">关于</string>
+    <string name="row_github">在 GitHub 上加星</string>
+    <string name="row_privacy_policy">隐私政策</string>
 </resources>

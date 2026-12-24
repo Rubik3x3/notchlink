@@ -199,4 +199,13 @@
     <string name="scan_add_page">Seite hinzufügen</string>
     <string name="scan_send">An den Mac senden</string>
     <string name="scan_remove_page">Seite entfernen</string>
+
+    <!-- Before asking for notification access, and the About section -->
+    <string name="consent_title">Mitteilungen auf dem Mac anzeigen?</string>
+    <string name="consent_text">NotchLink liest die Benachrichtigungen dieses Telefons: App, Titel, Text (auch Nachrichten und Bestätigungscodes) und wer anruft. So erscheinen sie auf deinem Mac, wo du sie beantworten oder verwerfen kannst.\n\nSie werden verschlüsselt über dein lokales Netzwerk übertragen, nur an die Macs, die du gekoppelt hast. Der Mac bewahrt sie bis zu 7 Tage auf, außer Bestätigungscodes, und das lässt sich ausschalten. Niemand sonst erhält sie, auch wir nicht.</string>
+    <string name="consent_agree">Zustimmen</string>
+    <string name="consent_decline">Nicht jetzt</string>
+    <string name="section_about">Über</string>
+    <string name="row_github">Stern auf GitHub geben</string>
+    <string name="row_privacy_policy">Datenschutzerklärung</string>
 </resources>

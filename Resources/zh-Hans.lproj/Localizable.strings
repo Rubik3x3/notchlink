@@ -97,6 +97,7 @@
 "Open Downloads" = "打开“下载”";
 "Find Devices" = "查找设备";
 "Open at Login" = "登录时打开";
+"NotchLink on GitHub" = "GitHub 上的 NotchLink";
 "Quit NotchLink" = "退出 NotchLink";
 "%@ is missing: install it with \"brew install scrcpy\"" = "缺少 %@：请使用“brew install scrcpy”安装";
 "Plug in the cable, or pair the phone over Wi-Fi from the NotchLink menu (one time only)" = "连接数据线，或在 NotchLink 菜单中通过 Wi-Fi 配对手机（仅需一次）";

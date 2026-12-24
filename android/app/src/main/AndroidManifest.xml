@@ -28,7 +28,9 @@
         <package android:name="com.miui.securitycenter" />
     </queries>
 
+    <!-- No backup: the key of this phone's identity can't leave it, so on another phone the pairings are useless. -->
     <application
+        android:allowBackup="false"
         android:label="@string/app_name"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"

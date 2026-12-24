@@ -203,4 +203,13 @@
     <string name="scan_add_page">Ajouter une page</string>
     <string name="scan_send">Envoyer au Mac</string>
     <string name="scan_remove_page">Supprimer la page</string>
+
+    <!-- Before asking for notification access, and the About section -->
+    <string name="consent_title">Afficher les notifications sur votre Mac ?</string>
+    <string name="consent_text">NotchLink lira les notifications de ce téléphone : l\'app, le titre, le texte (y compris les messages et les codes de vérification) et qui appelle. Elles s\'affichent sur votre Mac, où vous pouvez y répondre ou les ignorer.\n\nElles sont chiffrées et passent par votre réseau local, uniquement vers les Mac que vous avez jumelés. Le Mac les garde 7 jours au maximum, sauf les codes de vérification, et vous pouvez désactiver cela. Personne d\'autre ne les reçoit, pas même nous.</string>
+    <string name="consent_agree">Accepter</string>
+    <string name="consent_decline">Pas maintenant</string>
+    <string name="section_about">À propos</string>
+    <string name="row_github">Mettre une étoile sur GitHub</string>
+    <string name="row_privacy_policy">Politique de confidentialité</string>
 </resources>

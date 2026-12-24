@@ -199,4 +199,13 @@
     <string name="scan_add_page">Agregar página</string>
     <string name="scan_send">Enviar a la Mac</string>
     <string name="scan_remove_page">Quitar página</string>
+
+    <!-- Before asking for notification access, and the About section -->
+    <string name="consent_title">¿Mostrar las notificaciones en tu Mac?</string>
+    <string name="consent_text">NotchLink va a leer las notificaciones de este celular: la app, el título, el texto (incluidos los mensajes y los códigos de verificación) y quién llama. Las usa para mostrarlas en tu Mac, donde puedes responderlas o descartarlas.\n\nViajan cifradas por tu red local y solo a las Mac que emparejaste. La Mac las guarda hasta 7 días, salvo los códigos de verificación, y puedes desactivarlo. Nadie más las recibe, tampoco nosotros.</string>
+    <string name="consent_agree">Aceptar</string>
+    <string name="consent_decline">Ahora no</string>
+    <string name="section_about">Acerca de</string>
+    <string name="row_github">Dar una estrella en GitHub</string>
+    <string name="row_privacy_policy">Política de privacidad</string>
 </resources>

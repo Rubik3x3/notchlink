@@ -97,6 +97,7 @@
 "Open Downloads" = "ダウンロードを開く";
 "Find Devices" = "デバイスを検索";
 "Open at Login" = "ログイン時に開く";
+"NotchLink on GitHub" = "GitHubのNotchLink";
 "Quit NotchLink" = "NotchLink を終了";
 "%@ is missing: install it with \"brew install scrcpy\"" = "%@ が見つかりません。「brew install scrcpy」でインストールしてください";
 "Plug in the cable, or pair the phone over Wi-Fi from the NotchLink menu (one time only)" = "ケーブルで接続するか、NotchLink メニューからスマホを Wi-Fi でペア設定してください (初回のみ)";

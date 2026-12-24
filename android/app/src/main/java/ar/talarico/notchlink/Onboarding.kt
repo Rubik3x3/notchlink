@@ -82,6 +82,7 @@ fun Onboarding(onPair: () -> Unit, onDone: () -> Unit) {
             PillButton(stringResource(label), primary = !skip) { next() }
         }
     }
+    ConsentAlert()
 }
 
 @Composable

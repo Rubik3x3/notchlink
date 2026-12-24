@@ -3,6 +3,7 @@
 package ar.talarico.notchlink
 
 import android.text.format.Formatter
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.compose.animation.core.spring
@@ -83,6 +84,40 @@ fun InfoAlert() {
             modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 6.dp, bottom = 20.dp),
         )
         AlertButton(stringResource(R.string.close), c.label, bold = true) { infoShown = null }
+    }
+}
+
+/** The explanation before asking for notification access is on screen. Opened by MacContentRows, closed by [ConsentAlert]. */
+var consentShown by mutableStateOf(false)
+
+/**
+ * Says what notification access is for and what happens to what it reads, before opening the system's screen. Google
+ * Play requires it. Put it once at the top level of each screen that uses MacContentRows.
+ */
+@Composable
+fun ConsentAlert() {
+    val c = LocalColors.current
+    val context = LocalContext.current
+    BackHandler(consentShown) { consentShown = false }
+    AlertCard(consentShown) {
+        Text(
+            stringResource(R.string.consent_title),
+            style = Type.headline,
+            color = c.label,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 20.dp),
+        )
+        Text(
+            stringResource(R.string.consent_text),
+            style = Type.footnote,
+            color = c.label,
+            modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 20.dp),
+        )
+        AlertButton(stringResource(R.string.consent_agree), c.label, bold = true) {
+            consentShown = false
+            context.open(NotificationForwarder.settings(context))
+        }
+        AlertButton(stringResource(R.string.consent_decline), c.label) { consentShown = false }
     }
 }
 

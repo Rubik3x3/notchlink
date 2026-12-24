@@ -35,8 +35,10 @@ import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.PhotoLibrary
 import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.Policy
 import androidx.compose.material.icons.rounded.SkipNext
 import androidx.compose.material.icons.rounded.SkipPrevious
+import androidx.compose.material.icons.rounded.StarOutline
 import androidx.compose.material.icons.rounded.Smartphone
 import androidx.compose.material.icons.rounded.VerifiedUser
 import androidx.compose.material.icons.rounded.VolumeDown
@@ -58,6 +60,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import kotlin.concurrent.thread
 import org.json.JSONObject
+
+private const val GITHUB = "https://github.com/Rubik3x3/notchlink"
+
+private fun web(address: String) = Intent(Intent.ACTION_VIEW, Uri.parse(address))
 
 @Composable
 fun HomeScreen() {
@@ -207,6 +213,12 @@ fun HomeScreen() {
                         }
                     }
                 }
+                Section(stringResource(R.string.section_about), index = 7) {
+                    ListRow(stringResource(R.string.row_github), Icons.Rounded.StarOutline) { context.open(web(GITHUB)) }
+                    ListRow(stringResource(R.string.row_privacy_policy), Icons.Rounded.Policy, divider = false) {
+                        context.open(web("$GITHUB/blob/main/docs/PRIVACY.md"))
+                    }
+                }
                 Spacer(Modifier.height(24.dp))
             }
         }
@@ -226,6 +238,7 @@ fun HomeScreen() {
             onDismiss = { confirm = null },
         )
         InfoAlert()
+        ConsentAlert()
         Banner()
     }
 }

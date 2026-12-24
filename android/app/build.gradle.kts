@@ -35,6 +35,8 @@ android {
             // Without the release key, the debug one is enough to install a build of your own on your phone.
             signingConfig = signingConfigs.getByName(if (releaseKeystore != null) "release" else "debug")
         }
+        // For Google Play: the release without the permissions its policies restrict (see src/play/AndroidManifest.xml).
+        create("play") { initWith(getByName("release")) }
     }
 
     compileOptions {

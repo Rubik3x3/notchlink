@@ -182,4 +182,13 @@
     <string name="scan_add_page">ページを追加</string>
     <string name="scan_send">Mac に送信</string>
     <string name="scan_remove_page">ページを削除</string>
+
+    <!-- Before asking for notification access, and the About section -->
+    <string name="consent_title">通知をMacに表示しますか？</string>
+    <string name="consent_text">NotchLinkはこのスマートフォンの通知（アプリ名、タイトル、メッセージや確認コードを含む本文、電話の発信者）を読み取ります。Macに表示し、そこで返信したり消去したりできるようにするためです。\n\n通知は暗号化され、ローカルネットワーク経由で、ペアリングしたMacにのみ送られます。Macには確認コードを除いて最長7日間保存され、保存はオフにできます。開発者を含め、ほかの誰にも送信されません。</string>
+    <string name="consent_agree">同意する</string>
+    <string name="consent_decline">後で</string>
+    <string name="section_about">情報</string>
+    <string name="row_github">GitHubでスターを付ける</string>
+    <string name="row_privacy_policy">プライバシーポリシー</string>
 </resources>

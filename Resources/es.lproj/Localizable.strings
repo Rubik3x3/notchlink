@@ -97,6 +97,7 @@
 "Open Downloads" = "Abrir Descargas";
 "Find Devices" = "Buscar dispositivos";
 "Open at Login" = "Abrir al iniciar sesión";
+"NotchLink on GitHub" = "NotchLink en GitHub";
 "Quit NotchLink" = "Salir de NotchLink";
 "%@ is missing: install it with \"brew install scrcpy\"" = "Falta %@: instálalo con \"brew install scrcpy\"";
 "Plug in the cable, or pair the phone over Wi-Fi from the NotchLink menu (one time only)" = "Conecta el cable o vincula el celular por Wi-Fi desde el menú de NotchLink (solo una vez)";

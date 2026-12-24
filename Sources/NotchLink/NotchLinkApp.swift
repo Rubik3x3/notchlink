@@ -190,6 +190,7 @@ private struct MenuContent: View {
                 }
             }))
         Divider()
+        Button("NotchLink on GitHub") { NSWorkspace.shared.open(URL(string: "https://github.com/Rubik3x3/notchlink")!) }
         Button("Quit NotchLink") { NSApp.terminate(nil) }.keyboardShortcut("q")
     }
 }
