@@ -100,6 +100,17 @@ The video has to show it inside the app, not in the system settings:
 
 The Play version leaves out `READ_MEDIA_IMAGES`, `USE_FULL_SCREEN_INTENT` and `WRITE_SECURE_SETTINGS`, which Play restricts or which need `adb`. The reasons are in `android/app/src/play/AndroidManifest.xml`. The GitHub version keeps them.
 
+## Uploading it, step by step
+
+1. In [Play Console](https://play.google.com/console), **Create app**: the name above, English (United States), App, Free.
+2. **Grow users → Store presence → Main store listing**: copy the texts and upload the pictures.
+3. **Policy and programs → App content**: fill in each form with the answers above.
+4. **Test and release → Testing → Closed testing → Create release**. Accept Play App Signing and upload `app-play.aab`.
+5. Add the testers' Google accounts and send them the link the console gives you.
+6. After the 14 days, **Dashboard → Apply for production**.
+
+The console renames its menus now and then. If one isn't there, search for it at the top.
+
 ## Before production
 
 Personal accounts created after November 13, 2023 need a [closed test with at least 12 testers for 14 days in a row](https://support.google.com/googleplay/android-developer/answer/14151465) before the app can be published for everyone.

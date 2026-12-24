@@ -1,15 +1,15 @@
-# Documentación
+# Documentation
 
-| Si necesitás | Leé |
+| To | Read |
 | --- | --- |
-| Entender cómo se hablan las dos apps | [ARQUITECTURA.md](ARQUITECTURA.md) |
-| Cambiar algo y saber qué archivos tocar | [MAPA.md](MAPA.md) |
-| Una tarea chica lista para hacer | [TAREAS.md](TAREAS.md) |
-| Los colores, el logo y los íconos | [brand/README.md](brand/README.md) |
-| Publicar en Google Play, con los textos y las imágenes | [store/README.md](store/README.md) |
-| Qué datos usa la app | [PRIVACY.md](PRIVACY.md) |
-| Volver a grabar los clips del README | [media/recorder/record.sh](media/recorder/record.sh) |
-| Instalar, usar o resolver un problema | [README.md](../README.md) o [README.es.md](../README.es.md) |
-| Contribuir | [CONTRIBUTING.md](../CONTRIBUTING.md) |
+| Understand how the two apps talk | [ARCHITECTURE.md](ARCHITECTURE.md) |
+| Change something and know which files to touch | [CODE_MAP.md](CODE_MAP.md) |
+| Pick up a small, well-defined task | [TASKS.md](TASKS.md) |
+| Use the colors, logo and icons | [brand/README.md](brand/README.md) |
+| Publish on Google Play, with texts and pictures | [store/README.md](store/README.md) |
+| Know what data the apps use | [PRIVACY.md](PRIVACY.md) |
+| Record the README clips again | [media/recorder/record.sh](media/recorder/record.sh) |
+| Install, use or fix a problem | [README.md](../README.md) |
+| Contribute | [CONTRIBUTING.md](../CONTRIBUTING.md) |
 
-Las reglas para trabajar en el código están en [DEVELOPMENT.md](DEVELOPMENT.md).
+The rules for working on the code are in [DEVELOPMENT.md](DEVELOPMENT.md).

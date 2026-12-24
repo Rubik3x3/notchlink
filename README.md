@@ -13,10 +13,6 @@
 </p>
 -->
 
-<p align="center">
-  <b>English</b> · <a href="README.es.md">Español</a>
-</p>
-
 **Drag a file to the notch and it's on your phone. Get a message on your phone and answer it from the notch.** NotchLink connects your Android and your Mac over your own Wi-Fi: free, open source, with no accounts and no cloud.
 
 <p align="center">

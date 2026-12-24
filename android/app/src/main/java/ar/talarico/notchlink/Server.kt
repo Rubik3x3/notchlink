@@ -9,6 +9,7 @@ import android.net.Uri
 import android.os.Handler
 import android.os.Looper
 import android.provider.MediaStore
+import android.webkit.MimeTypeMap
 import org.json.JSONException
 import org.json.JSONObject
 import java.io.BufferedInputStream
@@ -298,9 +299,11 @@ class Server(private val context: Context, private val listener: Listener) {
 
     private fun createFile(info: FileInfo): PartialFile? {
         val (folder, name) = safeDestination(info.fileName)
+        // Android's own type for the extension, not the sender's: if they differ, a repeated name becomes "a.bin (1)".
+        val type = MimeTypeMap.getSingleton().getMimeTypeFromExtension(name.substringAfterLast('.', "").lowercase())
         val values = ContentValues().apply {
             put(MediaStore.MediaColumns.DISPLAY_NAME, name)
-            put(MediaStore.MediaColumns.MIME_TYPE, info.fileType)
+            put(MediaStore.MediaColumns.MIME_TYPE, type ?: "application/octet-stream")
             put(MediaStore.MediaColumns.RELATIVE_PATH, "Download/" + folder)
             put(MediaStore.MediaColumns.IS_PENDING, 1)  // hidden from other apps until the upload finishes
         }

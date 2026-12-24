@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -16,14 +18,15 @@ android {
         versionName = "1.0"
     }
 
-    // The release key stays out of the repository: its path and password are in ~/.gradle/gradle.properties.
-    val releaseKeystore = providers.gradleProperty("NOTCHLINK_KEYSTORE").orNull
-    if (releaseKeystore != null) {
+    // The release key and its password stay out of the repository: key.properties says where they are.
+    val keyFile = rootProject.file("key.properties")
+    if (keyFile.exists()) {
+        val key = Properties().apply { keyFile.inputStream().use { load(it) } }
         signingConfigs.create("release") {
-            storeFile = file(releaseKeystore)
-            storePassword = providers.gradleProperty("NOTCHLINK_KEYSTORE_PASSWORD").get()
-            keyAlias = "notchlink"
-            keyPassword = storePassword
+            storeFile = file(key.getProperty("storeFile"))
+            storePassword = key.getProperty("storePassword")
+            keyAlias = key.getProperty("keyAlias")
+            keyPassword = key.getProperty("keyPassword")
         }
     }
 
@@ -33,7 +36,7 @@ android {
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
             // Without the release key, the debug one is enough to install a build of your own on your phone.
-            signingConfig = signingConfigs.getByName(if (releaseKeystore != null) "release" else "debug")
+            signingConfig = signingConfigs.getByName(if (keyFile.exists()) "release" else "debug")
         }
         // For Google Play: the release without the permissions its policies restrict (see src/play/AndroidManifest.xml).
         create("play") { initWith(getByName("release")) }

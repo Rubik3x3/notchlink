@@ -1,88 +1,87 @@
 # Working on the code
 
-Guía para trabajar en el código de NotchLink. Para saber qué hace la app y cómo se instala, leé [README.md](../README.md).
-Las reglas para contribuir están en [CONTRIBUTING.md](../CONTRIBUTING.md).
+Guide to working on the NotchLink code. To learn what the app does and how to install it, read [README.md](../README.md).
+The rules for contributing are in [CONTRIBUTING.md](../CONTRIBUTING.md).
 
-## Qué es
+## What it is
 
-NotchLink conecta un teléfono Android con una Mac y muestra lo que pasa en el notch. Son dos apps que se hablan por la red
-local. Pasan archivos con el protocolo LocalSend v2 y le suman mensajes propios, como notificaciones, llamadas y comandos.
-No hay servidor en internet.
+NotchLink connects an Android phone to a Mac and shows what is going on in the notch. It is two apps that talk over the local
+network. They exchange files with the LocalSend v2 protocol and add messages of their own, such as notifications, calls and
+commands. There is no server on the internet.
 
-| Carpeta | Qué hay |
+| Folder | What's inside |
 | --- | --- |
-| `Sources/LocalSendKit/` | El protocolo del lado de la Mac. Sin interfaz |
-| `Sources/NotchLink/` | La app de Mac, en SwiftUI |
-| `Resources/` | Textos traducidos, `Info.plist` e ícono |
-| `Tests/` | Tests de la Mac |
-| `android/app/src/main/java/ar/talarico/notchlink/` | La app de Android, en Kotlin y Compose |
-| `android/app/src/test/` | Tests de Android |
-| `docs/` | Esta documentación, la marca y las capturas. Índice en `docs/README.md` |
+| `Sources/LocalSendKit/` | The protocol on the Mac side. No UI |
+| `Sources/NotchLink/` | The Mac app, in SwiftUI |
+| `Resources/` | Translations, `Info.plist` and icon |
+| `Tests/` | Mac tests |
+| `android/app/src/main/java/ar/talarico/notchlink/` | The Android app, in Kotlin and Compose |
+| `android/app/src/play/` | What the Google Play build leaves out |
+| `android/app/src/test/` | Android tests |
+| `docs/` | This documentation, the brand and the pictures. Index in `docs/README.md` |
 
-## Comandos
+## Commands
 
 ```sh
 swift build
 swift test
-./build-app.sh                 # crea build/NotchLink.app
-./build-app.sh install         # además la copia a /Applications
+./build-app.sh                 # creates build/NotchLink.app
+./build-app.sh install         # also copies it to /Applications
 
 cd android
 export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 ./gradlew testDebugUnitTest lintDebug
-./gradlew installDebug         # con un teléfono conectado
+./gradlew installDebug         # with a phone connected
 ```
 
-Solo una app puede usar el puerto 53317. Cerrá la NotchLink instalada y LocalSend antes de abrir una compilación propia.
+Only one app can use port 53317. Quit the installed NotchLink and LocalSend before opening your own build.
 
-## Dónde mirar para cambiar algo
+## Where to look
 
-`docs/MAPA.md` tiene los archivos, los pasos y el riesgo de cada caso.
+`docs/CODE_MAP.md` has the files, steps and risk of each kind of change.
 
-| Quiero cambiar | Mac | Android |
+| To change | Mac | Android |
 | --- | --- | --- |
-| El estado general | `AppModel.swift` | `NotchLinkState.kt`, objeto `NotchLink` |
-| Lo que se ve en el notch | `IslandView.swift` y sus tarjetas | No aplica |
-| La pantalla principal | No aplica | `HomeScreen.kt` |
-| Recibir archivos | `Server.swift` | `Server.kt` |
-| Mandar archivos | `Client.swift` | `Client.kt` |
-| Los campos de los mensajes | `Models.swift`, `NotchLinkMessages.swift` | `Protocol.kt` |
-| Encontrar el otro equipo | `Discovery.swift` | `Discovery.kt` |
-| Emparejar | `PairingView.swift` | `PairActivity.kt`, `PairLink.kt` |
-| Notificaciones y llamadas | `NotificationQueue.swift`, `PhoneCards.swift` | `NotificationForwarder.kt` |
-| Comandos a distancia | `RemoteControl.swift` | `command` en `NotchLinkService.kt` |
-| Seguir activa en segundo plano | `PhoneTools.wake` | `KeepAlive.kt`, `BootReceiver.kt` |
+| The overall state | `AppModel.swift` | `NotchLinkState.kt`, object `NotchLink` |
+| What the notch shows | `IslandView.swift` and its cards | — |
+| The main screen | — | `HomeScreen.kt` |
+| Receiving files | `Server.swift` | `Server.kt` |
+| Sending files | `Client.swift` | `Client.kt` |
+| Message fields | `Models.swift`, `NotchLinkMessages.swift` | `Protocol.kt` |
+| Finding the other device | `Discovery.swift` | `Discovery.kt` |
+| Pairing | `PairingView.swift` | `PairActivity.kt`, `PairLink.kt` |
+| Notifications and calls | `NotificationQueue.swift`, `PhoneCards.swift` | `NotificationForwarder.kt` |
+| Remote commands | `RemoteControl.swift` | `command` in `NotchLinkService.kt` |
+| Staying alive in the background | `PhoneTools.wake` | `KeepAlive.kt`, `BootReceiver.kt` |
 
-## Reglas
+## Rules
 
-- El código, los comentarios y los commits están en inglés. Esta guía y los demás archivos nuevos de `docs/` están en castellano.
-- Cada archivo empieza con dos o tres líneas que dicen para qué existe y quién lo usa.
-- No se agregan dependencias. Las dos apps usan lo que trae cada plataforma.
-- Un campo nuevo en un mensaje es siempre opcional. El otro equipo puede tener una versión anterior o ser LocalSend.
-- Si cambia un mensaje, cambian las dos apps en el mismo commit.
-- La identidad de un equipo es la huella de su certificado, nunca el nombre ni lo que diga el JSON.
-- Todo texto visible va en los archivos de traducción, en todos los idiomas.
-- La lógica con casos raros lleva un test sin red y sin dispositivo.
+- Code, comments, commits and documentation are in English.
+- Each file starts with two or three lines on what it is for and who uses it.
+- No new dependencies. Both apps use what each platform provides.
+- A new field in a message is always optional. The other device may run an older version or LocalSend.
+- If a message changes, both apps change in the same commit.
+- A device's identity is the fingerprint of its certificate, never its name or what the JSON says.
+- All visible text goes in the translation files, in every language.
+- Logic with edge cases gets a test that needs no network and no device.
 
-## Qué no tocar
+## Don't touch
 
-- El puerto 53317, el grupo 224.0.0.167 y las direcciones de LocalSend. Si cambian, la app deja de hablar con LocalSend.
-- La comprobación del certificado, en `Client.swift`, `Client.kt` y los dos servidores. Es lo que impide que otro equipo se
-  haga pasar por el tuyo.
-- El identificador `ar.talarico.notchlink`. Si cambia, los sistemas la tratan como otra app y se pierden los permisos.
-- El certificado de la Mac, en Application Support, y la clave del teléfono, en Android Keystore. Borrarlos obliga a emparejar
-  otra vez.
+- Port 53317, the group 224.0.0.167 and LocalSend's endpoints. If they change, the app stops talking to LocalSend.
+- The certificate check, in `Client.swift`, `Client.kt` and both servers. It keeps another device from posing as yours.
+- The identifier `ar.talarico.notchlink`. If it changes, the systems treat it as another app and the permissions are lost.
+- The Mac's certificate, in Application Support, and the phone's key, in the Android Keystore. Deleting them means pairing again.
 
-## Antes de commitear
+## Before committing
 
-1. Correr los tests del lado que cambió. Los dos, si cambió el protocolo.
-2. Probar en equipos reales si cambió una transferencia, el emparejamiento, el segundo plano o el notch. Los tests no lo cubren.
-3. Todo cambio de código que cambie algo descrito en `docs/` actualiza esa sección en el mismo commit.
+1. Run the tests of the side you changed. Both, if the protocol changed.
+2. Try it on real devices if you changed a transfer, pairing, the background or the notch. The tests don't cover that.
+3. A code change that affects something described in `docs/` updates that section in the same commit.
 
-El mensaje va en imperativo, corto, y explica el motivo si no es obvio.
+Write the message in the imperative, short, and explain the reason if it isn't obvious.
 
-## Cuando la documentación no alcanza
+## When the docs fall short
 
-- Buscá primero en `docs/MAPA.md`.
-- Si el código y la documentación no coinciden, manda el código.
-- Hacé una tarea por vez. `docs/TAREAS.md` tiene varias listas para empezar.
+- Look in `docs/CODE_MAP.md` first.
+- If the code and the documentation disagree, the code is right. Fix the documentation.
+- Do one task at a time. `docs/TASKS.md` has some ready to start.
