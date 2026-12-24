@@ -14,6 +14,10 @@
   <a href="README.md">English</a> · <b>Español</b>
 </p>
 
+<p align="center">
+  <img src="docs/media/send.webp" alt="Una foto arrastrada desde una carpeta hasta el celular en el notch, que muestra el avance hasta que termina de enviarse" width="800">
+</p>
+
 NotchLink conecta un celular Android con una Mac por la red local. En la Mac vive en el notch, como la Dynamic Island de un iPhone. En Android aparece en el menú de compartir de todas las apps.
 
 Envía archivos, carpetas y texto en ambos sentidos, muestra las notificaciones y la batería del celular en el notch, abre la pantalla y la cámara del celular en una ventana de la Mac, y convierte el celular en un trackpad y un control remoto para la Mac. No hay cuentas ni servidores en la nube. Las dos apps hablan [LocalSend v2](https://github.com/localsend/protocol), así que la app de Android también funciona con las apps oficiales de LocalSend.
@@ -40,13 +44,22 @@ Envía archivos, carpetas y texto en ambos sentidos, muestra las notificaciones 
 
 **Transferencias**
 
-- Archivos en ambos sentidos, y carpetas completas desde la Mac, con progreso, velocidad y tiempo restante. Si se corta la conexión, la transferencia sigue desde donde quedó.
+<p align="center">
+  <img src="docs/media/receive.webp" alt="Una foto del celular que se acepta en el notch y se arrastra a un documento" width="800">
+</p>
+
+- Archivos en ambos sentidos, y carpetas completas desde la Mac, con progreso, velocidad y tiempo restante. Si se corta la conexión o Android cierra la app mientras envía, la transferencia sigue desde donde quedó.
+- Al cancelar se borra el archivo que estaba a medias. Si ya habían llegado otros, el notch pregunta si conservarlos o borrarlos.
 - Cada transferencia entrante pregunta primero. Elige **Siempre** para confiar en un dispositivo y no volver a preguntar.
 - En la Mac, suelta archivos sobre el notch, usa **Abrir con → NotchLink** en el Finder o elige archivos desde la barra de menús. Los archivos recibidos van a Descargas y quedan en un estante dentro del notch, con miniaturas que puedes arrastrar a cualquier app. Con clic derecho puedes copiarlas, copiar su texto, guardarlas o enviarlas por AirDrop.
 - En Android, comparte desde cualquier app (Fotos, Archivos, Chrome…) o usa la app directamente. Las transferencias llegan aunque la app esté cerrada, como una notificación con **Aceptar** y **Rechazar**.
 - El texto va directo al portapapeles del otro dispositivo. En la Mac, un enlace recibido se abre con un clic.
 
 **Celular y Mac juntos**
+
+<p align="center">
+  <img src="docs/media/reply.webp" alt="Un mensaje que se responde desde el notch y una llamada que se silencia" width="800">
+</p>
 
 - **Notificaciones que puedes responder.** Las notificaciones del celular aparecen en el notch, una tras otra. Responde mensajes desde ahí o descártalas en los dos dispositivos. Si la Mac no está disponible, esperan hasta cinco minutos. Los códigos de verificación se copian al portapapeles de la Mac, listos para pegar.
 - **Llamadas.** Mira quién llama y silencia el celular sin tocarlo. El timbre vuelve a como estaba cuando termina la llamada.
@@ -226,7 +239,7 @@ adb logcat | grep -i notchlink                                                  
 | `Sources/LocalSendKit` | El protocolo en Swift: servidor HTTPS, cliente, descubrimiento multicast y el certificado del dispositivo. Sin interfaz, se prueba sin red. |
 | `Sources/NotchLink` | La app de Mac en SwiftUI: la isla del notch, la barra de menús y las integraciones con scrcpy y macOS. |
 | `android/` | La app de Android en Kotlin y Jetpack Compose, incluido el cliente VNC que controla la Mac. |
-| `docs/` | Kit de marca (logo, íconos, banners) y capturas. |
+| `docs/` | Kit de marca (logo, íconos, banners), capturas, y los clips de arriba con el script que los graba (`docs/media/recorder/record.sh`). |
 
 La app de Mac no tiene dependencias. La app de Android usa Jetpack Compose y el decodificador de [ZXing](https://github.com/zxing/zxing) para leer el código de vinculación. El protocolo, el servidor HTTP y el cliente VNC están escritos desde cero, sin bibliotecas de red.
 

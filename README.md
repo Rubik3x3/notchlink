@@ -14,6 +14,10 @@
   <b>English</b> · <a href="README.es.md">Español</a>
 </p>
 
+<p align="center">
+  <img src="docs/media/send.webp" alt="Dragging a photo from a folder onto the phone in the notch, which shows the progress until it is sent" width="800">
+</p>
+
 NotchLink connects an Android phone to a Mac over the local network. On the Mac it lives in the notch, like the Dynamic Island on an iPhone. On Android it shows up in the share menu of every app.
 
 It sends files, folders and text both ways, shows your phone's notifications and battery in the notch, opens the phone's screen and camera in a Mac window, and turns the phone into a trackpad and remote for the Mac. There are no accounts and no cloud servers. Both apps speak [LocalSend v2](https://github.com/localsend/protocol), so the Android app also works with the official LocalSend apps.
@@ -40,13 +44,22 @@ It sends files, folders and text both ways, shows your phone's notifications and
 
 **Transfers**
 
-- Files in both directions, and whole folders from the Mac, with progress, speed and time left. If the connection drops, the transfer continues where it stopped.
+<p align="center">
+  <img src="docs/media/receive.webp" alt="Accepting a photo from the phone in the notch and dragging it into a document" width="800">
+</p>
+
+- Files in both directions, and whole folders from the Mac, with progress, speed and time left. If the connection drops or Android closes the app while sending, the transfer continues where it stopped.
+- Cancelling deletes the file that was halfway. If others had already arrived, the notch asks whether to keep or delete them.
 - Every incoming transfer asks first. Choose **Always** to trust a device and skip the question next time.
 - On the Mac, drop files on the notch, use **Open With → NotchLink** in Finder, or pick files from the menu bar. Received files land in Downloads and stay on a shelf in the notch, with thumbnails you can drag into any app. Right-click one to copy it, copy its text, save it or send it with AirDrop.
 - On Android, share from any app (Photos, Files, Chrome…) or use the app itself. Transfers arrive even with the app closed, as a notification with **Accept** and **Decline**.
 - Text goes straight to the other device's clipboard. On the Mac, a received link opens with one click.
 
 **Phone and Mac together**
+
+<p align="center">
+  <img src="docs/media/reply.webp" alt="Answering a message from the notch, then silencing a call" width="800">
+</p>
 
 - **Notifications you can answer.** Phone notifications appear in the notch, one after another. Reply to messages from there, or dismiss them on both devices. If the Mac isn't reachable, they wait up to five minutes. Verification codes are copied to the Mac clipboard, ready to paste.
 - **Calls.** See who is calling and silence the phone without touching it. The ringer goes back to how it was when the call ends.
@@ -226,7 +239,7 @@ adb logcat | grep -i notchlink                                                  
 | `Sources/LocalSendKit` | The protocol in Swift: HTTPS server, client, multicast discovery and the device certificate. No UI, tested without a network. |
 | `Sources/NotchLink` | The Mac app in SwiftUI: the notch island, the menu bar and the integrations with scrcpy and macOS. |
 | `android/` | The Android app in Kotlin and Jetpack Compose, including the VNC client that controls the Mac. |
-| `docs/` | Brand kit (logo, icons, banners) and screenshots. |
+| `docs/` | Brand kit (logo, icons, banners), screenshots, and the clips above with the script that records them (`docs/media/recorder/record.sh`). |
 
 The Mac app has no dependencies. The Android app uses Jetpack Compose and the decoder of [ZXing](https://github.com/zxing/zxing) to read the pairing code. The protocol, the HTTP server and the VNC client are written from scratch, without networking libraries.
 
