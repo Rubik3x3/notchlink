@@ -51,6 +51,8 @@ To add a language, copy the English file (`Resources/en.lproj`, `android/app/src
 
 ## Pull requests
 
+Every pull request needs a reason: say what problem it solves and who runs into it. Changes made only for the sake of opening a pull request, such as rewording comments or reformatting code that works, will be closed. For a new feature or a large change, open an issue first so we can agree on it before you put in the work.
+
 1. Fork the repository and create a branch from `main`.
 2. Make the change and run the tests and lint for the side you changed (both, if you touched the protocol).
 3. Try it on real devices when the change affects transfers, discovery or the notch. Say in the pull request what you tested on.
