@@ -110,7 +110,7 @@ export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 adb install -r app/build/outputs/apk/release/app-release.apk
 ```
 
-The release build is signed with the debug key. It is meant for your own phone, not for the Play Store.
+Your release build is signed with your debug key. It is meant for your own phone, and it cannot update a copy signed with another key.
 
 On Xiaomi phones (HyperOS / MIUI), turn on **Install via USB** in Developer options first.
 

@@ -110,7 +110,7 @@ export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 adb install -r app/build/outputs/apk/release/app-release.apk
 ```
 
-La compilación release se firma con la clave de depuración. Está pensada para tu propio celular, no para Play Store.
+Tu compilación release se firma con tu clave de depuración. Está pensada para tu propio celular y no puede actualizar una copia firmada con otra clave.
 
 En celulares Xiaomi (HyperOS / MIUI), activa primero **Instalar mediante USB** en Opciones de desarrollador.
 

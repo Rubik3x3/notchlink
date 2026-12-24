@@ -16,13 +16,24 @@ android {
         versionName = "1.0"
     }
 
+    // The release key stays out of the repository: its path and password are in ~/.gradle/gradle.properties.
+    val releaseKeystore = providers.gradleProperty("NOTCHLINK_KEYSTORE").orNull
+    if (releaseKeystore != null) {
+        signingConfigs.create("release") {
+            storeFile = file(releaseKeystore)
+            storePassword = providers.gradleProperty("NOTCHLINK_KEYSTORE_PASSWORD").get()
+            keyAlias = "notchlink"
+            keyPassword = storePassword
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
-            // Signed with the debug key: meant for sideloading onto your own phone, not for the Play Store.
-            signingConfig = signingConfigs.getByName("debug")
+            // Without the release key, the debug one is enough to install a build of your own on your phone.
+            signingConfig = signingConfigs.getByName(if (releaseKeystore != null) "release" else "debug")
         }
     }
 
