@@ -4,49 +4,76 @@
 </picture>
 
 <p align="center">
-  <a href="#install"><img alt="macOS 15+" src="https://img.shields.io/badge/macOS-15%2B-black?logo=apple"></a>
-  <a href="#install"><img alt="Android 10+" src="https://img.shields.io/badge/Android-10%2B-3DDC84?logo=android&logoColor=white"></a>
-  <a href="https://github.com/localsend/protocol"><img alt="LocalSend v2" src="https://img.shields.io/badge/protocol-LocalSend%20v2-4B3FE0"></a>
-  <a href="LICENSE"><img alt="AGPL-3.0 license" src="https://img.shields.io/badge/license-AGPL--3.0-blue"></a>
+  <a href="https://github.com/Rubik3x3/notchlink/releases/latest/download/NotchLink.zip"><img alt="Download for Mac" src="https://img.shields.io/badge/Download_for_Mac-0B0B0F?style=for-the-badge&logo=apple&logoColor=white"></a>
+  <a href="https://github.com/Rubik3x3/notchlink/releases/latest/download/NotchLink.apk"><img alt="Download for Android" src="https://img.shields.io/badge/Download_for_Android-30D158?style=for-the-badge&logo=android&logoColor=white"></a>
 </p>
+<!-- Once the app is on Google Play, take this out of the comment:
+<p align="center">
+  <a href="https://play.google.com/store/apps/details?id=ar.talarico.notchlink"><img alt="Get it on Google Play" src="docs/store/google-play-badge.png" height="64"></a>
+</p>
+-->
 
 <p align="center">
   <b>English</b> · <a href="README.es.md">Español</a>
 </p>
 
+**Drag a file to the notch and it's on your phone. Get a message on your phone and answer it from the notch.** NotchLink connects your Android and your Mac over your own Wi-Fi: free, open source, with no accounts and no cloud.
+
 <p align="center">
   <img src="docs/media/send.webp" alt="Dragging a photo from a folder onto the phone in the notch, which shows the progress until it is sent" width="800">
 </p>
 
-NotchLink connects an Android phone to a Mac over the local network. On the Mac it lives in the notch, like the Dynamic Island on an iPhone. On Android it shows up in the share menu of every app.
+If it's useful to you, a star helps other people find it.
 
-It sends files, folders and text both ways, shows your phone's notifications and battery in the notch, opens the phone's screen and camera in a Mac window, and turns the phone into a trackpad and remote for the Mac. There are no accounts and no cloud servers. Both apps speak [LocalSend v2](https://github.com/localsend/protocol), so the Android app also works with the official LocalSend apps.
+## Start in three steps
+
+1. **Mac:** [download NotchLink](https://github.com/Rubik3x3/notchlink/releases/latest/download/NotchLink.zip), unzip it, move it to Applications and open it. Allow **Local Network** when macOS asks. ([macOS blocks it the first time?](#install))
+2. **Android:** [download the app](https://github.com/Rubik3x3/notchlink/releases/latest/download/NotchLink.apk) and open it.
+3. **Pair them:** on the Mac, click the NotchLink icon in the menu bar → **Pair a Phone…**. On the phone, tap **Pair** and point it at the code.
+
+That's it. From then on they find each other whenever they're on the same network.
 
 <p align="center">
-  <img src="docs/media/android-home.png" alt="The Android app receiving a file from the Mac" width="300">
-  <img src="docs/media/android-settings.png" alt="Last step of the first-run screens on Android" width="300">
+  <img src="docs/media/mockup.png" alt="A message in the notch of a Mac, and the Android app receiving a file" width="800">
 </p>
 
-## Contents
+## What you can do
 
-- [Features](#features)
-- [Install](#install)
-- [First run: pair your devices](#first-run-pair-your-devices)
-- [What to turn on](#what-to-turn-on)
-- [How to use it](#how-to-use-it)
-- [Security](#security)
-- [Troubleshooting](#troubleshooting)
-- [How it is built](#how-it-is-built)
-- [Contributing](#contributing)
-- [License](#license)
+### Receive from the phone
 
-## Features
-
-**Transfers**
+Share from any Android app and accept in the notch. Then drag the file straight into whatever you're working on.
 
 <p align="center">
   <img src="docs/media/receive.webp" alt="Accepting a photo from the phone in the notch and dragging it into a document" width="800">
 </p>
+
+### Answer messages and silence calls
+
+Phone notifications show up in the notch. Reply, dismiss or silence without touching the phone. Verification codes are copied, ready to paste.
+
+<p align="center">
+  <img src="docs/media/reply.webp" alt="Answering a message from the notch, then silencing a call" width="800">
+</p>
+
+### Use it on a Mac without a notch
+
+NotchLink draws a small one at the top of the screen. At rest it shows the phone's battery, and during a transfer, the progress. It stays out of the way of full-screen apps.
+
+<p align="center">
+  <img src="docs/media/no-notch.png" alt="The drawn notch showing the phone's battery, and below, a transfer at 62%" width="800">
+</p>
+
+### And also
+
+- **See and use the phone's screen** in a Mac window, or its camera.
+- **Control the Mac from the phone**, as a trackpad or as a remote for music, volume, lock and sleep.
+- **Scan documents** with the phone and get a PDF on the Mac.
+- **Find the phone:** make it ring from the notch, even on silent.
+
+<details>
+<summary><b>Every feature in detail</b></summary>
+
+**Transfers**
 
 - Files in both directions, and whole folders from the Mac, with progress, speed and time left. If the connection drops or Android closes the app while sending, the transfer continues where it stopped.
 - Cancelling deletes the file that was halfway. If others had already arrived, the notch asks whether to keep or delete them.
@@ -57,13 +84,9 @@ It sends files, folders and text both ways, shows your phone's notifications and
 
 **Phone and Mac together**
 
-<p align="center">
-  <img src="docs/media/reply.webp" alt="Answering a message from the notch, then silencing a call" width="800">
-</p>
-
 - **Notifications you can answer.** Phone notifications appear in the notch, one after another. Reply to messages from there, or dismiss them on both devices. If the Mac isn't reachable, they wait up to five minutes. Verification codes are copied to the Mac clipboard, ready to paste.
 - **Calls.** See who is calling and silence the phone without touching it. The ringer goes back to how it was when the call ends.
-- **Latest photo.** Take a photo or a screenshot on the phone and it shows up in the notch: drag it into any app, copy it, or copy the text in it. Off until you turn it on.
+- **Latest photo.** Take a photo or a screenshot on the phone and it shows up in the notch: drag it into any app, copy it, or copy the text in it. Off until you turn it on. Not in the Google Play version.
 - **Scan a document.** Photograph the pages with the phone and get a PDF on the Mac, with each sheet cropped, straightened and cleaned up. Start it from the phone or from the camera button in the notch. The PDF is made on the Mac.
 - **Notification history.** What the phone received in the last 7 days, one click away in the notch. Verification codes are never saved, and you can turn it off in the settings.
 - **Keyboard shortcuts.** Open the notch (⌃⌥N), send the clipboard (⌃⌥V) or open the history (⌃⌥H) from any app. Change them, or add one to scan or to find the phone, in the menu bar → **Settings…**
@@ -74,54 +97,35 @@ It sends files, folders and text both ways, shows your phone's notifications and
 - **Find the phone.** One click in the notch makes it ring at full volume, even on silent, until you tap **Stop** on either one.
 - **Quick Settings tiles.** *Send clipboard* and *Control Mac*, one tap from anywhere on Android.
 
+</details>
+
+## Contents
+
+- [Install](#install)
+- [What to turn on](#what-to-turn-on)
+- [How to use it](#how-to-use-it)
+- [Security](#security)
+- [Troubleshooting](#troubleshooting)
+- [Build from source](#build-from-source)
+- [How it is built](#how-it-is-built)
+- [Contributing](#contributing)
+- [License](#license)
+
 ## Install
 
-There are no prebuilt releases yet. Both apps build from source in a few minutes.
-
-### Requirements
-
-| | |
+| | You need |
 |---|---|
-| Mac | A MacBook with a notch, macOS 15 or later, Xcode 16 or later (or its Command Line Tools) |
-| Android | Android 10 or later, [Android Studio](https://developer.android.com/studio) (for the JDK and SDK) |
-| Optional | [Homebrew](https://brew.sh) and `brew install scrcpy` to see the phone's screen and camera on the Mac |
+| Mac | macOS 14 or later, Apple silicon or Intel: MacBook Air and Pro from 2018, iMac from 2019, iMac Pro from 2017, Mac mini from 2018, any Mac Studio |
+| Android | Android 10 or later |
+| Optional | [Homebrew](https://brew.sh) and `brew install scrcpy`, to see the phone's screen and camera on the Mac |
 
-Macs without a notch also work: the island sits at the top center of the screen.
+**Mac.** The app isn't notarized by Apple, so macOS blocks it the first time. Open it once, then go to System Settings → Privacy & Security and click **Open Anyway** next to NotchLink. NotchLink adds itself to your login items; turn that off from its menu.
 
-### Mac
+**Intel Macs and macOS 14.** Supported, but not yet tested on real hardware. If something fails, [open an issue](https://github.com/Rubik3x3/notchlink/issues) with your Mac model and macOS version.
 
-```sh
-git clone https://github.com/Rubik3x3/notchlink.git
-cd notchlink
-swift test
-./build-app.sh install
-```
+**Android.** The phone asks for permission to install apps from your browser or file manager. That is normal for apps downloaded outside Google Play.
 
-The script builds in release mode, assembles `build/NotchLink.app` and copies it to `/Applications`. If you have an "Apple Development" certificate, it signs with it. Otherwise it signs ad hoc, and macOS will ask for Local Network access again after every rebuild.
-
-On first launch macOS asks for **Local Network** access. Allow it, or NotchLink can't find your phone. NotchLink adds itself to your login items; turn that off from its menu.
-
-### Android
-
-```sh
-cd android
-export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
-./gradlew testDebugUnitTest assembleRelease
-adb install -r app/build/outputs/apk/release/app-release.apk
-```
-
-Your release build is signed with your debug key. It is meant for your own phone, and it cannot update a copy signed with another key.
-
-On Xiaomi phones (HyperOS / MIUI), turn on **Install via USB** in Developer options first.
-
-## First run: pair your devices
-
-In private mode NotchLink only talks to trusted devices, and its network announcement leaves out your name, model and battery. Private mode is on by default, so the first time you pair the two devices:
-
-1. On the Mac, open the NotchLink menu bar icon and choose **Pair a Phone…**. A QR code opens in the notch.
-2. Open the app on the phone, tap **Pair** and point it at the code.
-
-From then on they find each other within seconds whenever they're on the same network.
+**Private mode** is on by default: only devices you paired can see or contact each other.
 
 ## What to turn on
 
@@ -231,6 +235,34 @@ Plug in the cable once and run the `adb shell pm grant` command above, then pair
 log stream --level debug --predicate 'subsystem == "ar.talarico.notchlink"'   # Mac
 adb logcat | grep -i notchlink                                                  # Android
 ```
+
+## Build from source
+
+You need Xcode 16 or later (or its Command Line Tools) for the Mac app, and [Android Studio](https://developer.android.com/studio) for the JDK and SDK.
+
+### Mac
+
+```sh
+git clone https://github.com/Rubik3x3/notchlink.git
+cd notchlink
+swift test
+./build-app.sh install
+```
+
+The script builds in release mode, assembles `build/NotchLink.app` and copies it to `/Applications`. If you have an "Apple Development" certificate, it signs with it. Otherwise it signs ad hoc, and macOS will ask for Local Network access again after every rebuild.
+
+### Android
+
+```sh
+cd android
+export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+./gradlew testDebugUnitTest assembleRelease
+adb install -r app/build/outputs/apk/release/app-release.apk
+```
+
+Your release build is signed with your debug key. It is meant for your own phone, and it cannot update a copy signed with another key.
+
+On Xiaomi phones (HyperOS / MIUI), turn on **Install via USB** in Developer options first.
 
 ## How it is built
 

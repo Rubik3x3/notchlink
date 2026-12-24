@@ -32,6 +32,8 @@ cd android && ./gradlew testDebugUnitTest lintDebug     # Android, con JAVA_HOME
 - El notch muestra un solo estado por vez. `show` lo cambia.
 - `kind` identifica el tipo de estado. Si dos estados tienen el mismo, el cambio no se anima.
 - El tamaño lo da la vista. La ventana es fija y transparente (`IslandPanel.swift`).
+- En una Mac sin notch se dibuja uno (`NotchGeometry.drawn`), que muestra la batería o el avance en el medio (`middle` y
+  `resting` en `IslandView.swift`). No aparece en pantalla completa.
 
 **Pasos:**
 1. Agregá el caso a `Island` y a `kind`.
@@ -42,7 +44,7 @@ cd android && ./gradlew testDebugUnitTest lintDebug     # Android, con JAVA_HOME
 **Antes de commitear:** `swift test`. Probala con el mouse encima, en una Mac con notch y en un monitor sin notch.
 
 **Riesgo:** MEDIO. Una tarjeta que no se cierra tapa las siguientes.
-**Commits de ejemplo:** `7bb1b36`, `c46a20f`.
+**Commits de ejemplo:** `e735b00`, `00b48bd`.
 **Archivos:** `AppModel.swift` y `PhoneCards.swift`.
 Si esto ya no funciona así, corregí esta sección antes de seguir.
 
@@ -62,7 +64,7 @@ Si esto ya no funciona así, corregí esta sección antes de seguir.
 **Antes de commitear:** los tests de los dos lados y una prueba en equipos reales.
 
 **Riesgo:** MEDIO. ALTO si el comando borra algo o muestra datos privados.
-**Commits de ejemplo:** `865a8f3` hace sonar el teléfono, `66d4eff` agrega el escaneo.
+**Commits de ejemplo:** `2375932` hace sonar el teléfono, `f7b1493` agrega el escaneo.
 **Archivos:** `NotchLinkMessages.swift`, `NotchLinkService.kt` y `RemoteControl.swift`.
 Si esto ya no funciona así, corregí esta sección antes de seguir.
 
@@ -99,7 +101,7 @@ Si esto ya no funciona así, corregí esta sección antes de seguir.
 4. Para el envío del teléfono, probá también cerrar la app en la mitad.
 
 **Riesgo:** ALTO. Un error acá pierde archivos o los deja incompletos.
-**Commit de ejemplo:** `96f0534`.
+**Commit de ejemplo:** `5a74d97`.
 **Archivos:** el `Server` de un lado y el `Client` del otro.
 Si esto ya no funciona así, corregí esta sección antes de seguir.
 
@@ -135,7 +137,7 @@ Si esto ya no funciona así, corregí esta sección antes de seguir.
 **No cambies** el nombre de un caso que ya existe. Es como queda guardado en la Mac del usuario.
 
 **Riesgo:** BAJO.
-**Commit de ejemplo:** `66d4eff`.
+**Commit de ejemplo:** `f7b1493`.
 **Archivos:** `Shortcuts.swift`.
 Si esto ya no funciona así, corregí esta sección antes de seguir.
 
@@ -166,6 +168,8 @@ Si esto ya no funciona así, corregí esta sección antes de seguir.
 2. Agregá su estado a `Setup` y a `Setup.refresh`.
 3. Sumá la fila donde corresponda, con una frase que diga para qué sirve.
 4. La app tiene que seguir andando si el usuario dice que no.
+5. Fijate si Google Play lo permite. Si no, sacalo en `android/app/src/play/AndroidManifest.xml` y escondé su fila con
+   `Context.declares` (`Setup.kt`). Explicá para qué es en `docs/store/README.md` y en `docs/PRIVACY.md`.
 
 **Riesgo:** MEDIO. Cada fabricante muestra estos ajustes a su manera.
 **Archivos:** `Setup.kt`.
@@ -184,7 +188,7 @@ La Mac también puede despertarlo con `adb`. Algunos fabricantes agregan su prop
 3. Dejalo quieto con la pantalla apagada un rato largo y mandale un archivo.
 
 **Riesgo:** ALTO. Falla distinto en cada marca y versión, y ningún test lo cubre.
-**Commits de ejemplo:** `865a8f3`, `fa3c722`.
+**Commits de ejemplo:** `2375932`, `d22dbcd`.
 **Archivos:** `KeepAlive.kt` y `NotchLinkService.kt`.
 Si esto ya no funciona así, corregí esta sección antes de seguir.
 

@@ -61,19 +61,3 @@ transferencia abierta. Hoy solo vence un archivo a medias.
 Mac y apagale el WiFi. Repetilo varias veces para que alguna caiga entre dos archivos.
 
 **Resultado esperado:** en poco más de un minuto el teléfono avisa que se cortó y acepta otra transferencia.
-
-## 4. Actualizar la captura de la pantalla principal
-
-**Objetivo:** `docs/media/android-home.png` es anterior a la fila para escanear un documento.
-
-**Archivos:** `docs/media/android-home.png`.
-
-**Pasos:**
-1. Abrí la app en un emulador, en inglés, con una Mac de nombre genérico y recibiendo un archivo de prueba.
-2. Sacá la captura con `adb exec-out screencap -p > docs/media/android-home.png`.
-
-**No tocar:** los README. Usan el mismo nombre de archivo.
-
-**Verificar:** mirá la imagen completa. No tiene que mostrar nombres, redes, direcciones ni notificaciones reales.
-
-**Resultado esperado:** la captura muestra la fila "Scan a document" y mantiene el tamaño de la anterior.

@@ -1,52 +1,79 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/brand/banner-dark.png">
-  <img src="docs/brand/banner.png" alt="NotchLink: tu Android, en el notch de tu Mac" width="100%">
+  <img src="docs/brand/banner.png" alt="NotchLink: tu Android en el notch de tu Mac" width="100%">
 </picture>
 
 <p align="center">
-  <a href="#instalación"><img alt="macOS 15+" src="https://img.shields.io/badge/macOS-15%2B-black?logo=apple"></a>
-  <a href="#instalación"><img alt="Android 10+" src="https://img.shields.io/badge/Android-10%2B-3DDC84?logo=android&logoColor=white"></a>
-  <a href="https://github.com/localsend/protocol"><img alt="LocalSend v2" src="https://img.shields.io/badge/protocol-LocalSend%20v2-4B3FE0"></a>
-  <a href="LICENSE"><img alt="Licencia AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-blue"></a>
+  <a href="https://github.com/Rubik3x3/notchlink/releases/latest/download/NotchLink.zip"><img alt="Descargar para Mac" src="https://img.shields.io/badge/Descargar_para_Mac-0B0B0F?style=for-the-badge&logo=apple&logoColor=white"></a>
+  <a href="https://github.com/Rubik3x3/notchlink/releases/latest/download/NotchLink.apk"><img alt="Descargar para Android" src="https://img.shields.io/badge/Descargar_para_Android-30D158?style=for-the-badge&logo=android&logoColor=white"></a>
 </p>
+<!-- Cuando la app esté en Google Play, sacar esto del comentario:
+<p align="center">
+  <a href="https://play.google.com/store/apps/details?id=ar.talarico.notchlink"><img alt="Get it on Google Play" src="docs/store/google-play-badge.png" height="64"></a>
+</p>
+-->
 
 <p align="center">
   <a href="README.md">English</a> · <b>Español</b>
 </p>
 
+**Arrastra un archivo al notch y ya está en tu celular. Te llega un mensaje al celular y lo respondes desde el notch.** NotchLink conecta tu Android y tu Mac por tu propio Wi-Fi: gratis, de código abierto, sin cuentas y sin nube.
+
 <p align="center">
   <img src="docs/media/send.webp" alt="Una foto arrastrada desde una carpeta hasta el celular en el notch, que muestra el avance hasta que termina de enviarse" width="800">
 </p>
 
-NotchLink conecta un celular Android con una Mac por la red local. En la Mac vive en el notch, como la Dynamic Island de un iPhone. En Android aparece en el menú de compartir de todas las apps.
+Si te sirve, una estrella ayuda a que otras personas lo encuentren.
 
-Envía archivos, carpetas y texto en ambos sentidos, muestra las notificaciones y la batería del celular en el notch, abre la pantalla y la cámara del celular en una ventana de la Mac, y convierte el celular en un trackpad y un control remoto para la Mac. No hay cuentas ni servidores en la nube. Las dos apps hablan [LocalSend v2](https://github.com/localsend/protocol), así que la app de Android también funciona con las apps oficiales de LocalSend.
+## Empieza en tres pasos
+
+1. **Mac:** [descarga NotchLink](https://github.com/Rubik3x3/notchlink/releases/latest/download/NotchLink.zip), descomprímelo, muévelo a Aplicaciones y ábrelo. Permite **Red local** cuando macOS lo pida. ([¿macOS lo bloquea la primera vez?](#instalación))
+2. **Android:** [descarga la app](https://github.com/Rubik3x3/notchlink/releases/latest/download/NotchLink.apk) y ábrela.
+3. **Vincúlalos:** en la Mac, haz clic en el ícono de NotchLink en la barra de menús → **Vincular un celular…**. En el celular, toca **Vincular** y apunta al código.
+
+Listo. Desde ese momento se encuentran solos siempre que estén en la misma red.
 
 <p align="center">
-  <img src="docs/media/android-home.png" alt="La app de Android recibiendo un archivo de la Mac" width="300">
-  <img src="docs/media/android-settings.png" alt="Último paso de la bienvenida en Android" width="300">
+  <img src="docs/media/mockup.png" alt="Un mensaje en el notch de una Mac y la app de Android recibiendo un archivo" width="800">
 </p>
 
-## Contenido
+## Qué puedes hacer
 
-- [Funciones](#funciones)
-- [Instalación](#instalación)
-- [Primer uso: empareja tus dispositivos](#primer-uso-empareja-tus-dispositivos)
-- [Qué activar](#qué-activar)
-- [Cómo usarlo](#cómo-usarlo)
-- [Seguridad](#seguridad)
-- [Solución de problemas](#solución-de-problemas)
-- [Cómo está hecho](#cómo-está-hecho)
-- [Contribuir](#contribuir)
-- [Licencia](#licencia)
+### Recibir desde el celular
 
-## Funciones
-
-**Transferencias**
+Comparte desde cualquier app de Android y acepta en el notch. Después arrastra el archivo directo a lo que estés haciendo.
 
 <p align="center">
   <img src="docs/media/receive.webp" alt="Una foto del celular que se acepta en el notch y se arrastra a un documento" width="800">
 </p>
+
+### Responder mensajes y silenciar llamadas
+
+Las notificaciones del celular aparecen en el notch. Responde, descarta o silencia sin tocar el celular. Los códigos de verificación se copian, listos para pegar.
+
+<p align="center">
+  <img src="docs/media/reply.webp" alt="Un mensaje que se responde desde el notch y una llamada que se silencia" width="800">
+</p>
+
+### Usarlo en una Mac sin notch
+
+NotchLink dibuja uno chico arriba de la pantalla. En reposo muestra la batería del celular y, durante una transferencia, el avance. No aparece sobre las apps en pantalla completa.
+
+<p align="center">
+  <img src="docs/media/no-notch.png" alt="El notch dibujado con la batería del celular y, debajo, una transferencia al 62%" width="800">
+</p>
+
+### Y además
+
+- **Ver y usar la pantalla del celular** en una ventana de la Mac, o su cámara.
+- **Controlar la Mac desde el celular**, como trackpad o como control remoto de música, volumen, bloqueo y suspensión.
+- **Escanear documentos** con el celular y recibir un PDF en la Mac.
+- **Encontrar el celular:** hazlo sonar desde el notch, aunque esté en silencio.
+
+<details>
+<summary><b>Todas las funciones en detalle</b></summary>
+
+**Transferencias**
 
 - Archivos en ambos sentidos, y carpetas completas desde la Mac, con progreso, velocidad y tiempo restante. Si se corta la conexión o Android cierra la app mientras envía, la transferencia sigue desde donde quedó.
 - Al cancelar se borra el archivo que estaba a medias. Si ya habían llegado otros, el notch pregunta si conservarlos o borrarlos.
@@ -57,13 +84,9 @@ Envía archivos, carpetas y texto en ambos sentidos, muestra las notificaciones 
 
 **Celular y Mac juntos**
 
-<p align="center">
-  <img src="docs/media/reply.webp" alt="Un mensaje que se responde desde el notch y una llamada que se silencia" width="800">
-</p>
-
 - **Notificaciones que puedes responder.** Las notificaciones del celular aparecen en el notch, una tras otra. Responde mensajes desde ahí o descártalas en los dos dispositivos. Si la Mac no está disponible, esperan hasta cinco minutos. Los códigos de verificación se copian al portapapeles de la Mac, listos para pegar.
 - **Llamadas.** Mira quién llama y silencia el celular sin tocarlo. El timbre vuelve a como estaba cuando termina la llamada.
-- **Última foto.** Saca una foto o una captura en el celular y aparece en el notch: arrástrala a cualquier app, cópiala o copia el texto que contiene. Desactivado hasta que lo actives.
+- **Última foto.** Saca una foto o una captura en el celular y aparece en el notch: arrástrala a cualquier app, cópiala o copia el texto que contiene. Desactivado hasta que lo actives. No está en la versión de Google Play.
 - **Encontrar el celular.** Un clic en el notch lo hace sonar a todo volumen, aunque esté en silencio, hasta que toques **Detener** en cualquiera de los dos.
 - **Escanear un documento.** Fotografía las páginas con el celular y recibe un PDF en la Mac, con cada hoja recortada, enderezada y limpia. Empieza desde el celular o desde el botón de la cámara en el notch. El PDF se arma en la Mac.
 - **Historial de notificaciones.** Lo que recibió el celular en los últimos 7 días, a un clic en el notch. Los códigos de verificación nunca se guardan, y puedes desactivarlo en los ajustes.
@@ -74,54 +97,35 @@ Envía archivos, carpetas y texto en ambos sentidos, muestra las notificaciones 
 - **Control remoto.** Reproducir/pausar, siguiente, anterior, volumen, silenciar, bloquear y suspender, sin abrir la pantalla.
 - **Mosaicos de ajustes rápidos.** *Enviar portapapeles* y *Controlar Mac*, con un toque desde cualquier parte de Android.
 
+</details>
+
+## Contenido
+
+- [Instalación](#instalación)
+- [Qué activar](#qué-activar)
+- [Cómo usarlo](#cómo-usarlo)
+- [Seguridad](#seguridad)
+- [Solución de problemas](#solución-de-problemas)
+- [Compilar desde el código](#compilar-desde-el-código)
+- [Cómo está hecho](#cómo-está-hecho)
+- [Contribuir](#contribuir)
+- [Licencia](#licencia)
+
 ## Instalación
 
-No hay versiones precompiladas todavía. Ambas apps se compilan desde el código fuente en pocos minutos.
-
-### Requisitos
-
-| | |
+| | Necesitas |
 |---|---|
-| Mac | Una MacBook con notch, macOS 15 o posterior, Xcode 16 o posterior (o sus Command Line Tools) |
-| Android | Android 10 o posterior, [Android Studio](https://developer.android.com/studio) (para el JDK y el SDK) |
-| Opcional | [Homebrew](https://brew.sh) y `brew install scrcpy` para ver la pantalla y la cámara del celular en la Mac |
+| Mac | macOS 14 o posterior, con Apple silicon o Intel: MacBook Air y Pro desde 2018, iMac desde 2019, iMac Pro desde 2017, Mac mini desde 2018, cualquier Mac Studio |
+| Android | Android 10 o posterior |
+| Opcional | [Homebrew](https://brew.sh) y `brew install scrcpy`, para ver la pantalla y la cámara del celular en la Mac |
 
-Las Mac sin notch también funcionan: la isla aparece en el centro superior de la pantalla.
+**Mac.** La app no está certificada por Apple, así que macOS la bloquea la primera vez. Ábrela una vez y después ve a Ajustes del Sistema → Privacidad y seguridad y haz clic en **Abrir igualmente** junto a NotchLink. NotchLink se agrega a tus elementos de inicio de sesión; desactívalo desde su menú.
 
-### En la Mac
+**Mac con Intel y macOS 14.** Son compatibles, pero todavía no se probaron en equipos reales. Si algo falla, [abre un issue](https://github.com/Rubik3x3/notchlink/issues) con el modelo de tu Mac y la versión de macOS.
 
-```sh
-git clone https://github.com/Rubik3x3/notchlink.git
-cd notchlink
-swift test
-./build-app.sh install
-```
+**Android.** El celular pide permiso para instalar apps desde el navegador o el administrador de archivos. Es normal en las apps que se descargan fuera de Google Play.
 
-El script compila en modo release, arma `build/NotchLink.app` y la copia a `/Applications`. Si tienes un certificado "Apple Development", firma con él. Si no, firma ad hoc, y macOS volverá a pedir acceso a la red local después de cada recompilación.
-
-Al abrir la app por primera vez, macOS pide acceso a **Red local**. Permítelo, o NotchLink no podrá encontrar tu celular. NotchLink se agrega a tus elementos de inicio de sesión; desactívalo desde su menú.
-
-### Android
-
-```sh
-cd android
-export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
-./gradlew testDebugUnitTest assembleRelease
-adb install -r app/build/outputs/apk/release/app-release.apk
-```
-
-Tu compilación release se firma con tu clave de depuración. Está pensada para tu propio celular y no puede actualizar una copia firmada con otra clave.
-
-En celulares Xiaomi (HyperOS / MIUI), activa primero **Instalar mediante USB** en Opciones de desarrollador.
-
-## Primer uso: empareja tus dispositivos
-
-En modo privado, NotchLink solo se comunica con dispositivos de confianza, y su anuncio en la red no incluye tu nombre, modelo ni batería. El modo privado viene activado por defecto, así que la primera vez vincula los dos dispositivos:
-
-1. En la Mac, abre el ícono de NotchLink en la barra de menús y elige **Vincular un celular…**. Se abre un código QR en el notch.
-2. Abre la app en el celular, toca **Vincular** y apunta al código.
-
-A partir de ahí, se encuentran en pocos segundos siempre que estén en la misma red.
+**El modo privado** viene activado: solo los dispositivos que vinculaste pueden verse y comunicarse.
 
 ## Qué activar
 
@@ -231,6 +235,34 @@ Conecta el cable una vez y ejecuta el comando `adb shell pm grant` de arriba, lu
 log stream --level debug --predicate 'subsystem == "ar.talarico.notchlink"'   # Mac
 adb logcat | grep -i notchlink                                                  # Android
 ```
+
+## Compilar desde el código
+
+Necesitas Xcode 16 o posterior (o sus Command Line Tools) para la app de Mac, y [Android Studio](https://developer.android.com/studio) para el JDK y el SDK.
+
+### En la Mac
+
+```sh
+git clone https://github.com/Rubik3x3/notchlink.git
+cd notchlink
+swift test
+./build-app.sh install
+```
+
+El script compila en modo release, arma `build/NotchLink.app` y la copia a `/Applications`. Si tienes un certificado "Apple Development", firma con él. Si no, firma ad hoc, y macOS volverá a pedir acceso a la red local después de cada recompilación.
+
+### Android
+
+```sh
+cd android
+export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+./gradlew testDebugUnitTest assembleRelease
+adb install -r app/build/outputs/apk/release/app-release.apk
+```
+
+Tu compilación release se firma con tu clave de depuración. Está pensada para tu propio celular y no puede actualizar una copia firmada con otra clave.
+
+En celulares Xiaomi (HyperOS / MIUI), activa primero **Instalar mediante USB** en Opciones de desarrollador.
 
 ## Cómo está hecho
 
