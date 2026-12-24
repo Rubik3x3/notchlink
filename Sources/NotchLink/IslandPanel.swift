@@ -5,20 +5,24 @@
 import AppKit
 import SwiftUI
 
-/// Notch size and screen. On displays without a notch, a pill the height of the menu bar is used.
+/// Notch size and screen. Macs without a notch get a drawn one, the height of the menu bar. No camera covers its middle,
+/// so it also shows the phone's battery and the progress of transfers there (see IslandView.middle).
 struct NotchGeometry: Equatable {
     var screen: NSScreen?
     var width: CGFloat
     var height: CGFloat
+    /// The notch is drawn by us, not part of the screen.
+    var drawn = false
 
     @MainActor static func current() -> NotchGeometry {
-        let screen = NSScreen.screens.first { $0.safeAreaInsets.top > 0 } ?? NSScreen.main
+        let screen = NSScreen.screens.first { $0.safeAreaInsets.top > 0 } ?? NSScreen.screens.first  // the one with the menu bar
         if let screen, screen.safeAreaInsets.top > 0,
            let left = screen.auxiliaryTopLeftArea, let right = screen.auxiliaryTopRightArea {
             return NotchGeometry(screen: screen, width: screen.frame.width - left.width - right.width,
                                  height: screen.safeAreaInsets.top)
         }
-        return NotchGeometry(screen: screen, width: 170, height: NSStatusBar.system.thickness)
+        // Narrower than a real one: macOS doesn't move the menus out of its way.
+        return NotchGeometry(screen: screen, width: 120, height: NSStatusBar.system.thickness, drawn: true)
     }
 }
 
@@ -50,7 +54,6 @@ final class IslandPanel: NSPanel {
         ignoresMouseEvents = true
         // Above the menu bar, so it can sit "inside" the notch.
         level = NSWindow.Level(rawValue: NSWindow.Level.mainMenu.rawValue + 2)
-        collectionBehavior = [.canJoinAllSpaces, .stationary, .fullScreenAuxiliary, .ignoresCycle]
         let host = FirstClickHostingView(rootView: IslandView(model: model) { [weak self] size in
             self?.islandSize = size
         })
@@ -111,6 +114,9 @@ final class IslandPanel: NSPanel {
 
     private func place() {
         guard let screen = model.notch.screen else { return }
+        // A real notch is always there. A drawn one would cover part of a full-screen video, so it stays out.
+        collectionBehavior = [.canJoinAllSpaces, .stationary, .ignoresCycle,
+                              model.notch.drawn ? .fullScreenNone : .fullScreenAuxiliary]
         let size = Self.canvas
         setFrame(NSRect(x: screen.frame.midX - size.width / 2, y: screen.frame.maxY - size.height,
                         width: size.width, height: size.height), display: true)

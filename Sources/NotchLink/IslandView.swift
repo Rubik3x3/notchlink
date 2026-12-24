@@ -84,7 +84,7 @@ struct IslandView: View {
             case .compact:
                 compact.transition(.opacity.animation(.easeInOut(duration: 0.2)))
             case .hidden:
-                EmptyView()
+                if notch.drawn { resting.transition(.opacity.animation(.easeInOut(duration: 0.2))) }
             }
         }
         .padding(.horizontal, radii.top)
@@ -125,7 +125,7 @@ struct IslandView: View {
                 }
             }
             .frame(width: earWidth)
-            Spacer(minLength: notch.width)
+            middle.frame(width: notch.width)
             Group {
                 if case .transfer(let transfer) = model.island {
                     ProgressRing(value: transfer.progress, color: transfer.color)
@@ -148,6 +148,34 @@ struct IslandView: View {
             .frame(width: earWidth)
         }
         .frame(height: notch.height)
+    }
+
+    /// Between the ears. A real notch has the camera there; a drawn one has room for the figures.
+    @ViewBuilder private var middle: some View {
+        if notch.drawn {
+            if case .transfer(let transfer) = model.island {
+                Text(transfer.progress, format: .percent.precision(.fractionLength(0)))
+                    .font(.system(size: 11, weight: .semibold).monospacedDigit())
+            } else {
+                resting
+            }
+        } else {
+            Color.clear
+        }
+    }
+
+    /// The drawn notch with nothing going on: the phone and its battery, dimmed while it isn't connected.
+    private var resting: some View {
+        let phone = model.peers.first(where: \.isMobile)
+        return HStack(spacing: 6) {
+            Image(systemName: "smartphone").font(.system(size: 11, weight: .semibold))
+            if let level = phone?.info.battery {
+                BatteryGlyph(level: level, charging: phone?.info.charging == true)
+                Text("\(level)%").font(.system(size: 11, weight: .medium).monospacedDigit())
+            }
+        }
+        .foregroundStyle(.white.opacity(phone == nil ? 0.35 : 0.85))
+        .frame(width: notch.width, height: notch.height)
     }
 
     // MARK: Expanded

@@ -89,7 +89,7 @@ struct CallCard: View {
     var body: some View {
         HStack(spacing: 12) {
             CardIcon(name: silenced ? "bell.slash.fill" : "phone.fill", tint: .green)
-                .symbolEffect(.wiggle, options: .repeating, isActive: !silenced && !reduceMotion)
+                .wiggling(!silenced && !reduceMotion)
             VStack(alignment: .leading, spacing: 2) {
                 Text(call.name).font(.system(size: 15, weight: .semibold)).lineLimit(1)
                 Text(silenced ? "Silenced" : "Incoming call")
@@ -112,7 +112,7 @@ struct RingingCard: View {
     var body: some View {
         HStack(spacing: 12) {
             CardIcon(name: "bell.fill")
-                .symbolEffect(.wiggle, options: .repeating, isActive: !reduceMotion)
+                .wiggling(!reduceMotion)
             VStack(alignment: .leading, spacing: 2) {
                 Text("Ringing…").font(.system(size: 15, weight: .semibold))
                 Text("Tap Stop on \(phone) when you find it")
@@ -159,5 +159,16 @@ struct CardIcon: View {
             .contentTransition(.symbolEffect(.replace))
             .frame(width: 40, height: 40)
             .background(Circle().fill(tint.gradient))
+    }
+}
+
+private extension View {
+    /// Shakes the icon while `active`, like a ringing bell. macOS 14 doesn't have that effect and pulses instead.
+    @ViewBuilder func wiggling(_ active: Bool) -> some View {
+        if #available(macOS 15, *) {
+            symbolEffect(.wiggle, options: .repeating, isActive: active)
+        } else {
+            symbolEffect(.pulse, options: .repeating, isActive: active)
+        }
     }
 }

@@ -68,9 +68,9 @@ public struct Identity: @unchecked Sendable {
 
     private static func load(_ p12: URL) throws -> Identity {
         let data = try Data(contentsOf: p12)
-        // ToMemoryOnly: without it macOS puts the key into the user's keychain on every launch.
-        let options: [String: Any] = [kSecImportExportPassphrase as String: password,
-                                      kSecImportToMemoryOnly as String: true]
+        var options: [String: Any] = [kSecImportExportPassphrase as String: password]
+        // Without it macOS keeps a copy of the key in the user's keychain; macOS 14 has no way to avoid that.
+        if #available(macOS 15, *) { options[kSecImportToMemoryOnly as String] = true }
         var items: CFArray?
         let status = SecPKCS12Import(data as CFData, options as CFDictionary, &items)
         guard status == errSecSuccess,

@@ -5,7 +5,7 @@ import PackageDescription
 
 let package = Package(
     name: "NotchLink",
-    platforms: [.macOS(.v15)],
+    platforms: [.macOS(.v14)],
     targets: [
         .target(name: "LocalSendKit"),
         .executableTarget(name: "NotchLink", dependencies: ["LocalSendKit"]),
