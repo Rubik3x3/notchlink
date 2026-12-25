@@ -75,7 +75,11 @@ private struct Fixture {
         }
         server = LocalSendServer(handlers: handlers, resumeWindow: resumeWindow)
         try await server.start(port: port, identity: mac)
-        try await Task.sleep(for: .milliseconds(200))
+        // Any answer will do, even a 404. On a busy computer the port can take a while to open.
+        for _ in 0..<100 {
+            if (try? await client.post(peer, "ready", json: me, timeout: 1)) != nil { break }
+            try await Task.sleep(for: .milliseconds(50))
+        }
     }
 
     func randomFile(_ name: String, size: Int) throws -> URL {
