@@ -3,26 +3,7 @@
 Each task stands on its own and gets its own commit. Read [DEVELOPMENT.md](DEVELOPMENT.md) first. When you finish one, delete it from
 this list in the same commit. `Server.kt` and the tests are the ones in `android/` unless it says otherwise.
 
-## 1. Answer 400 to a malformed message on Android
-
-**Goal:** a `register` or `prepare-upload` with broken or incomplete JSON throws `JSONException`. `serve` only catches
-`IOException`, so the error reaches the system and closes the app.
-
-**Files:** `android/app/src/main/java/ar/talarico/notchlink/Server.kt`, function `serve`.
-
-**Steps:**
-1. On the line that calls `route(req, ip, sender)`, add another `catch` for `JSONException`.
-2. Make it return `Reply(400, keepAlive = false)`.
-
-`JSONException` is already imported.
-
-**Don't touch:** the existing `catch` or the certificate check.
-
-**Check:** in `android/`, `./gradlew testDebugUnitTest lintDebug`. Then install it and send a file each way.
-
-**Expected:** it compiles, the tests pass and transfers still work.
-
-## 2. Test that the Mac translations are complete
+## 1. Test that the Mac translations are complete
 
 **Goal:** a key missing in one language fails a test. On Android, lint already checks it.
 
@@ -40,7 +21,7 @@ this list in the same commit. `Server.kt` and the tests are the ones in `android
 
 **Expected:** all tests pass, with one more.
 
-## 3. On Android, end a transfer abandoned between two files
+## 2. On Android, end a transfer abandoned between two files
 
 **Goal:** if the Mac disappears after finishing one file and before starting the next, the phone leaves the transfer open.
 Today only a file cut halfway expires.

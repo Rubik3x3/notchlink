@@ -121,7 +121,14 @@ class Server(private val context: Context, private val listener: Listener) {
             }
             while (true) {
                 val req = Http.readRequest(input) ?: return
-                val reply = try { route(req, ip, sender) } catch (e: IOException) { Reply(500, keepAlive = false) }
+                val reply = try {
+                    route(req, ip, sender)
+                } catch (_: IOException) {
+                    Reply(500, keepAlive = false)
+                } catch (_: JSONException) {
+                    // Broken JSON or a missing field. Uncaught, it would close the app.
+                    Reply(400, keepAlive = false)
+                }
                 val keepAlive = reply.keepAlive && req.body.finished && req.headers["connection"] != "close"
                 Http.respond(output, reply.status, reply.json, keepAlive)
                 if (!keepAlive) return
