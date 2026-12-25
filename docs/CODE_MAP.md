@@ -149,8 +149,8 @@ If a section no longer matches the code, fix it before going on.
 
 ## Add an Android permission
 
-**Files:** `android/app/src/main/AndroidManifest.xml`, `Setup.kt`, every `strings.xml`, the table "What to turn on" in the
-README.
+**Files:** `android/app/src/main/AndroidManifest.xml`, `Setup.kt`, every `strings.xml`, the table "What to turn on" in
+[GUIDE.md](GUIDE.md).
 
 **Steps:**
 1. Declare it in the manifest.

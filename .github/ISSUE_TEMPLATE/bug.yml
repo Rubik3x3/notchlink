@@ -1,5 +1,5 @@
 name: Bug report
-description: Something doesn't work as the README says
+description: Something doesn't work as the documentation says
 labels: [bug]
 body:
   - type: textarea
@@ -35,5 +35,5 @@ body:
     id: logs
     attributes:
       label: Logs
-      description: See "Troubleshooting" in the README for the commands. Remove anything private first.
+      description: See "Get the logs" in docs/GUIDE.md for the commands. Remove anything private first.
       render: text

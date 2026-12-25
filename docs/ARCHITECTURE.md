@@ -54,6 +54,9 @@ Everything goes through `/api/localsend/v2/`. LocalSend's endpoints are `info`, 
 | `POST /photo` | The phone's latest photo | Mac |
 | `GET /resume` | From which byte to continue a file | Both |
 
+LocalSend ignores these, and the fields we add to the device info: the phone's battery, the Mac's displays and its Wi-Fi
+hardware address, used to wake it up.
+
 Commands travel in `/notchlink`:
 
 | Direction | Commands |

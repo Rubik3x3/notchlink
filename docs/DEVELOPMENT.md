@@ -1,6 +1,7 @@
 # Working on the code
 
-Guide to working on the NotchLink code. To learn what the app does and how to install it, read [README.md](../README.md).
+Guide to working on the NotchLink code. To learn what the app does and how to install it, read [README.md](../README.md)
+and [docs/GUIDE.md](GUIDE.md).
 The rules for contributing are in [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## What it is

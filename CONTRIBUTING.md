@@ -9,13 +9,13 @@ Open an issue with:
 - What you did, what you expected and what happened instead.
 - Mac model and macOS version, phone model and Android version (and the vendor skin, such as HyperOS or One UI).
 - How the devices were connected: same Wi-Fi, hotspot or USB tethering.
-- Logs, if you can get them (see [Troubleshooting](README.md#troubleshooting) in the README).
+- Logs, if you can get them (see [Get the logs](docs/GUIDE.md#get-the-logs) in the user guide).
 
 Report security problems privately through [GitHub security advisories](https://github.com/Rubik3x3/notchlink/security/advisories/new), not in a public issue.
 
 ## Development setup
 
-You need the same tools as for installing (see [Install](README.md#install)): Xcode or its Command Line Tools for the Mac app, and Android Studio for the Android app.
+You need the tools in [Build from source](README.md#build-from-source): Xcode or its Command Line Tools for the Mac app, and Android Studio for the Android app.
 
 ```sh
 # Mac: build, test, and run a debug build
