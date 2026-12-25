@@ -14,7 +14,8 @@ frame() {
 }
 for n in 1 2 3 4 5; do frame $n 1080 1920 "phone-$n.png"; done
 frame feature 1024 500 feature-graphic.png
-frame mockup 1600 960 ../media/mockup.png
+frame mockup 1600 900 ../media/mockup.png
+frame mockup-dark 1600 900 ../media/mockup-dark.png
 frame no-notch 1600 460 ../media/no-notch.png
 magick ../brand/png/icon.png -resize 512x512 png32:icon-512.png
-magick identify -format '%f %wx%h %[channels]\n' ./*.png ../media/mockup.png ../media/no-notch.png
+magick identify -format '%f %wx%h %[channels]\n' ./*.png ../media/*.png
