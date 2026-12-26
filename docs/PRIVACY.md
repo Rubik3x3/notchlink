@@ -1,10 +1,10 @@
 # NotchLink privacy policy
 
-Last updated: December 24, 2026
+Last updated: December 26, 2026
 
 NotchLink connects your Android phone to your own Mac over your local network. It has no accounts, no ads, no analytics and no servers. The developer doesn't receive any of your data.
 
-This policy covers the Android app and the Mac app.
+This policy covers the Android app and the Mac app. Both are made by Franco Salvador Talarico (ux.ar).
 
 ## What the apps use, and why
 
