@@ -1,7 +1,7 @@
 # Working on the code
 
 Guide to working on the NotchLink code. To learn what the app does and how to install it, read [README.md](../README.md)
-and [docs/GUIDE.md](GUIDE.md).
+and [GUIDE.md](GUIDE.md).
 The rules for contributing are in [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## What it is
@@ -28,6 +28,7 @@ swift build
 swift test
 ./build-app.sh                 # creates build/NotchLink.app
 ./build-app.sh install         # also copies it to /Applications
+./build-app.sh release         # creates build/NotchLink.zip, to share
 
 cd android
 export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
@@ -50,6 +51,7 @@ Only one app can use port 53317. Quit the installed NotchLink and LocalSend befo
 | Sending files | `Client.swift` | `Client.kt` |
 | Message fields | `Models.swift`, `NotchLinkMessages.swift` | `Protocol.kt` |
 | Finding the other device | `Discovery.swift` | `Discovery.kt` |
+| The first launch and the permissions | `SetupView.swift` | `Onboarding.kt`, `Setup.kt` |
 | Pairing | `PairingView.swift` | `PairActivity.kt`, `PairLink.kt` |
 | Notifications and calls | `NotificationQueue.swift`, `PhoneCards.swift` | `NotificationForwarder.kt` |
 | Remote commands | `RemoteControl.swift` | `command` in `NotchLinkService.kt` |

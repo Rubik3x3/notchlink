@@ -3,25 +3,7 @@
 Each task stands on its own and gets its own commit. Read [DEVELOPMENT.md](DEVELOPMENT.md) first. When you finish one, delete it from
 this list in the same commit. `Server.kt` and the tests are the ones in `android/` unless it says otherwise.
 
-## 1. Test that the Mac translations are complete
-
-**Goal:** a key missing in one language fails a test. On Android, lint already checks it.
-
-**Files:** a new one, `Tests/NotchLinkTests/TranslationTests.swift`.
-
-**Steps:**
-1. Find `Resources/` from `#filePath`, going up three levels.
-2. Read each `Localizable.strings` with `NSDictionary(contentsOf:)`.
-3. Compare each language's set of keys with the one in `en.lproj`.
-4. Start the file with two lines on what it is for.
-
-**Don't touch:** the files in `Resources/`.
-
-**Check:** `swift test`. Delete a key from one language, see it fail and put it back.
-
-**Expected:** all tests pass, with one more.
-
-## 2. On Android, end a transfer abandoned between two files
+## 1. On Android, end a transfer abandoned between two files
 
 **Goal:** if the Mac disappears after finishing one file and before starting the next, the phone leaves the transfer open.
 Today only a file cut halfway expires.
