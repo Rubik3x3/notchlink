@@ -397,7 +397,7 @@ struct IslandView: View {
                             Button("Front Camera") { model.mirror(peer, camera: "front") }
                             Button("Rear Camera") { model.mirror(peer, camera: "back") }
                             Divider()
-                            Button("Scan a document") { model.scan(with: peer) }
+                            Button("Scan a Document") { model.scan(with: peer) }
                         } label: {
                             RoundActionLabel(icon: "camera.fill")
                         }

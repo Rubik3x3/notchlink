@@ -25,7 +25,7 @@ Everything NotchLink does, what each feature needs and what to do when something
 - **Calls.** See who is calling and silence the phone without touching it. The ringer goes back to how it was when the call ends.
 - **Latest photo.** Take a photo or a screenshot on the phone and it shows up in the notch: drag it into any app, copy it, or copy the text in it. Off until you turn it on. Not in the Google Play version.
 - **Scan a document.** Photograph the pages with the phone and get a PDF on the Mac, with each sheet cropped, straightened and cleaned up. Start it from the phone or from the camera button in the notch. The PDF is made on the Mac.
-- **Notification history.** What the phone received in the last 7 days, one click away in the notch. Verification codes are never saved, and you can turn it off in the settings.
+- **Notification history.** What the phone received in the last 7 days, in the notch's clock button. Verification codes are never saved, and you can turn it off in the settings.
 - **Keyboard shortcuts.** Open the notch (⌃⌥N), send the clipboard (⌃⌥V) or open the history (⌃⌥H) from any app. Change them, or add one to scan or to find the phone, in the menu bar → **Settings…**
 - **Battery.** The phone's battery level is shown in the notch, with a warning below 20% and a sign when you plug it in.
 - **Phone screen and camera on the Mac.** One click opens the phone's screen in a window you can use with mouse and keyboard, or its front or back camera as a webcam-style window. Works over USB or Wi-Fi, using [scrcpy](https://github.com/Genymobile/scrcpy).
@@ -36,17 +36,20 @@ Everything NotchLink does, what each feature needs and what to do when something
 
 ## What to turn on
 
-NotchLink tells you what's missing. On the Mac, the menu bar icon shows a **Needs setup on this Mac** section with a shortcut to each setting. On Android, the first-run screens walk you through it, and the app marks what is still off with **Turn On**.
+Both apps ask for what they need the first time you open them. To change it later, choose **Set Up This Mac…** in the Mac's menu bar icon. On Android, the app marks what is still off with **Turn On**.
 
 ### On the Mac
 
 | To… | Turn on | Where |
 |---|---|---|
-| Find the phone at all | Local Network | Asked on first launch. Later: System Settings → Privacy & Security → Local Network |
+| Use NotchLink at all | Local Network | macOS asks the first time. Later: System Settings → Privacy & Security → Local Network |
+| Have it ready when you log in | Open at Login | On by default. Turn it off in the setup window or the menu bar icon |
 | Control the Mac from the phone | Screen Sharing | System Settings → General → Sharing → Screen Sharing |
 | Play/pause, volume, lock from the phone | Accessibility | System Settings → Privacy & Security → Accessibility → NotchLink |
 | Wake the Mac from the phone | Wake for network access | System Settings → Battery → Options |
 | See the phone's screen and camera | scrcpy | `brew install scrcpy` |
+
+NotchLink shows the phone's notifications in the notch, not in Notification Center, so it doesn't ask for macOS's notification permission. You choose what to show on the phone.
 
 The first time you control the Mac, the phone asks for your Mac user name and password, the same ones you log in with. They are stored encrypted on the phone with the Android Keystore.
 
@@ -112,6 +115,10 @@ Hover the notch and NotchLink looks for it again. If the phone's system closed t
 ### The Mac says "Open NotchLink on your phone" but the phone is on
 
 You see this until the two are paired. Check that both are on the same Wi-Fi (or that the Mac is on the phone's hotspot or USB tethering). If they were paired before, pair them again with a new code. Some routers block multicast between devices ("AP isolation" or "client isolation"); turn it off in the router.
+
+### "Move NotchLink to Applications"
+
+You opened it from Downloads. Drag it to the Applications folder and open it from there.
 
 ### macOS never asked for Local Network access
 

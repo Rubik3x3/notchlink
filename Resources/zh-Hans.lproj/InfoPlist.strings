@@ -1,1 +1,1 @@
-"NSLocalNetworkUsageDescription" = "NotchLink 会在本地网络中查找你的手机，以便通过 LocalSend 传输文件。";
+"NSLocalNetworkUsageDescription" = "NotchLink 使用你的网络查找手机并与其连接。";

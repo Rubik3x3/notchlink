@@ -19,11 +19,13 @@ If a section no longer matches the code, fix it before going on.
 - [Change notifications, calls or codes](#change-notifications-calls-or-codes)
 - [Add a keyboard shortcut](#add-a-keyboard-shortcut)
 - [Change or translate a text](#change-or-translate-a-text)
+- [Add a Mac permission or setting](#add-a-mac-permission-or-setting)
 - [Add an Android permission](#add-an-android-permission)
 - [Change how it stays alive in the background](#change-how-it-stays-alive-in-the-background)
 - [Change the phone's screen or camera on the Mac](#change-the-phones-screen-or-camera-on-the-mac)
 - [Change how the phone controls the Mac](#change-how-the-phone-controls-the-mac)
 - [Change the icon or the brand](#change-the-icon-or-the-brand)
+- [Publish a version for the Mac](#publish-a-version-for-the-mac)
 
 ## Add a card to the notch
 
@@ -143,9 +145,28 @@ If a section no longer matches the code, fix it before going on.
 2. Change it in every language and keep the placeholders, such as `%@`, `%lld` or `%1$s`.
 3. Keep it short. Almost everything is read in the notch or in a row.
 
-**Before committing:** `plutil -lint Resources/*.lproj/*.strings` and Android lint.
+4. If it names a macOS setting, use the name macOS gives it in that language.
 
-**Risk:** LOW. A missing placeholder can crash the app.
+**Before committing:** `swift test` and Android lint. Both fail if a language lacks a text or a placeholder.
+
+**Risk:** LOW.
+
+## Add a Mac permission or setting
+
+**Files:** `SetupView.swift` (`mac`), `SystemStatus.swift` (`Setup`), `Resources/*.lproj/Localizable.strings`, the table "What to
+turn on" in [GUIDE.md](GUIDE.md).
+
+**Know first:**
+- The setup window opens by itself until it is closed once or a phone is paired (`AppDelegate`). To see it again:
+  `defaults delete ar.talarico.notchlink setupDone` and forget the trusted devices.
+- macOS doesn't tell an app whether it has Local Network access. `Discovery.swift` finds out when an announcement can't go out.
+
+**Steps:**
+1. Add how to check it to `Setup` and `SystemStatus.setup`.
+2. Add its row to `mac`, with a sentence on what it is for. If NotchLink works without it, it goes under Optional.
+3. The app has to keep working if the user says no.
+
+**Risk:** LOW.
 
 ## Add an Android permission
 
@@ -207,3 +228,15 @@ The Mac can also wake it with `adb`. Some vendors add an autostart permission of
 Android icon is separate, in `android/app/src/main/res/drawable/`.
 
 **Risk:** LOW.
+
+## Publish a version for the Mac
+
+**Files:** `build-app.sh`, `Resources/Info.plist`.
+
+**Steps:**
+1. Raise `CFBundleShortVersionString` and `CFBundleVersion` in `Info.plist`.
+2. Run `./build-app.sh release`. It builds for both processors and leaves `build/NotchLink.zip`.
+3. Download it with a browser in a new user account, so macOS treats it like any download, and go through the setup window.
+4. Upload it to the GitHub release as `NotchLink.zip`. The README links to that name.
+
+**Risk:** MEDIUM. A mistake here stops new users from installing it.

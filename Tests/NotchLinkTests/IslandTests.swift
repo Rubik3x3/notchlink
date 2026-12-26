@@ -59,7 +59,7 @@ private func notification(_ id: String, _ text: String = "") throws -> PhoneNoti
 @MainActor @Test func noticeThatRanOutUnderTheMouseClosesWhenItLeaves() {
     let model = AppModel()
     model.hovering = true
-    model.explain("Title", "Detail")
+    model.show(.notice(icon: "info", title: "Title", detail: "Detail"))
     model.timeUp()
     #expect(model.island.kind == "notice")
     model.hovering = false

@@ -36,14 +36,12 @@
 
 ## Get started
 
-1. **On the Mac,** [download NotchLink](https://github.com/Rubik3x3/notchlink/releases/latest/download/NotchLink.zip), unzip it, move it to Applications and open it. Allow **Local Network** when macOS asks.
-2. **On the phone,** [download the app](https://github.com/Rubik3x3/notchlink/releases/latest/download/NotchLink.apk) and open it.
-3. **Pair them.** On the Mac, click the NotchLink icon in the menu bar → **Pair a Phone…**. On the phone, tap **Pair** and point it at the code.
+1. **Install it on the Mac.** [Download NotchLink](https://github.com/Rubik3x3/notchlink/releases/latest/download/NotchLink.zip), open the zip, drag NotchLink to Applications and open it.
+2. **Allow it, only this once.** macOS blocks apps that Apple hasn't reviewed. Go to **System Settings → Privacy & Security** and click **Open Anyway** next to NotchLink. A window guides you from there.
+3. **Install it on the phone.** The same window shows a code to download the Android app. You can also [download it here](https://github.com/Rubik3x3/notchlink/releases/latest/download/NotchLink.apk).
+4. **Pair them.** On the phone, tap **Pair** and point it at the code in the Mac's notch.
 
-From then on they find each other whenever they're on the same network.
-
-> [!NOTE]
-> The Mac app isn't notarized by Apple, so macOS blocks it the first time. Open it once, then go to System Settings → Privacy & Security and click **Open Anyway** next to NotchLink. On Android, the phone asks for permission to install apps from your browser.
+From then on they connect by themselves whenever they're on the same network.
 
 | | You need |
 |---|---|
@@ -81,19 +79,19 @@ Send photos, files and the clipboard, scan a document or control the Mac from on
 
 ### And a Mac without a notch
 
-NotchLink draws a small one at the top of the screen. At rest it shows the phone's battery, and during a transfer, the progress. It stays out of the way of full-screen apps.
+NotchLink draws a small one at the top of the screen. At rest it shows the phone's battery, and during a transfer, the progress. It hides in full-screen apps.
 
 <p align="center">
   <img src="docs/media/no-notch.png" alt="The drawn notch showing the phone's battery, and below, a transfer at 62%" width="100%">
 </p>
 
-### There's more
+### Also
 
 | Feature | What it does |
 |---|---|
 | **Phone screen and camera** | Use the phone in a Mac window with mouse and keyboard, or open its camera |
 | **Control the Mac** | The phone becomes a trackpad, or a remote for music, volume, lock and sleep |
-| **Shared clipboard** | Text, links and images go straight to the other device, one tap away |
+| **Shared clipboard** | Send text, links and images to the other device's clipboard |
 | **Document scanner** | Photograph the pages and get a clean PDF on the Mac |
 | **Transfers that resume** | If the connection drops, the file continues where it stopped |
 | **Find the phone** | Make it ring from the notch, even on silent |
@@ -102,7 +100,7 @@ NotchLink draws a small one at the top of the screen. At rest it shows the phone
 
 Some of these need a permission or a setting. The [user guide](docs/GUIDE.md) explains every feature and [what to turn on](docs/GUIDE.md#what-to-turn-on).
 
-## Private by design
+## Privacy
 
 - **Nothing leaves your network.** The devices talk directly to each other. There are no servers, analytics or ads.
 - **Everything is encrypted,** and each device checks the other's certificate before sending anything.
@@ -146,6 +144,6 @@ Bug reports, translations and pull requests are welcome. Start with [CONTRIBUTIN
 
 ## License
 
-Copyright © 2026 Franco Salvador Talarico. NotchLink is free software under the [GNU Affero General Public License v3.0](LICENSE) or any later version: anything built from it has to stay open under the same license.
+Copyright © 2026 Franco Salvador Talarico. NotchLink is free software under the [GNU Affero General Public License v3.0](LICENSE) or any later version: if you distribute something built from it, you have to publish its source under the same license and credit NotchLink as [NOTICE](NOTICE) says.
 
 NotchLink is not affiliated with LocalSend, Google or Apple. scrcpy is a separate project under the Apache 2.0 license.

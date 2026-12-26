@@ -247,7 +247,9 @@ final class AppModel {
         }
     }
 
+    /// Starts looking for the phone and listening to it. The first time, macOS asks for the Local Network permission here.
     func start() {
+        guard identity == nil else { return }
         do {
             let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
             let identity = try Identity.loadOrCreate(in: support.appendingPathComponent("NotchLink"))
@@ -258,6 +260,7 @@ final class AppModel {
             discovery.onMessage = { [weak self] info, ip in
                 Task { @MainActor in self?.announcement(info, from: ip) }
             }
+            discovery.onAnnounced = { [weak self] allowed in Task { @MainActor in self?.localNetwork = allowed } }
             try discovery.start()
         } catch {
             show(.failure(error.localizedDescription))
@@ -286,12 +289,6 @@ final class AppModel {
         }
         shortcuts.onPress = { [weak self] in self?.perform($0) }
         shortcuts.resume()
-        // The settings only matter in the menu: check them now and each time it opens.
-        Task { await checkSetup() }
-        NotificationCenter.default.addObserver(forName: NSMenu.didBeginTrackingNotification, object: nil,
-                                               queue: .main) { [weak self] _ in
-            Task { @MainActor in await self?.checkSetup() }
-        }
     }
 
     private func startServer(_ identity: Identity) {
@@ -558,6 +555,7 @@ final class AppModel {
 
     /// Shows the QR code in the island for two minutes.
     func startPairing() {
+        start()  // the notch offers pairing before the setup window gets there
         guard let identity else { return }
         show(.pairing(PairLink(addresses: MulticastDiscovery.addresses(), fingerprint: identity.fingerprint)))
     }
@@ -697,6 +695,8 @@ final class AppModel {
     // MARK: Required macOS settings
 
     private(set) var setup = Setup()
+    /// macOS lets the app use the local network. There is no way to ask: it is known when an announcement goes out or not.
+    private(set) var localNetwork = false
 
     func checkSetup() async {
         let now = await Task.detached { SystemStatus.setup() }.value
@@ -1079,11 +1079,6 @@ final class AppModel {
     private func advance() {
         if case .notification = island { notifications.next() }
         show(.idle)
-    }
-
-    /// Informational notice in the island (instructions for a next step), with the info icon.
-    func explain(_ title: String, _ detail: String) {
-        show(.notice(icon: "info.circle.fill", title: title, detail: detail))
     }
 
     func open(_ url: URL) {

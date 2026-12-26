@@ -111,12 +111,12 @@ NotchLink uses the LocalSend protocol, so it can also exchange files with the Lo
 ### Instructions for the reviewer
 
 ```text
-NotchLink connects this phone to the user's own Mac, so most features need the free Mac app. No account or password is needed.
-
-1. On a Mac with macOS 14 or later, download https://github.com/Rubik3x3/notchlink/releases/latest/download/NotchLink.zip, unzip it and open it. If macOS blocks it: System Settings > Privacy & Security > Open Anyway. Allow Local Network.
-2. Connect the phone and the Mac to the same Wi-Fi.
-3. On the Mac, click the NotchLink icon in the menu bar > Pair a Phone. In the Android app, tap Pair and scan the code.
-4. Drag any file to the notch, at the top center of the Mac's screen, to send it to the phone.
+No account needed. The app pairs with the user's own Mac by QR code.
+1. On a Mac (macOS 14+), open https://github.com/Rubik3x3/notchlink/releases/latest/download/NotchLink.zip and move the app to Applications. If blocked: System Settings > Privacy & Security > Open Anyway. Allow Local Network.
+2. Use the same Wi-Fi on both.
+3. Mac menu bar: NotchLink icon > Pair a Phone. On Android: Pair, scan the code.
+4. Drag a file to the top center of the Mac screen.
+Demo: https://youtu.be/H5kaUjnEIHs
 ```
 
 ### Foreground service

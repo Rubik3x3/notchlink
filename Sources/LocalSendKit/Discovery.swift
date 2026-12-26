@@ -14,6 +14,10 @@ public final class MulticastDiscovery: @unchecked Sendable {
     /// Called (on a background queue) with each announcement received and the sender's IP. Includes our own.
     public var onMessage: (@Sendable (DeviceInfo, String) -> Void)?
 
+    /// Called (on a background queue) after each announcement. false: macOS blocked it, because the Local Network
+    /// permission is off or not answered yet.
+    public var onAnnounced: (@Sendable (Bool) -> Void)?
+
     private let port: UInt16
     private let queue = DispatchQueue(label: "notchlink.discovery")
     private var fd: Int32 = -1
@@ -66,6 +70,7 @@ public final class MulticastDiscovery: @unchecked Sendable {
             dest.sin_port = port.bigEndian
             dest.sin_addr.s_addr = inet_addr(Self.group)
             let destSize = socklen_t(MemoryLayout<sockaddr_in>.size)
+            var allowed = true
             for var iface in Self.interfaces() {
                 setsockopt(fd, IPPROTO_IP, IP_MULTICAST_IF, &iface, socklen_t(MemoryLayout<in_addr>.size))
                 data.withUnsafeBytes { buffer in
@@ -73,12 +78,14 @@ public final class MulticastDiscovery: @unchecked Sendable {
                         $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
                             let sent = sendto(fd, buffer.baseAddress, buffer.count, 0, $0, destSize)
                             if sent < 0 {
+                                if errno == EHOSTUNREACH { allowed = false }
                                 log.error("announcement not sent: \(String(cString: strerror(errno)), privacy: .public)")
                             }
                         }
                     }
                 }
             }
+            onAnnounced?(allowed)
         }
     }
 

@@ -3,7 +3,7 @@
 import ApplicationServices
 import Foundation
 
-/// What is enabled on the Mac. Each missing feature appears in the menu with a shortcut to its setting.
+/// What is enabled on the Mac. SetupView shows each one with a button to turn it on.
 struct Setup: Equatable {
     /// Accessibility: the phone controls music, volume and lock by simulating key presses.
     var accessibility = true
@@ -13,8 +13,6 @@ struct Setup: Equatable {
     var wakeOnLAN = true
     /// Homebrew's scrcpy: window with the phone's screen and camera.
     var scrcpy = true
-
-    var ready: Bool { accessibility && screenSharing && wakeOnLAN && scrcpy }
 }
 
 enum SystemStatus {

@@ -1,6 +1,5 @@
 // Entry point: no Dock icon, just a menu bar icon and the island in the notch.
 import AppKit
-import ServiceManagement
 import LocalSendKit
 import SwiftUI
 
@@ -50,11 +49,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var panel: IslandPanel?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        model.start()
-        // Registered as a login item on first launch; afterwards the menu toggle decides.
+        guard !isReadOnlyCopy else {
+            let alert = NSAlert()
+            alert.messageText = String(localized: "Move NotchLink to Applications")
+            alert.informativeText = String(localized: "Drag it to the Applications folder and open it from there.")
+            alert.addButton(withTitle: String(localized: "Quit NotchLink"))
+            NSApp.activate()
+            alert.runModal()
+            return NSApp.terminate(nil)
+        }
+        // Registered as a login item on first launch; afterwards the toggle in the setup window or the menu decides.
         if !UserDefaults.standard.bool(forKey: "loginItemSet") {
-            try? SMAppService.mainApp.register()
+            LoginItem.set(true)
             UserDefaults.standard.set(true, forKey: "loginItemSet")
+        }
+        if UserDefaults.standard.bool(forKey: "setupDone") || !model.trusted.isEmpty {
+            model.start()
+        } else {
+            SetupWindow.show(model, firstTime: true)
         }
         let panel = IslandPanel(model: model)
         panel.orderFrontRegardless()
@@ -65,15 +77,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
+    /// Opened from Downloads, which macOS runs from a read-only copy. It couldn't open at login from there.
+    private var isReadOnlyCopy: Bool {
+        (try? Bundle.main.bundleURL.resourceValues(forKeys: [.volumeIsReadOnlyKey]))?.volumeIsReadOnly == true
+    }
+
     /// "Open With NotchLink" from Finder, or `open -a NotchLink file`.
     func application(_ application: NSApplication, open urls: [URL]) {
         model.stage(urls)
     }
-}
-
-/// Opens a System Settings pane by its identifier (macOS 13+ style).
-private func openSettings(_ pane: String) {
-    NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:\(pane)")!)
 }
 
 private struct MenuContent: View {
@@ -102,7 +114,7 @@ private struct MenuContent: View {
     private func setAutoAccept(_ on: Bool) {
         let confirmed = !on || model.confirm(
             String(localized: "Accept everything without asking?"),
-            String(localized: "With private mode off, anyone on the network could drop files on you without notice."),
+            String(localized: "With private mode off, anyone on the network could send you files without asking."),
             action: String(localized: "Accept All"))
         if confirmed { model.autoAccept = on }
     }
@@ -124,38 +136,8 @@ private struct MenuContent: View {
                         Button("View Screen") { model.mirror(peer) }
                         Button("Front Camera") { model.mirror(peer, camera: "front") }
                         Button("Rear Camera") { model.mirror(peer, camera: "back") }
-                        Button("Scan a document") { model.scan(with: peer) }
+                        Button("Scan a Document") { model.scan(with: peer) }
                         Button("Pair over Wi-Fi…") { model.pairWireless() }
-                    }
-                }
-            }
-        }
-        if !model.setup.ready {
-            Section("Needs setup on this Mac") {
-                if !model.setup.screenSharing {
-                    Button("Screen Sharing: control the Mac from your phone…") {
-                        openSettings("com.apple.Sharing-Settings.extension")
-                    }
-                }
-                if !model.setup.accessibility {
-                    Button("Accessibility: music, volume and lock from your phone…") {
-                        RemoteControl.requestAccessibility()
-                        openSettings("com.apple.preference.security?Privacy_Accessibility")
-                    }
-                }
-                if !model.setup.wakeOnLAN {
-                    Button("Network access: wake it from your phone…") {
-                        model.explain(String(localized: "Wake from your phone"),
-                                      String(localized: "In Battery → Options, turn on \"Wake for network access\"."))
-                        openSettings("com.apple.Battery-Settings.extension")
-                    }
-                }
-                if !model.setup.scrcpy {
-                    Button("scrcpy: view your phone's screen and camera…") {
-                        NSPasteboard.general.clearContents()
-                        NSPasteboard.general.setString("brew install scrcpy", forType: .string)
-                        model.explain(String(localized: "Command copied"),
-                                      String(localized: "Paste it in Terminal: brew install scrcpy"))
                     }
                 }
             }
@@ -163,10 +145,10 @@ private struct MenuContent: View {
         Divider()
         Button("Send Files…") { model.pickFiles() }
         Section("Security") {
-            Toggle("Private mode: only my devices", isOn: Binding(
+            Toggle("Private Mode: Only My Devices", isOn: Binding(
                 get: { model.privateMode },
                 set: { setPrivateMode($0) }))
-            Toggle("Accept everything automatically", isOn: Binding(
+            Toggle("Accept Everything Automatically", isOn: Binding(
                 get: { model.autoAccept },
                 set: { setAutoAccept($0) }))
             if !model.trusted.isEmpty {
@@ -178,17 +160,12 @@ private struct MenuContent: View {
         }
         Button("Pair a Phone…") { model.startPairing() }
         Button("Find Devices") { model.reconnect() }
-        if model.history.enabled { Button("Notification history") { model.toggleHistory() } }
+        if model.history.enabled { Button("Notification History") { model.toggleHistory() } }
+        Button("Set Up This Mac…") { SetupWindow.show(model) }
         Button("Settings…") { SettingsWindow.show(model) }.keyboardShortcut(",")
         Toggle("Open at Login", isOn: Binding(
-            get: { SMAppService.mainApp.status == .enabled },
-            set: { on in
-                if on {
-                    try? SMAppService.mainApp.register()
-                } else {
-                    try? SMAppService.mainApp.unregister()
-                }
-            }))
+            get: { LoginItem.isOn },
+            set: { LoginItem.set($0) }))
         Divider()
         Button("NotchLink on GitHub") { NSWorkspace.shared.open(URL(string: "https://github.com/Rubik3x3/notchlink")!) }
         Button("Quit NotchLink") { NSApp.terminate(nil) }.keyboardShortcut("q")
