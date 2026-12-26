@@ -76,10 +76,7 @@ Phone notifications show up in the notch. Reply, dismiss or silence without touc
 Send photos, files and the clipboard, scan a document or control the Mac from one screen.
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/media/mockup-dark.png">
-    <img src="docs/media/mockup.png" alt="A message in the notch of a Mac, next to the Android app" width="100%">
-  </picture>
+  <img src="docs/media/mockup.png" alt="The Android app connected to the Mac, whose notch shows the phone's battery" width="100%">
 </p>
 
 ### And a Mac without a notch

@@ -18,6 +18,15 @@
   .mac { position: absolute; border: 18px solid #0b0b0f; border-radius: 48px; overflow: hidden; background: #0b0b0f }
   .ink .mac { border-color: #2c2c2e }
   .mac img { display: block; width: 100%; border-radius: 30px }
+  /* A Pixel: metal edge, thin black border, camera hole and the two buttons on the right. */
+  .pixel { position: absolute; width: 436px; padding: 12px; border-radius: 62px; background: #050507;
+    box-shadow: inset 0 0 0 2px #8d9094, inset 0 0 0 4px #3a3b3e, 0 10px 24px rgba(0,0,0,.35), 0 40px 90px rgba(0,0,0,.5) }
+  /* The emulator has no camera hole, so its status bar sits too high: the black on top lowers it, away from the corners. */
+  .pixel img { display: block; width: 100%; padding-top: 14px; background: #000; border-radius: 50px }
+  .pixel::before { content: ""; position: absolute; left: 50%; top: 27px; width: 20px; height: 20px; margin-left: -10px;
+    border-radius: 50%; background: radial-gradient(circle at 45% 40%, #27324a, #0c0e14 45%, #17181c 75%) }
+  .pixel::after { content: ""; position: absolute; right: -4px; top: 210px; width: 4px; height: 64px; border-radius: 0 3px 3px 0;
+    background: #6d7074; box-shadow: 0 108px 0 #6d7074, 0 160px 0 #6d7074 }
 </style>
 
 <div class="frame shot" id="1"><h1>Your Android, in your Mac’s notch</h1>
@@ -42,15 +51,10 @@
   <img src="../brand/wordmark.svg" style="position:absolute;left:262px;width:500px;top:196px">
   <p style="position:absolute;left:0;right:0;top:340px;text-align:center;font-size:36px;font-weight:500;letter-spacing:-.01em">Your Android, right in your Mac’s notch</p></div>
 
-<!-- For the README and posts. -->
+<!-- For the README and posts. Same desktop as the clips, edge to edge, so the pictures and the clips look alike. -->
 <div class="frame" id="mockup" style="width:1600px;height:900px">
-  <div class="mac" style="left:130px;top:70px;width:1180px;border-radius:36px"><img src="raw/mac-notification.png" style="border-radius:20px"></div>
-  <div style="position:absolute;left:30px;top:751px;width:1380px;height:32px;background:#d5d5da;border-radius:4px 4px 28px 28px"></div>
-  <div class="phone dark" style="left:1160px;top:230px;width:350px;border-width:10px;border-radius:42px"><img src="raw/android-transfer.png" style="border-radius:32px"></div></div>
-<div class="frame ink" id="mockup-dark" style="width:1600px;height:900px">
-  <div class="mac" style="left:130px;top:70px;width:1180px;border-radius:36px"><img src="raw/mac-notification.png" style="border-radius:20px"></div>
-  <div style="position:absolute;left:30px;top:751px;width:1380px;height:32px;background:#48484a;border-radius:4px 4px 28px 28px"></div>
-  <div class="phone dark" style="left:1160px;top:230px;width:350px;border-width:10px;border-radius:42px"><img src="raw/android-home-dark.png" style="border-radius:32px"></div></div>
+  <img src="raw/mac-drawn-idle.png" style="display:block;width:1600px">
+  <div class="pixel" style="left:582px;top:114px"><img src="raw/android-home-dark.png"></div></div>
 <div class="frame" id="no-notch" style="width:1600px;height:460px;background:#0b0b0f">
   <img src="raw/mac-drawn-idle.png" style="position:absolute;left:0;top:0;width:1600px;height:215px;object-fit:cover;object-position:top">
   <img src="raw/mac-drawn-transfer.png" style="position:absolute;left:0;top:235px;width:1600px;height:225px;object-fit:cover;object-position:top"></div>
