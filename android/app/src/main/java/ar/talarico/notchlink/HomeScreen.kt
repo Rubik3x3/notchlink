@@ -27,11 +27,13 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Bedtime
+import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.rounded.ContentPaste
 import androidx.compose.material.icons.rounded.DesktopMac
 import androidx.compose.material.icons.rounded.DocumentScanner
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Folder
+import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.PhotoLibrary
 import androidx.compose.material.icons.rounded.PlayArrow
@@ -40,6 +42,7 @@ import androidx.compose.material.icons.rounded.SkipNext
 import androidx.compose.material.icons.rounded.SkipPrevious
 import androidx.compose.material.icons.rounded.StarOutline
 import androidx.compose.material.icons.rounded.Smartphone
+import androidx.compose.material.icons.rounded.ThumbUp
 import androidx.compose.material.icons.rounded.VerifiedUser
 import androidx.compose.material.icons.rounded.VolumeDown
 import androidx.compose.material.icons.rounded.VolumeOff
@@ -61,9 +64,14 @@ import androidx.compose.ui.zIndex
 import kotlin.concurrent.thread
 import org.json.JSONObject
 
-private const val GITHUB = "https://github.com/Rubik3x3/notchlink"
+const val GITHUB = "https://github.com/Rubik3x3/notchlink"
+const val PLAY_LISTING = "https://play.google.com/store/apps/details?id=${BuildConfig.APPLICATION_ID}"
 
-private fun web(address: String) = Intent(Intent.ACTION_VIEW, Uri.parse(address))
+/** This is the Google Play version, the only one that can be rated there. */
+val FROM_PLAY = BuildConfig.BUILD_TYPE == "play"
+
+/** Opens an address in the browser, or in the app that handles it. Use it with `context.open`. */
+fun web(address: String) = Intent(Intent.ACTION_VIEW, Uri.parse(address))
 
 @Composable
 fun HomeScreen() {
@@ -214,7 +222,18 @@ fun HomeScreen() {
                     }
                 }
                 Section(stringResource(R.string.section_about), index = 7) {
+                    ListRow(
+                        "NotchLink ${BuildConfig.VERSION_NAME}",
+                        Icons.Rounded.Info,
+                        subtitle = stringResource(R.string.about_license),
+                    ) { context.open(web("$GITHUB/blob/main/LICENSE")) }
+                    if (FROM_PLAY) {
+                        ListRow(stringResource(R.string.row_rate), Icons.Rounded.ThumbUp) { context.open(web(PLAY_LISTING)) }
+                    }
                     ListRow(stringResource(R.string.row_github), Icons.Rounded.StarOutline) { context.open(web(GITHUB)) }
+                    ListRow(stringResource(R.string.row_contribute), Icons.Rounded.Code) {
+                        context.open(web("$GITHUB/blob/main/CONTRIBUTING.md"))
+                    }
                     ListRow(stringResource(R.string.row_privacy_policy), Icons.Rounded.Policy, divider = false) {
                         context.open(web("https://ux.ar/apps/privacy/notchlink/"))
                     }
@@ -223,6 +242,8 @@ fun HomeScreen() {
             }
         }
 
+        // Under the others: it waits for whatever the user is doing.
+        StarAlert()
         ShareSheet(staged, sheet) { sheet = false }
         IncomingAlert(NotchLink.incoming)
         // Remember the last question so its text doesn't vanish during the exit animation.

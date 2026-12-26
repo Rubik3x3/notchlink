@@ -212,4 +212,9 @@
     <string name="section_about">À propos</string>
     <string name="row_github">Mettre une étoile sur GitHub</string>
     <string name="row_privacy_policy">Politique de confidentialité</string>
+    <string name="about_license">Par Franco Salvador Talarico. Logiciel libre sous licence AGPL-3.0, sans garantie.</string>
+    <string name="row_contribute">Contribuer</string>
+    <string name="row_rate">Noter sur Google Play</string>
+    <string name="star_title">Donnez une étoile à NotchLink</string>
+    <string name="star_text">L’application est gratuite et sans publicité. Une étoile aide d’autres personnes à la trouver.</string>
 </resources>

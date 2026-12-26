@@ -204,4 +204,9 @@
     <string name="section_about">关于</string>
     <string name="row_github">在 GitHub 上加星</string>
     <string name="row_privacy_policy">隐私政策</string>
+    <string name="about_license">作者：Franco Salvador Talarico。基于 AGPL-3.0 许可证的自由软件，不提供任何担保。</string>
+    <string name="row_contribute">参与贡献</string>
+    <string name="row_rate">在 Google Play 上评分</string>
+    <string name="star_title">给 NotchLink 加颗星</string>
+    <string name="star_text">免费且没有广告。加星能帮助更多人发现它。</string>
 </resources>

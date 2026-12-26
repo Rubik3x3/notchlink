@@ -205,3 +205,9 @@
 "On the phone, choose what shows up on this Mac: notifications, calls and new photos." = "この Mac に表示する内容（通知、着信、新しい写真）をスマホで選んでください。";
 "Move NotchLink to Applications" = "NotchLink を「アプリケーション」に移動してください";
 "Drag it to the Applications folder and open it from there." = "「アプリケーション」フォルダにドラッグして、そこから開いてください。";
+"About NotchLink" = "NotchLink について";
+"Star on GitHub" = "GitHub でスターを付ける";
+"Contribute" = "開発に参加";
+"License" = "ライセンス";
+"Privacy Policy" = "プライバシーポリシー";
+"Free software under the AGPL-3.0, without warranty." = "AGPL-3.0 ライセンスの自由ソフトウェアです。無保証で提供されます。";

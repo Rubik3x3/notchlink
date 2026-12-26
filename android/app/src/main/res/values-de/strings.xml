@@ -208,4 +208,9 @@
     <string name="section_about">Über</string>
     <string name="row_github">Stern auf GitHub geben</string>
     <string name="row_privacy_policy">Datenschutzerklärung</string>
+    <string name="about_license">Von Franco Salvador Talarico. Freie Software unter der AGPL-3.0, ohne Gewährleistung.</string>
+    <string name="row_contribute">Mitwirken</string>
+    <string name="row_rate">Bei Google Play bewerten</string>
+    <string name="star_title">Gib NotchLink einen Stern</string>
+    <string name="star_text">Die App ist kostenlos und ohne Werbung. Ein Stern hilft anderen, sie zu finden.</string>
 </resources>

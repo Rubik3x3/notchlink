@@ -79,6 +79,9 @@ object NotchLink {
         private set
     var alias by mutableStateOf("")
         private set
+    /** Enough transfers went well to ask for a star, and it wasn't asked yet. Shown by StarAlert, only once ever. */
+    var starDue by mutableStateOf(false)
+        private set
     /** The user tapped "Turn off" in the notification: nothing restarts the service until the app opens or a reboot. */
     var turnedOff: Boolean
         get() = prefs.getBoolean("turnedOff", false)
@@ -107,6 +110,7 @@ object NotchLink {
         autoAccept = prefs.getBoolean("autoAccept", false)
         privateMode = prefs.getBoolean("privateMode", true)
         sharePhotos = prefs.getBoolean("sharePhotos", false)
+        updateStarDue()
         trusted = prefs.getStringSet("trusted", emptySet())!!.toSet()
         // The name the user gave the phone (Settings → About phone), not an invented one.
         val deviceName = Settings.Global.getString(app.contentResolver, Settings.Global.DEVICE_NAME)
@@ -222,6 +226,7 @@ object NotchLink {
                     progress = if (result.isSuccess) 1f else transfer?.progress ?: 0f,
                     message = result.exceptionOrNull()?.let { it.message ?: str(R.string.send_failed) },
                 )
+                if (result.isSuccess) countTransfer()
                 clearTransferLater()
                 onEnd()
             }
@@ -248,6 +253,22 @@ object NotchLink {
     private fun clearTransferLater() {
         val shown = transfer
         main.postDelayed({ if (transfer === shown) transfer = null }, 4000)
+    }
+
+    /** Counts a transfer that went well. The number never leaves the phone. */
+    private fun countTransfer() {
+        prefs.edit().putInt("transfersDone", prefs.getInt("transfersDone", 0) + 1).apply()
+        updateStarDue()
+    }
+
+    private fun updateStarDue() {
+        starDue = prefs.getInt("transfersDone", 0) >= 10 && !prefs.getBoolean("starAsked", false)
+    }
+
+    /** The user answered StarAlert, whatever the answer: it doesn't come back. */
+    fun starAnswered() {
+        prefs.edit().putBoolean("starAsked", true).apply()
+        updateStarDue()
     }
 
     // MARK: Receiving (called by NotchLinkService from network threads)
@@ -297,6 +318,7 @@ object NotchLink {
             progress = if (complete) 1f else transfer?.progress ?: 0f,
             message = if (complete) null else str(R.string.transfer_cancelled),
         )
+        if (complete && saved.isNotEmpty()) countTransfer()
         clearTransferLater()
     }
 

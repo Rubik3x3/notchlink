@@ -121,6 +121,46 @@ fun ConsentAlert() {
     }
 }
 
+/**
+ * Asks for a star, once, after several transfers that went well (`NotchLink.starDue`). Any answer closes it for good.
+ * The Google Play version offers to rate it there first.
+ */
+@Composable
+fun StarAlert() {
+    val c = LocalColors.current
+    val context = LocalContext.current
+    // Waits for the transfer on screen to finish. Copies from the store can be rated; the others, only starred.
+    val visible = NotchLink.starDue && NotchLink.transfer == null
+    BackHandler(visible) { NotchLink.starAnswered() }
+    AlertCard(visible) {
+        Text(
+            stringResource(R.string.star_title),
+            style = Type.headline,
+            color = c.label,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 20.dp),
+        )
+        Text(
+            stringResource(R.string.star_text),
+            style = Type.footnote,
+            color = c.label,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 6.dp, bottom = 20.dp),
+        )
+        if (FROM_PLAY) {
+            AlertButton(stringResource(R.string.row_rate), c.label, bold = true) {
+                NotchLink.starAnswered()
+                context.open(web(PLAY_LISTING))
+            }
+        }
+        AlertButton(stringResource(R.string.row_github), c.label, bold = !FROM_PLAY) {
+            NotchLink.starAnswered()
+            context.open(web(GITHUB))
+        }
+        AlertButton(stringResource(R.string.consent_decline), c.label) { NotchLink.starAnswered() }
+    }
+}
+
 /** Incoming request as an alert: who, what and stacked buttons. */
 @Composable
 fun IncomingAlert(request: Incoming?) {

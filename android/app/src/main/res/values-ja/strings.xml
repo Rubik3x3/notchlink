@@ -191,4 +191,9 @@
     <string name="section_about">情報</string>
     <string name="row_github">GitHub でスターを付ける</string>
     <string name="row_privacy_policy">プライバシーポリシー</string>
+    <string name="about_license">作者: Franco Salvador Talarico。AGPL-3.0 ライセンスの自由ソフトウェアです。無保証で提供されます。</string>
+    <string name="row_contribute">開発に参加</string>
+    <string name="row_rate">Google Play で評価</string>
+    <string name="star_title">NotchLink にスターをお願いします</string>
+    <string name="star_text">無料で広告もありません。スターが付くと、ほかの人が見つけやすくなります。</string>
 </resources>

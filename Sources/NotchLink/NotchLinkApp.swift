@@ -88,6 +88,35 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 }
 
+private let github = "https://github.com/Rubik3x3/notchlink"
+
+/// Opens the standard About window. The icon, the version and the author come from Info.plist; this adds the license and the
+/// links.
+@MainActor
+private func showAbout() {
+    let centered = NSMutableParagraphStyle()
+    centered.alignment = .center
+    centered.paragraphSpacing = 6
+    let style: [NSAttributedString.Key: Any] = [
+        .font: NSFont.systemFont(ofSize: NSFont.smallSystemFontSize),
+        .foregroundColor: NSColor.labelColor,
+        .paragraphStyle: centered,
+    ]
+    let license = String(localized: "Free software under the AGPL-3.0, without warranty.")
+    let credits = NSMutableAttributedString(string: license, attributes: style)
+    for (title, address) in [
+        (String(localized: "Star on GitHub"), github),
+        (String(localized: "Contribute"), "\(github)/blob/main/CONTRIBUTING.md"),
+        (String(localized: "License"), "\(github)/blob/main/LICENSE"),
+        (String(localized: "Privacy Policy"), "https://ux.ar/apps/privacy/notchlink/"),
+    ] {
+        credits.append(NSAttributedString(string: "\n", attributes: style))
+        credits.append(NSAttributedString(string: title, attributes: style.merging([.link: address]) { $1 }))
+    }
+    NSApp.activate()
+    NSApp.orderFrontStandardAboutPanel(options: [.credits: credits])
+}
+
 private struct MenuContent: View {
     @Bindable var model: AppModel
 
@@ -167,7 +196,8 @@ private struct MenuContent: View {
             get: { LoginItem.isOn },
             set: { LoginItem.set($0) }))
         Divider()
-        Button("NotchLink on GitHub") { NSWorkspace.shared.open(URL(string: "https://github.com/Rubik3x3/notchlink")!) }
+        Button("About NotchLink") { showAbout() }
+        Button("NotchLink on GitHub") { NSWorkspace.shared.open(URL(string: github)!) }
         Button("Quit NotchLink") { NSApp.terminate(nil) }.keyboardShortcut("q")
     }
 }
