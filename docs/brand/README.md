@@ -24,8 +24,9 @@ The wordmark is set in [Inter Display](https://rsms.me/inter/) Bold with −2% t
 
 | File | Use |
 |---|---|
-| `icon.svg`, `icon-dark.svg` | App icon (store listings, avatars, docs) |
+| `icon.svg`, `icon-dark.svg` | App icon (avatars, docs) |
 | `icon-macos.svg` | Full-bleed version for `AppIcon.icns`: macOS 26+ applies its own mask, and icons that draw their own shape get a grey plate |
+| `icon-play.svg` | Google Play listing: a full square, because Play rounds the corners itself. The curves of the notch follow that rounding |
 | `mark.svg`, `mark-white.svg` | The mark on its own, on light or dark backgrounds |
 | `mark-mono-black.svg`, `mark-mono-white.svg` | One color, for print, engraving or watermarks |
 | `wordmark.svg`, `wordmark-white.svg` | The name on its own |

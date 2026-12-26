@@ -1,6 +1,6 @@
 #!/bin/sh
 # Makes the store pictures (docs/store/*.png) and the README mockups (docs/media) from frames.html and raw/.
-# Needs Google Chrome, ImageMagick (brew install imagemagick) and internet for the Inter font.
+# Needs Google Chrome, ImageMagick and librsvg (brew install imagemagick librsvg) and internet for the Inter font.
 # To redo raw/: ./screenshots.sh for Android and ../media/recorder/record.sh stills for the Mac.
 set -e
 cd "$(dirname "$0")"
@@ -17,5 +17,5 @@ frame feature 1024 500 feature-graphic.png
 frame mockup 1600 900 ../media/mockup.png
 frame mockup-dark 1600 900 ../media/mockup-dark.png
 frame no-notch 1600 460 ../media/no-notch.png
-magick ../brand/png/icon.png -resize 512x512 png32:icon-512.png
+rsvg-convert ../brand/icon-play.svg | magick - png32:icon-512.png
 magick identify -format '%f %wx%h %[channels]\n' ./*.png ../media/*.png
