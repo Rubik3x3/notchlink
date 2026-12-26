@@ -6,7 +6,7 @@
     <!-- Quick settings tiles and notification listener label (manifest) -->
     <string name="tile_clipboard">Zwischenablage senden</string>
     <string name="control_mac">Mac steuern</string>
-    <string name="notification_listener_label">NotchLink: Benachrichtigungen vom Mac</string>
+    <string name="notification_listener_label">NotchLink: Benachrichtigungen auf dem Mac</string>
     <string name="tile_open_first">Öffne NotchLink einmal, während der Mac in der Nähe ist</string>
 
     <!-- Shared -->
@@ -75,7 +75,7 @@
     <string name="looking_title">Suche deinen Mac…</string>
     <string name="looking_hint">Öffne NotchLink auf deinem Mac. Gleiches WLAN, Hotspot oder USB-Tethering.</string>
     <string name="pair_title">Mac koppeln</string>
-    <string name="pair_hint">Klicke auf deinem Mac auf das NotchLink-Symbol in der Menüleiste, wähle „Telefon koppeln…“ und scanne den Code.</string>
+    <string name="pair_hint">Klicke auf deinem Mac auf das NotchLink-Symbol in der Menüleiste, wähle „Smartphone koppeln…“ und scanne den Code.</string>
     <string name="pair_button">Koppeln</string>
     <string name="pairing_title">Wird gekoppelt…</string>
 
@@ -83,7 +83,7 @@
     <string name="mac_offline_banner">%1$s ist nicht im Netzwerk</string>
     <string name="mac_offline_footer">Nicht im Netzwerk: \"Steuern\" versucht, ihn aufzuwecken.</string>
     <string name="row_control">Steuern</string>
-    <string name="row_mac_notifications">Mitteilungen und Anrufe</string>
+    <string name="row_mac_notifications">Benachrichtigungen und Anrufe</string>
     <string name="remote_previous">Zurück</string>
     <string name="remote_playpause">Wiedergabe oder Pause</string>
     <string name="remote_next">Weiter</string>
@@ -110,7 +110,7 @@
 
     <!-- Security -->
     <string name="section_security">Sicherheit</string>
-    <string name="footer_private_on">Nur deine vertrauten Geräte können dich sehen und dir etwas senden, und dein Name und Akkustand sind im Netzwerk nicht sichtbar. Schalte den Modus kurz aus, um ein neues Gerät hinzuzufügen.</string>
+    <string name="footer_private_on">Nur vertraute Geräte können dieses Smartphone sehen und ihm etwas senden. Um eines mit LocalSend hinzuzufügen, schalte den Modus kurz aus.</string>
     <string name="footer_private_off">Jeder in diesem Netzwerk kann deinen Namen sehen und dir Dateien anbieten.</string>
     <string name="row_private_mode">Privater Modus</string>
     <string name="row_auto_accept">Alles ohne Nachfrage annehmen</string>
@@ -119,7 +119,7 @@
     <string name="confirm_private_off_message">Jeder in diesem Netzwerk kann deinen Namen sehen und dir Dateien anbieten. Schalte den Modus wieder ein, wenn du das neue Gerät hinzugefügt hast.</string>
     <string name="confirm_private_off_action">Ausschalten</string>
     <string name="confirm_auto_accept_title">Alles ohne Nachfrage annehmen?</string>
-    <string name="confirm_auto_accept_message">Ohne privaten Modus könnte jeder im Netzwerk ungefragt Dateien auf dein Smartphone legen.</string>
+    <string name="confirm_auto_accept_message">Ohne privaten Modus könnte jeder im Netzwerk ungefragt Dateien an dein Smartphone senden.</string>
     <string name="confirm_auto_accept_action">Alle annehmen</string>
     <string name="confirm_forget_title">Vertraute Geräte vergessen?</string>
     <plurals name="confirm_forget_message">
@@ -166,7 +166,7 @@
 
     <!-- Pairing, connection and first-run screens -->
     <string name="pair_scan_title">Richte die Kamera auf den Code am Mac</string>
-    <string name="pair_scan_hint">Menüleistensymbol → Telefon koppeln…</string>
+    <string name="pair_scan_hint">Menüleistensymbol → Smartphone koppeln…</string>
     <string name="pair_camera_title">NotchLink benötigt die Kamera</string>
     <string name="pair_camera_hint">Sie wird nur verwendet, um den Code am Mac zu lesen.</string>
     <string name="pair_camera_button">Einstellungen öffnen</string>
@@ -183,12 +183,12 @@
     <string name="row_photos">Neue Fotos und Screenshots</string>
     <string name="setup_photos">Jedes erscheint am Mac und lässt sich in jede App ziehen.</string>
     <string name="photos_need_all">Erlaube in den Einstellungen den Zugriff auf alle Fotos</string>
-    <string name="welcome_title">Dein Telefon in der Notch deines Mac</string>
-    <string name="welcome_text">Öffne NotchLink auf deinem Mac, wähle im Menüleistensymbol „Telefon koppeln…“ und scanne den Code.</string>
+    <string name="welcome_title">Dein Smartphone in der Notch deines Mac</string>
+    <string name="welcome_text">Öffne NotchLink auf deinem Mac, wähle im Menüleistensymbol „Smartphone koppeln…“ und scanne den Code.</string>
     <string name="welcome_content_title">Was am Mac erscheint</string>
     <string name="welcome_content_text">Alles geht über dein eigenes Netzwerk direkt an den Mac, ohne Server.</string>
     <string name="welcome_background_title">Verbunden bleiben</string>
-    <string name="welcome_background_text">Damit dein Mac dieses Telefon auch bei geschlossener App findet.</string>
+    <string name="welcome_background_text">Damit dein Mac dieses Smartphone auch bei geschlossener App findet.</string>
     <string name="welcome_next">Weiter</string>
     <string name="welcome_skip">Nicht jetzt</string>
     <string name="welcome_done">Fertig</string>
@@ -201,8 +201,8 @@
     <string name="scan_remove_page">Seite entfernen</string>
 
     <!-- Before asking for notification access, and the About section -->
-    <string name="consent_title">Mitteilungen auf dem Mac anzeigen?</string>
-    <string name="consent_text">NotchLink liest die Benachrichtigungen dieses Telefons: App, Titel, Text (auch Nachrichten und Bestätigungscodes) und wer anruft. So erscheinen sie auf deinem Mac, wo du sie beantworten oder verwerfen kannst.\n\nSie werden verschlüsselt über dein lokales Netzwerk übertragen, nur an die Macs, die du gekoppelt hast. Der Mac bewahrt sie bis zu 7 Tage auf, außer Bestätigungscodes, und das lässt sich ausschalten. Niemand sonst erhält sie, auch wir nicht.</string>
+    <string name="consent_title">Benachrichtigungen auf dem Mac anzeigen?</string>
+    <string name="consent_text">NotchLink liest die Benachrichtigungen dieses Smartphones: App, Titel, Text (auch Nachrichten und Bestätigungscodes) und wer anruft. So erscheinen sie auf deinem Mac, wo du sie beantworten oder verwerfen kannst.\n\nSie werden verschlüsselt über dein lokales Netzwerk übertragen, nur an die Macs, die du gekoppelt hast. Der Mac bewahrt sie bis zu 7 Tage auf, außer Bestätigungscodes, und das lässt sich ausschalten. Niemand sonst erhält sie, auch wir nicht.</string>
     <string name="consent_agree">Zustimmen</string>
     <string name="consent_decline">Nicht jetzt</string>
     <string name="section_about">Über</string>

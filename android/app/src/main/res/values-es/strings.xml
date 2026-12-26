@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Todo el texto visible de la app. El código lo lee con stringResource() (Compose) o Context.getString(). -->
+<!-- All user-facing text of the app. Code reads it with stringResource() (Compose) or Context.getString(). -->
 <resources>
     <string name="app_name" translatable="false">NotchLink</string>
 
-    <!-- Mosaicos de ajustes rápidos y etiqueta del listener de notificaciones (manifest) -->
+    <!-- Quick settings tiles and notification listener label (manifest) -->
     <string name="tile_clipboard">Enviar portapapeles</string>
     <string name="control_mac">Controlar Mac</string>
-    <string name="notification_listener_label">NotchLink: notificaciones de tu Mac</string>
+    <string name="notification_listener_label">NotchLink: notificaciones en tu Mac</string>
     <string name="tile_open_first">Abre NotchLink una vez con tu Mac cerca</string>
 
-    <!-- Compartido -->
+    <!-- Shared -->
     <string name="cancel">Cancelar</string>
     <string name="close">Cerrar</string>
     <string name="clipboard_empty">El portapapeles está vacío</string>
@@ -27,7 +27,7 @@
         <item quantity="other">%d fotos</item>
     </plurals>
 
-    <!-- Transferencias -->
+    <!-- Transfers -->
     <string name="transfer_from">De %1$s</string>
     <string name="transfer_waiting">Esperando a que %1$s acepte…</string>
     <string name="transfer_sent">Enviado</string>
@@ -38,7 +38,7 @@
     <string name="device_waiting">Esperando…</string>
     <string name="device_sending">Enviando…</string>
 
-    <!-- Errores de envío (se muestran al usuario) -->
+    <!-- Send errors (shown to the user) -->
     <string name="error_pin_required">%1$s pide un PIN</string>
     <string name="error_declined">%1$s rechazó</string>
     <string name="error_busy">%1$s está ocupado</string>
@@ -47,7 +47,7 @@
     <string name="error_connection_lost">Se perdió la conexión con %1$s</string>
     <string name="error_server_port">No se pueden recibir archivos. Cierra la app LocalSend.</string>
 
-    <!-- Notificaciones del servicio -->
+    <!-- Service notifications -->
     <string name="channel_visible">Visible para tus dispositivos</string>
     <string name="channel_requests">Solicitudes entrantes</string>
     <string name="channel_transfers">Transferencias</string>
@@ -63,7 +63,7 @@
     <string name="action_accept">Aceptar</string>
     <string name="action_stop_ringing">Detener</string>
 
-    <!-- Pantalla principal -->
+    <!-- Main screen -->
     <string name="section_nearby">Cerca de ti</string>
     <string name="footer_tap_device">Toca un dispositivo para enviarle archivos directamente.</string>
     <string name="row_photos_videos">Fotos y videos</string>
@@ -73,13 +73,13 @@
     <string name="row_open_downloads">Abrir Descargas</string>
     <string name="banner_no_app">Ninguna app puede abrir esto</string>
     <string name="looking_title">Buscando tu Mac…</string>
-    <string name="looking_hint">Abre NotchLink en tu Mac. Misma Wi-Fi, punto de acceso o USB tethering.</string>
+    <string name="looking_hint">Abre NotchLink en tu Mac. Misma Wi-Fi, punto de acceso o internet compartida por USB.</string>
     <string name="pair_title">Vincula tu Mac</string>
     <string name="pair_hint">En tu Mac, abre el icono de NotchLink en la barra de menús, elige “Vincular un celular…” y escanea el código.</string>
     <string name="pair_button">Vincular</string>
     <string name="pairing_title">Vinculando…</string>
 
-    <!-- Sección de Mac -->
+    <!-- Mac section -->
     <string name="mac_offline_banner">%1$s no está en la red</string>
     <string name="mac_offline_footer">No está en la red: \"Controlar\" intentará despertarla.</string>
     <string name="row_control">Controlar</string>
@@ -93,7 +93,7 @@
     <string name="remote_lock">Bloquear la Mac</string>
     <string name="remote_sleep">Suspender la Mac</string>
 
-    <!-- Ajustes -->
+    <!-- Settings -->
     <string name="section_settings">Ajustes</string>
     <string name="row_name">Nombre</string>
     <string name="row_transfer_alerts">Notificaciones de transferencias</string>
@@ -108,18 +108,18 @@
     <string name="setup_screen_wifi">Para ver la pantalla de tu celular por Wi-Fi, conéctalo a tu Mac por USB una vez y ejecuta el comando que se copia al tocar.</string>
     <string name="banner_command_copied">Comando copiado: pégalo en Terminal de tu Mac</string>
 
-    <!-- Seguridad -->
+    <!-- Security -->
     <string name="section_security">Seguridad</string>
-    <string name="footer_private_on">Solo tus dispositivos de confianza pueden verte y enviarte cosas, y tu nombre y batería no se ven en la red. Desactívalo un momento para agregar un dispositivo nuevo.</string>
-    <string name="footer_private_off">Cualquiera en esta red puede ver tu nombre y pedirte que le envíes archivos.</string>
+    <string name="footer_private_on">Solo los dispositivos en los que confías pueden ver este celular y enviarle cosas. Para agregar uno que use LocalSend, desactívalo un momento.</string>
+    <string name="footer_private_off">Cualquiera en esta red puede ver tu nombre y pedir permiso para enviarte archivos.</string>
     <string name="row_private_mode">Modo privado</string>
     <string name="row_auto_accept">Aceptar todo sin preguntar</string>
     <string name="row_forget_trusted">Olvidar dispositivos de confianza</string>
     <string name="confirm_private_off_title">¿Desactivar el modo privado?</string>
-    <string name="confirm_private_off_message">Cualquiera en esta red podrá ver tu nombre y pedirte que le envíes archivos. Vuelve a activarlo cuando termines de agregar el dispositivo nuevo.</string>
+    <string name="confirm_private_off_message">Cualquiera en esta red podrá ver tu nombre y pedir permiso para enviarte archivos. Vuelve a activarlo cuando termines de agregar el dispositivo nuevo.</string>
     <string name="confirm_private_off_action">Desactivar</string>
     <string name="confirm_auto_accept_title">¿Aceptar todo sin preguntar?</string>
-    <string name="confirm_auto_accept_message">Con el modo privado desactivado, cualquiera en la red podría enviarte archivos a tu celular sin preguntar.</string>
+    <string name="confirm_auto_accept_message">Con el modo privado desactivado, cualquiera en la red podría enviar archivos a tu celular sin preguntar.</string>
     <string name="confirm_auto_accept_action">Aceptar todo</string>
     <string name="confirm_forget_title">¿Olvidar dispositivos de confianza?</string>
     <plurals name="confirm_forget_message">
@@ -132,18 +132,18 @@
     </plurals>
     <string name="confirm_forget_action">Olvidar</string>
 
-    <!-- Hoja de compartir y alerta de solicitud entrante -->
+    <!-- Share sheet and incoming request alert -->
     <string name="share_text_subtitle">Texto · copiado en tu Mac</string>
     <string name="alert_wants_to_share">quiere compartir %1$s (%2$s)</string>
     <string name="alert_accept">Aceptar</string>
     <string name="alert_accept_always">Aceptar siempre desde este dispositivo</string>
     <string name="alert_decline">Rechazar</string>
 
-    <!-- Mosaico de portapapeles -->
+    <!-- Clipboard tile -->
     <string name="clipboard_mac_not_found">No se encontró tu Mac en la red</string>
     <string name="clipboard_copied_on">Copiado en %1$s</string>
 
-    <!-- Pantalla de la Mac -->
+    <!-- Mac screen -->
     <string name="mac_waking">Despertando tu Mac…</string>
     <string name="mac_no_response">Sin respuesta. Asegúrate de que esté encendida y de que Compartir pantalla esté activado en Ajustes del Sistema → General → Compartir.</string>
     <string name="mac_connect_failed">No se pudo conectar</string>
@@ -202,7 +202,7 @@
 
     <!-- Before asking for notification access, and the About section -->
     <string name="consent_title">¿Mostrar las notificaciones en tu Mac?</string>
-    <string name="consent_text">NotchLink va a leer las notificaciones de este celular: la app, el título, el texto (incluidos los mensajes y los códigos de verificación) y quién llama. Las usa para mostrarlas en tu Mac, donde puedes responderlas o descartarlas.\n\nViajan cifradas por tu red local y solo a las Mac que emparejaste. La Mac las guarda hasta 7 días, salvo los códigos de verificación, y puedes desactivarlo. Nadie más las recibe, tampoco nosotros.</string>
+    <string name="consent_text">NotchLink va a leer las notificaciones de este celular: la app, el título, el texto (incluidos los mensajes y los códigos de verificación) y quién llama. Las usa para mostrarlas en tu Mac, donde puedes responderlas o descartarlas.\n\nViajan cifradas por tu red local y solo a las Mac que vinculaste. La Mac las guarda hasta 7 días, salvo los códigos de verificación, y puedes desactivarlo. Nadie más las recibe, tampoco nosotros.</string>
     <string name="consent_agree">Aceptar</string>
     <string name="consent_decline">Ahora no</string>
     <string name="section_about">Acerca de</string>

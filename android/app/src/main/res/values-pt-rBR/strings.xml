@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Tradução para português do Brasil. Mesmos nomes de values/strings.xml. -->
+<!-- All user-facing text of the app. Code reads it with stringResource() (Compose) or Context.getString(). -->
 <resources>
     <!-- Quick settings tiles and notification listener label (manifest) -->
     <string name="tile_clipboard">Enviar área de transferência</string>
     <string name="control_mac">Controlar Mac</string>
-    <string name="notification_listener_label">NotchLink: notificações do seu Mac</string>
+    <string name="notification_listener_label">NotchLink: notificações no seu Mac</string>
     <string name="tile_open_first">Abra o NotchLink uma vez com seu Mac por perto</string>
 
     <!-- Shared -->
@@ -108,7 +108,7 @@
 
     <!-- Security -->
     <string name="section_security">Segurança</string>
-    <string name="footer_private_on">Só os seus dispositivos confiáveis podem ver você e enviar coisas para você, e seu nome e bateria não ficam visíveis na rede. Desative por um momento para adicionar um novo dispositivo.</string>
+    <string name="footer_private_on">Só os dispositivos em que você confia podem ver este celular e enviar coisas para ele. Para adicionar um que use o LocalSend, desative por um momento.</string>
     <string name="footer_private_off">Qualquer pessoa nesta rede pode ver seu nome e pedir para enviar arquivos.</string>
     <string name="row_private_mode">Modo privado</string>
     <string name="row_auto_accept">Aceitar tudo sem perguntar</string>
@@ -143,9 +143,9 @@
 
     <!-- Mac screen -->
     <string name="mac_waking">Acordando seu Mac…</string>
-    <string name="mac_no_response">Sem resposta. Verifique se ele está ligado e se o Compartilhamento de Tela está ativado em Ajustes do Sistema → Geral → Compartilhamento.</string>
+    <string name="mac_no_response">Sem resposta. Verifique se ele está ligado e se Compartilhar Tela está ativado em Ajustes do Sistema → Geral → Compartilhamento.</string>
     <string name="mac_connect_failed">Não foi possível conectar</string>
-    <string name="vnc_screen_sharing_off">Ative o Compartilhamento de Tela no seu Mac ou informe seu nome de usuário</string>
+    <string name="vnc_screen_sharing_off">Ative Compartilhar Tela no seu Mac ou informe seu nome de usuário</string>
     <string name="vnc_bad_credentials">Usuário ou senha incorretos</string>
     <string name="mac_help">Um dedo move o cursor · toque = clique · toque duplo e arraste = arrastar\nDois dedos: rolar · toque com dois dedos = clique direito · pinça = zoom\nTrês dedos: ← → trocar de mesa · ↑ Mission Control</string>
     <string name="shortcut_spotlight">Spotlight</string>
@@ -200,7 +200,7 @@
 
     <!-- Before asking for notification access, and the About section -->
     <string name="consent_title">Mostrar as notificações no seu Mac?</string>
-    <string name="consent_text">O NotchLink vai ler as notificações deste celular: o app, o título, o texto (incluindo mensagens e códigos de verificação) e quem está ligando. Elas aparecem no seu Mac, onde você pode responder ou dispensar.\n\nElas vão criptografadas pela sua rede local, só para os Macs que você emparelhou. O Mac as guarda por até 7 dias, exceto os códigos de verificação, e você pode desativar isso. Ninguém mais as recebe, nem nós.</string>
+    <string name="consent_text">O NotchLink vai ler as notificações deste celular: o app, o título, o texto (incluindo mensagens e códigos de verificação) e quem está ligando. Elas aparecem no seu Mac, onde você pode responder ou dispensar.\n\nElas vão criptografadas pela sua rede local, só para os Macs que você pareou. O Mac as guarda por até 7 dias, exceto os códigos de verificação, e você pode desativar isso. Ninguém mais as recebe, nem nós.</string>
     <string name="consent_agree">Concordar</string>
     <string name="consent_decline">Agora não</string>
     <string name="section_about">Sobre</string>

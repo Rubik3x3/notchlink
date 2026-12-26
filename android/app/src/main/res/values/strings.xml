@@ -34,7 +34,7 @@
     <string name="transfer_saved">Saved to Downloads</string>
     <string name="transfer_cancelled">Transfer cancelled</string>
     <string name="transfer_speed">%1$s/s</string>
-    <string name="send_failed">Couldn\'t send</string>
+    <string name="send_failed">Couldn’t send</string>
     <string name="device_waiting">Waiting…</string>
     <string name="device_sending">Sending…</string>
 
@@ -45,7 +45,7 @@
     <string name="error_peer">%1$s responded with error %2$d</string>
     <string name="error_cancelled">Cancelled</string>
     <string name="error_connection_lost">Lost connection to %1$s</string>
-    <string name="error_server_port">Can\'t receive files. Close the LocalSend app.</string>
+    <string name="error_server_port">Can’t receive files. Close the LocalSend app.</string>
 
     <!-- Service notifications -->
     <string name="channel_visible">Visible to your devices</string>
@@ -80,8 +80,8 @@
     <string name="pairing_title">Pairing…</string>
 
     <!-- Mac section -->
-    <string name="mac_offline_banner">%1$s isn\'t on the network</string>
-    <string name="mac_offline_footer">Not on the network: \"Control\" will try to wake it.</string>
+    <string name="mac_offline_banner">%1$s isn’t on the network</string>
+    <string name="mac_offline_footer">Not on the network: “Control” will try to wake it.</string>
     <string name="row_control">Control</string>
     <string name="row_mac_notifications">Notifications and calls</string>
     <string name="remote_previous">Previous</string>
@@ -102,33 +102,33 @@
     <string name="row_screen_wifi">Screen over Wi-Fi</string>
     <string name="setup_on">On</string>
     <string name="setup_turn_on">Turn On</string>
-    <string name="setup_notifications">Without notifications you won\'t see requests that arrive while the app is closed.</string>
-    <string name="setup_battery">To receive while the app is closed, set Battery to \"Unrestricted\" and, on Xiaomi, allow autostart.</string>
+    <string name="setup_notifications">Without notifications you won’t see requests that arrive while the app is closed.</string>
+    <string name="setup_battery">To receive while the app is closed, set Battery to “Unrestricted” and, on Xiaomi, allow autostart.</string>
     <string name="setup_autostart">Your phone closes NotchLink to free up memory. With Autostart on, it comes back by itself.</string>
-    <string name="setup_screen_wifi">To view your phone\'s screen over Wi-Fi, connect it to your Mac by USB once and run the command that\'s copied when you tap.</string>
+    <string name="setup_screen_wifi">To view your phone’s screen over Wi-Fi, connect it to your Mac by USB once and run the command that’s copied when you tap.</string>
     <string name="banner_command_copied">Command copied: paste it in Terminal on your Mac</string>
 
     <!-- Security -->
     <string name="section_security">Security</string>
-    <string name="footer_private_on">Only your trusted devices can see you and send you things, and your name and battery aren\'t visible on the network. Turn it off briefly to add a new device.</string>
+    <string name="footer_private_on">Only devices you trust can see this phone and send to it. To add one that uses LocalSend, turn this off for a moment.</string>
     <string name="footer_private_off">Anyone on this network can see your name and ask to send you files.</string>
     <string name="row_private_mode">Private mode</string>
     <string name="row_auto_accept">Accept all without asking</string>
     <string name="row_forget_trusted">Forget trusted devices</string>
     <string name="confirm_private_off_title">Turn off private mode?</string>
-    <string name="confirm_private_off_message">Anyone on this network will be able to see your name and ask to send you files. Turn it back on when you\'re done adding the new device.</string>
+    <string name="confirm_private_off_message">Anyone on this network will be able to see your name and ask to send you files. Turn it back on when you’re done adding the new device.</string>
     <string name="confirm_private_off_action">Turn Off</string>
     <string name="confirm_auto_accept_title">Accept everything without asking?</string>
-    <string name="confirm_auto_accept_message">With private mode off, anyone on the network could drop files on your phone without asking.</string>
+    <string name="confirm_auto_accept_message">With private mode off, anyone on the network could send files to your phone without asking.</string>
     <string name="confirm_auto_accept_action">Accept All</string>
     <string name="confirm_forget_title">Forget trusted devices?</string>
     <plurals name="confirm_forget_message">
-        <item quantity="one">You\'ll have to accept every transfer again (%d device).</item>
-        <item quantity="other">You\'ll have to accept every transfer again (%d devices).</item>
+        <item quantity="one">You’ll have to accept every transfer again (%d device).</item>
+        <item quantity="other">You’ll have to accept every transfer again (%d devices).</item>
     </plurals>
     <plurals name="confirm_forget_message_private">
-        <item quantity="one">You\'ll have to accept every transfer again (%d device), and with private mode on, nobody will be able to send you anything until you turn it off.</item>
-        <item quantity="other">You\'ll have to accept every transfer again (%d devices), and with private mode on, nobody will be able to send you anything until you turn it off.</item>
+        <item quantity="one">You’ll have to accept every transfer again (%d device), and with private mode on, nobody will be able to send you anything until you turn it off.</item>
+        <item quantity="other">You’ll have to accept every transfer again (%d devices), and with private mode on, nobody will be able to send you anything until you turn it off.</item>
     </plurals>
     <string name="confirm_forget_action">Forget</string>
 
@@ -140,13 +140,13 @@
     <string name="alert_decline">Decline</string>
 
     <!-- Clipboard tile -->
-    <string name="clipboard_mac_not_found">Couldn\'t find your Mac on the network</string>
+    <string name="clipboard_mac_not_found">Couldn’t find your Mac on the network</string>
     <string name="clipboard_copied_on">Copied to %1$s</string>
 
     <!-- Mac screen -->
     <string name="mac_waking">Waking your Mac…</string>
-    <string name="mac_no_response">No response. Make sure it\'s on and Screen Sharing is enabled in System Settings → General → Sharing.</string>
-    <string name="mac_connect_failed">Couldn\'t connect</string>
+    <string name="mac_no_response">No response. Make sure it’s on and Screen Sharing is enabled in System Settings → General → Sharing.</string>
+    <string name="mac_connect_failed">Couldn’t connect</string>
     <string name="vnc_screen_sharing_off">Turn on Screen Sharing on your Mac or enter your username</string>
     <string name="vnc_bad_credentials">Wrong username or password</string>
     <string name="mac_help">One finger moves the cursor · tap = click · double-tap and drag = drag\nTwo fingers: scroll · two-finger tap = right-click · pinch = zoom\nThree fingers: ← → switch desktop · ↑ Mission Control</string>
@@ -159,7 +159,7 @@
     <string name="shortcut_undo">Undo</string>
     <string name="shortcut_close_window">Close window</string>
     <string name="shortcut_new_tab">New tab</string>
-    <string name="login_hint">Your Mac username and password. They\'re stored encrypted on this phone.</string>
+    <string name="login_hint">Your Mac username and password. They’re stored encrypted on this phone.</string>
     <string name="login_username">Mac username</string>
     <string name="login_password">Password</string>
     <string name="login_connect">Connect</string>
@@ -202,7 +202,7 @@
 
     <!-- Before asking for notification access, and the About section -->
     <string name="consent_title">Show notifications on your Mac?</string>
-    <string name="consent_text">NotchLink will read this phone\'s notifications: the app, the title, the text (including messages and verification codes) and who is calling. It uses them to show them on your Mac, where you can answer or dismiss them.\n\nThey go encrypted over your local network, only to the Macs you paired. The Mac keeps them for up to 7 days, except verification codes, and you can turn that off. Nobody else receives them, not even us.</string>
+    <string name="consent_text">NotchLink will read this phone’s notifications: the app, the title, the text (including messages and verification codes) and who is calling. It uses them to show them on your Mac, where you can answer or dismiss them.\n\nThey go encrypted over your local network, only to the Macs you paired. The Mac keeps them for up to 7 days, except verification codes, and you can turn that off. Nobody else receives them, not even us.</string>
     <string name="consent_agree">Agree</string>
     <string name="consent_decline">Not now</string>
     <string name="section_about">About</string>

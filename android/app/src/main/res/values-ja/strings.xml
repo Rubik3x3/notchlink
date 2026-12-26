@@ -4,7 +4,7 @@
 
     <string name="tile_clipboard">クリップボードを送信</string>
     <string name="control_mac">Mac を操作</string>
-    <string name="notification_listener_label">NotchLink: Mac の通知</string>
+    <string name="notification_listener_label">NotchLink: 通知を Mac に表示</string>
     <string name="tile_open_first">Mac が近くにあるとき、NotchLink を一度開いてください</string>
 
     <string name="cancel">キャンセル</string>
@@ -65,8 +65,8 @@
     <string name="banner_no_app">このファイルを開けるアプリがありません</string>
     <string name="looking_title">Mac を探しています…</string>
     <string name="looking_hint">Mac で NotchLink を開いてください。同じ Wi-Fi、テザリング、または USB テザリングを使用してください。</string>
-    <string name="pair_title">Macとペアリング</string>
-    <string name="pair_hint">MacのメニューバーでNotchLinkのアイコンを開き、「スマートフォンをペアリング…」を選んでコードをスキャンします。</string>
+    <string name="pair_title">Mac とペアリング</string>
+    <string name="pair_hint">Mac のメニューバーで NotchLink のアイコンを開き、「スマホをペアリング…」を選んでコードをスキャンします。</string>
     <string name="pair_button">ペアリング</string>
     <string name="pairing_title">ペアリング中…</string>
 
@@ -98,16 +98,16 @@
     <string name="banner_command_copied">コマンドをコピーしました。Mac のターミナルに貼り付けてください</string>
 
     <string name="section_security">セキュリティ</string>
-    <string name="footer_private_on">信頼済みのデバイスだけがあなたを見つけて、ファイルを送れます。名前とバッテリー残量はネットワーク上に表示されません。新しいデバイスを追加するときは、一時的にオフにしてください。</string>
-    <string name="footer_private_off">このネットワーク上の誰でもあなたの名前を確認し、ファイルの送信を依頼できます。</string>
+    <string name="footer_private_on">信頼済みのデバイスだけがこのスマホを見つけて送信できます。LocalSend を使うデバイスを追加するときは、一時的にオフにしてください。</string>
+    <string name="footer_private_off">このネットワーク上の誰でもあなたの名前を見たり、ファイルを送る許可を求めたりできます。</string>
     <string name="row_private_mode">プライベートモード</string>
     <string name="row_auto_accept">すべて確認なしで承認</string>
     <string name="row_forget_trusted">信頼済みのデバイスを削除</string>
     <string name="confirm_private_off_title">プライベートモードをオフにしますか？</string>
-    <string name="confirm_private_off_message">このネットワーク上の誰もがあなたの名前を確認し、ファイルの送信を依頼できるようになります。新しいデバイスの追加が終わったら、もう一度オンにしてください。</string>
+    <string name="confirm_private_off_message">このネットワーク上の誰でも、あなたの名前を見たり、ファイルを送る許可を求めたりできるようになります。新しいデバイスの追加が終わったら、もう一度オンにしてください。</string>
     <string name="confirm_private_off_action">オフにする</string>
     <string name="confirm_auto_accept_title">確認せずにすべて承認しますか？</string>
-    <string name="confirm_auto_accept_message">プライベートモードがオフの場合、ネットワーク上の誰でも予告なくスマホにファイルを送りつけられます。</string>
+    <string name="confirm_auto_accept_message">プライベートモードがオフの場合、ネットワーク上の誰でも確認なしにスマホへファイルを送れます。</string>
     <string name="confirm_auto_accept_action">すべて承認</string>
     <string name="confirm_forget_title">信頼済みのデバイスを削除しますか？</string>
     <plurals name="confirm_forget_message">
@@ -148,30 +148,30 @@
     <string name="login_connect">接続</string>
 
     <!-- Pairing, connection and first-run screens -->
-    <string name="pair_scan_title">Macのコードに向けてください</string>
-    <string name="pair_scan_hint">メニューバーのアイコン → スマートフォンをペアリング…</string>
+    <string name="pair_scan_title">Mac のコードに向けてください</string>
+    <string name="pair_scan_hint">メニューバーのアイコン → スマホをペアリング…</string>
     <string name="pair_camera_title">カメラへのアクセスが必要です</string>
-    <string name="pair_camera_hint">Macのコードを読み取るためだけに使います。</string>
+    <string name="pair_camera_hint">Mac のコードを読み取るためだけに使います。</string>
     <string name="pair_camera_button">設定を開く</string>
-    <string name="pair_wrong_code">NotchLinkのコードではありません</string>
-    <string name="pair_expired">コードの有効期限が切れました。Macで新しいコードを表示してください。</string>
-    <string name="pair_unreachable">Macに接続できません。両方を同じWi-Fiに接続し、新しいコードを表示してください。</string>
+    <string name="pair_wrong_code">NotchLink のコードではありません</string>
+    <string name="pair_expired">コードの有効期限が切れました。Mac で新しいコードを表示してください。</string>
+    <string name="pair_unreachable">Mac に接続できません。両方を同じ Wi-Fi に接続し、新しいコードを表示してください。</string>
     <string name="paired_title">ペアリングしました</string>
-    <string name="paired_with">%1$sとペアリング済み</string>
+    <string name="paired_with">%1$s とペアリング済み</string>
     <string name="status_connected">接続済み</string>
-    <string name="status_looking">Macを探しています…</string>
-    <string name="section_notch">Macのノッチに表示</string>
+    <string name="status_looking">Mac を探しています…</string>
+    <string name="section_notch">Mac のノッチに表示</string>
     <string name="section_background">バックグラウンド</string>
-    <string name="setup_mac_notifications">Macでメッセージを読んで返信し、着信音を消せます。</string>
+    <string name="setup_mac_notifications">Mac でメッセージを読んで返信し、着信音を消せます。</string>
     <string name="row_photos">新しい写真とスクリーンショット</string>
-    <string name="setup_photos">Macに表示され、どのアプリにもドラッグできます。</string>
+    <string name="setup_photos">Mac に表示され、どのアプリにもドラッグできます。</string>
     <string name="photos_need_all">設定ですべての写真へのアクセスを許可してください</string>
-    <string name="welcome_title">スマートフォンをMacのノッチに</string>
-    <string name="welcome_text">MacでNotchLinkを開き、メニューバーのアイコンから「スマートフォンをペアリング…」を選んでコードをスキャンします。</string>
-    <string name="welcome_content_title">Macに表示する内容</string>
-    <string name="welcome_content_text">自分のネットワークからMacへ直接届きます。サーバーは経由しません。</string>
+    <string name="welcome_title">スマホを Mac のノッチに</string>
+    <string name="welcome_text">Mac で NotchLink を開き、メニューバーのアイコンから「スマホをペアリング…」を選んでコードをスキャンします。</string>
+    <string name="welcome_content_title">Mac に表示する内容</string>
+    <string name="welcome_content_text">自分のネットワークから Mac へ直接届きます。サーバーは経由しません。</string>
     <string name="welcome_background_title">つながったままに</string>
-    <string name="welcome_background_text">アプリを閉じていてもMacがこのスマートフォンを見つけられます。</string>
+    <string name="welcome_background_text">アプリを閉じていても Mac がこのスマホを見つけられます。</string>
     <string name="welcome_next">続ける</string>
     <string name="welcome_skip">今はしない</string>
     <string name="welcome_done">完了</string>
@@ -184,11 +184,11 @@
     <string name="scan_remove_page">ページを削除</string>
 
     <!-- Before asking for notification access, and the About section -->
-    <string name="consent_title">通知をMacに表示しますか？</string>
-    <string name="consent_text">NotchLinkはこのスマートフォンの通知（アプリ名、タイトル、メッセージや確認コードを含む本文、電話の発信者）を読み取ります。Macに表示し、そこで返信したり消去したりできるようにするためです。\n\n通知は暗号化され、ローカルネットワーク経由で、ペアリングしたMacにのみ送られます。Macには確認コードを除いて最長7日間保存され、保存はオフにできます。開発者を含め、ほかの誰にも送信されません。</string>
+    <string name="consent_title">通知を Mac に表示しますか？</string>
+    <string name="consent_text">NotchLink はこのスマホの通知（アプリ名、タイトル、メッセージや確認コードを含む本文、電話の発信者）を読み取ります。Mac に表示し、そこで返信したり消去したりできるようにするためです。\n\n通知は暗号化され、ローカルネットワーク経由で、ペアリングした Mac にのみ送られます。Mac には確認コードを除いて最長7日間保存され、保存はオフにできます。開発者を含め、ほかの誰にも送信されません。</string>
     <string name="consent_agree">同意する</string>
     <string name="consent_decline">後で</string>
     <string name="section_about">情報</string>
-    <string name="row_github">GitHubでスターを付ける</string>
+    <string name="row_github">GitHub でスターを付ける</string>
     <string name="row_privacy_policy">プライバシーポリシー</string>
 </resources>

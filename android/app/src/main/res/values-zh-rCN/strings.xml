@@ -108,7 +108,7 @@
 
     <!-- Security -->
     <string name="section_security">安全性</string>
-    <string name="footer_private_on">只有受信任的设备可以看到你并向你发送内容，你的名称和电量也不会在网络上显示。如需添加新设备，可以暂时关闭。</string>
+    <string name="footer_private_on">只有受信任的设备可以看到这部手机并向其发送内容。如需添加使用 LocalSend 的设备，请暂时关闭。</string>
     <string name="footer_private_off">网络中的任何人都可以看到你的名称，并请求向你发送文件。</string>
     <string name="row_private_mode">私密模式</string>
     <string name="row_auto_accept">不询问，全部接受</string>
