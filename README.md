@@ -144,6 +144,6 @@ Bug reports, translations and pull requests are welcome. Start with [CONTRIBUTIN
 
 ## License
 
-Copyright © 2026 Franco Salvador Talarico. NotchLink is free software under the [GNU Affero General Public License v3.0](LICENSE) or any later version: if you distribute something built from it, you have to publish its source under the same license and credit NotchLink as [NOTICE](NOTICE) says.
+Copyright © 2026 Franco Salvador Talarico. NotchLink is free software under the [GNU Affero General Public License v3.0](LICENSE) or any later version: if you distribute something built from it, or offer it over a network, you have to publish its source under the same license and credit NotchLink as [NOTICE](NOTICE) says.
 
 NotchLink is not affiliated with LocalSend, Google or Apple. scrcpy is a separate project under the Apache 2.0 license.
