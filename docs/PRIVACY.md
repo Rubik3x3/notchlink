@@ -36,4 +36,4 @@ NotchLink isn't directed at children and doesn't knowingly collect data from any
 
 ## Changes and contact
 
-Changes to this policy are published on this page, and its [history](https://github.com/Rubik3x3/notchlink/commits/main/docs/PRIVACY.md) is public. For questions, [open an issue](https://github.com/Rubik3x3/notchlink/issues).
+Changes to this policy are published on this page, with a new date at the top. For questions, write to [hola@ux.ar](mailto:hola@ux.ar).

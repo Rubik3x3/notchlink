@@ -8,7 +8,8 @@ Everything to copy into Play Console. The pictures are in this folder; `export.s
 - [x] Play build, without the permissions Google restricts
 - [x] Privacy policy, linked from the app
 - [x] Answers for the forms
-- [ ] Repository public, so the privacy policy and the Mac download open without an account
+- [x] Privacy policy page online at ux.ar
+- [ ] Repository public, so the Mac download opens without an account
 - [ ] Contact e-mail for the listing
 - [ ] [Video of the foreground service](#foreground-service), uploaded to YouTube as unlisted
 - [ ] Decide [which key signs the app](#the-signing-key) before the first upload
@@ -90,7 +91,7 @@ NotchLink uses the LocalSend protocol, so it can also exchange files with the Lo
 
 **Category:** Tools. **Tags:** file transfer, productivity. **Website:** https://github.com/Rubik3x3/notchlink
 
-**Privacy policy:** https://github.com/Rubik3x3/notchlink/blob/main/docs/PRIVACY.md (the repository has to be public)
+**Privacy policy:** https://ux.ar/apps/privacy/notchlink/ (made from `docs/PRIVACY.md`; if one changes, update the other)
 
 **Contact e-mail:** Google shows it on the listing. Use one you don't mind being public.
 

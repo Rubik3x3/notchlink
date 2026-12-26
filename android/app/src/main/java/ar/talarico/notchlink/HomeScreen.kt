@@ -216,7 +216,7 @@ fun HomeScreen() {
                 Section(stringResource(R.string.section_about), index = 7) {
                     ListRow(stringResource(R.string.row_github), Icons.Rounded.StarOutline) { context.open(web(GITHUB)) }
                     ListRow(stringResource(R.string.row_privacy_policy), Icons.Rounded.Policy, divider = false) {
-                        context.open(web("$GITHUB/blob/main/docs/PRIVACY.md"))
+                        context.open(web("https://ux.ar/apps/privacy/notchlink/"))
                     }
                 }
                 Spacer(Modifier.height(24.dp))
