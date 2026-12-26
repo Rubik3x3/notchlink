@@ -9,9 +9,9 @@ Everything to copy into Play Console. The pictures are in this folder; `export.s
 - [x] Privacy policy, linked from the app
 - [x] Answers for the forms
 - [x] Privacy policy page online at ux.ar
-- [ ] Repository public, so the Mac download opens without an account
+- [x] Repository public, so the Mac download opens without an account
 - [ ] Contact e-mail for the listing
-- [ ] [Video of the foreground service](#foreground-service), uploaded to YouTube as unlisted
+- [x] [Video of the foreground service](#foreground-service), uploaded to YouTube as unlisted
 - [ ] Decide [which key signs the app](#the-signing-key) before the first upload
 - [ ] [12 testers for 14 days](#before-production), if the account needs it
 
@@ -78,6 +78,10 @@ NotchLink uses the LocalSend protocol, so it can also exchange files with the Lo
 **What's new** (500 at most)
 
 > First release. Send files both ways, answer messages from your Mac's notch and control your Mac from the phone.
+
+For 1.1:
+
+> The About section now shows the version, the author and the license, with links to rate the app and to contribute.
 
 **Alt text of the screenshots** (140 at most each)
 

@@ -14,8 +14,8 @@ android {
         applicationId = "ar.talarico.notchlink"
         minSdk = 29
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
     }
 
     // The release key and its password stay out of the repository: key.properties says where they are.
