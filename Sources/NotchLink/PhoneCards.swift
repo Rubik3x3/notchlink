@@ -162,7 +162,7 @@ struct CardIcon: View {
     }
 }
 
-private extension View {
+extension View {
     /// Shakes the icon while `active`, like a ringing bell. macOS 14 doesn't have that effect and pulses instead.
     @ViewBuilder func wiggling(_ active: Bool) -> some View {
         if #available(macOS 15, *) {

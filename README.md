@@ -96,6 +96,7 @@ NotchLink draws a small one at the top of the screen. At rest it shows the phone
 | **Transfers that resume** | If the connection drops, the file continues where it stopped |
 | **Find the phone** | Make it ring from the notch, even on silent |
 | **Notification history** | The last 7 days, kept only on your Mac |
+| **Timer** | Counts down in the notch and, when it's over, rings on the Mac and the phone |
 | **Seven languages** | English, Spanish, Portuguese, French, German, Japanese and Chinese |
 
 Some of these need a permission or a setting. The [user guide](docs/GUIDE.md) explains every feature and [what to turn on](docs/GUIDE.md#what-to-turn-on).

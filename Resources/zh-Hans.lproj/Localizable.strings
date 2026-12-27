@@ -211,3 +211,10 @@
 "License" = "许可证";
 "Privacy Policy" = "隐私政策";
 "Free software under the AGPL-3.0, without warranty." = "基于 AGPL-3.0 许可证的自由软件，不提供任何担保。";
+
+/* Timer */
+"Timer" = "计时器";
+"Time's up" = "时间到了";
+"Rings at %@" = "%@ 响铃";
+"1:30, 45 or 2h15" = "1:30、45 或 2h15";
+"Start" = "开始";

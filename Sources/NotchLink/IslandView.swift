@@ -27,7 +27,7 @@ struct IslandView: View {
     private var mode: Mode {
         if model.expanded { return .expanded }
         if case .transfer = model.island { return .compact }
-        let hasAlert = model.pulse != nil || !model.live.isEmpty
+        let hasAlert = model.pulse != nil || !model.live.isEmpty || model.countdown.end != nil
         if hasAlert, case .idle = model.island { return .compact }
         return .hidden
     }
@@ -59,7 +59,7 @@ struct IslandView: View {
 
     /// Changes when the shape or state changes (not on every progress update): that is what gets animated.
     private var layoutKey: String {
-        "\(mode)-\(model.island.kind)-\(model.shelf.files.count)-\(model.notifications.items.count)-\(model.callSilenced)-\(model.peers.count)-\(model.missingPhone == nil)-\(model.dragging)-\(model.history.entries.count)"
+        "\(mode)-\(model.island.kind)-\(model.shelf.files.count)-\(model.notifications.items.count)-\(model.callSilenced)-\(model.peers.count)-\(model.missingPhone == nil)-\(model.dragging)-\(model.history.entries.count)-\(model.countdown.end == nil)-\(model.countdown.ringing)"
     }
 
     /// States that share a card, so it changes in place instead of being swapped for another.
@@ -120,6 +120,8 @@ struct IslandView: View {
                     Image(systemName: pulse.icon)
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundStyle(pulse.tint)
+                } else if model.countdown.end != nil {
+                    Image(systemName: "timer").font(.system(size: 12, weight: .semibold)).foregroundStyle(.orange)
                 } else if let icon = model.live.last {
                     Image(systemName: icon).font(.system(size: 12, weight: .semibold))
                 }
@@ -139,6 +141,13 @@ struct IslandView: View {
                         Text(text)
                             .font(.system(size: 11, weight: .semibold).monospacedDigit())
                             .foregroundStyle(color)
+                            .fixedSize()
+                    }
+                } else if model.countdown.end != nil {
+                    TimelineView(.periodic(from: .now, by: 1)) { context in
+                        Text(Countdown.text(model.countdown.left(at: context.date), short: true))
+                            .font(.system(size: 11, weight: .semibold).monospacedDigit())
+                            .foregroundStyle(.orange)
                             .fixedSize()
                     }
                 } else if !model.live.isEmpty {
@@ -198,6 +207,7 @@ struct IslandView: View {
                 case .call(let call): CallCard(call: call, silenced: model.callSilenced) { model.silenceCall() }
                 case .ringing(let peer): RingingCard(phone: peer.info.alias) { model.stopRinging(peer) }
                 case .history: HistoryCard(entries: model.history.entries) { model.copyToPasteboard($0) }
+                case .timer: TimerCard(model: model)
                 case .photo(let url): PhotoCard(url: url, model: model)
                 case .text(let text, let from): textReceived(text, from: from)
                 case .failure(let message):
@@ -236,6 +246,7 @@ struct IslandView: View {
             HStack(spacing: 6) {
                 switch model.island {
                 case .idle:
+                    IconButton(icon: "timer", help: "Timer") { model.toggleTimer() }
                     if model.history.enabled {
                         IconButton(icon: "clock.arrow.circlepath", help: "Notification history") { model.toggleHistory() }
                     }
@@ -243,6 +254,8 @@ struct IslandView: View {
                     if !model.history.entries.isEmpty {
                         IconButton(icon: "trash", help: "Clear History…") { model.clearHistory() }
                     }
+                    IconButton(icon: "xmark", help: "Close") { model.show(.idle) }
+                case .timer where !model.countdown.ringing:
                     IconButton(icon: "xmark", help: "Close") { model.show(.idle) }
                 case .choose: IconButton(icon: "xmark", help: "Cancel") { model.show(.idle) }
                 default: EmptyView()
@@ -257,6 +270,7 @@ struct IslandView: View {
         switch model.island {
         case .incoming: String(localized: "Request")
         case .history: String(localized: "History")
+        case .timer: String(localized: "Timer")
         case .transfer(let transfer):
             transfer.sending ? String(localized: "Sending") : String(localized: "Receiving")
         default: "NotchLink"

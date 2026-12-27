@@ -28,6 +28,8 @@ final class AppModel {
         case ringing(Peer)
         /// The notifications of the last days.
         case history
+        /// The timer: choose how long, what is left, or that it went off. The state is in `countdown`.
+        case timer
         /// The phone's latest photo or screenshot.
         case photo(URL)
         case failure(String)
@@ -48,6 +50,7 @@ final class AppModel {
             case .call: "call"
             case .ringing: "ringing"
             case .history: "history"
+            case .timer: "timer"
             case .photo(let url): "photo-\(url.lastPathComponent)"
             case .failure: "failure"
             case .notice: "notice"
@@ -92,6 +95,7 @@ final class AppModel {
     private(set) var peers: [Peer] = []
     let shelf = Shelf()
     let history = NotificationHistory()
+    let countdown = Countdown()
     let shortcuts = Shortcuts()
     /// Brief alert in the "ears" of the closed island (like iPhone Live Activities).
     struct Pulse: Equatable {
@@ -115,6 +119,7 @@ final class AppModel {
             if pinned { return unpin() }
             switch island {
             case .done, .text, .photo, .notification, .history: advance()
+            case .timer where !countdown.ringing: advance()
             default: if overdue { advance() }
             }
         }
@@ -167,6 +172,7 @@ final class AppModel {
     /// What is on screen ran out of time while the mouse held it open: it closes when the mouse leaves.
     private var overdue = false
     private var pulseTask: Task<Void, Never>?
+    private var timerSilence: Task<Void, Never>?
     private var receivingFrom = ""
     private var receivingCount = 0
     /// The user cancelled the transfer being received, so its end isn't an error.
@@ -470,7 +476,10 @@ final class AppModel {
             show(.failure(error))
         }
         if message.command == "dismissed", let id = message.id { dismissed(id) }
-        if message.command == "ringstopped" { ringingEnded(on: peer) }
+        if message.command == "ringstopped" {
+            ringingEnded(on: peer)
+            if countdown.ringing { stopTimer() }  // stopped on the phone: the Mac goes quiet too
+        }
         if let call = message.call { received(call) }
         guard let notification = message.notification else { return }
         if let code = notification.code {
@@ -640,7 +649,7 @@ final class AppModel {
     private func togglePinned() {
         switch island {
         case .idle, .transfer: break
-        case .history: return show(.idle)
+        case .history, .timer: return show(.idle)
         default: return
         }
         if pinned { return unpin() }
@@ -659,8 +668,51 @@ final class AppModel {
     func toggleHistory() {
         switch island {
         case .history: show(.idle)
-        case .idle, .notice, .done, .text, .photo, .failure, .notification: show(.history)
+        case .idle, .notice, .done, .text, .photo, .failure, .notification, .timer: show(.history)
         default: break  // it would cover something that needs an answer
+        }
+    }
+
+    // MARK: Timer
+
+    func toggleTimer() {
+        switch island {
+        case .timer: show(.idle)
+        case .idle, .notice, .done, .text, .photo, .failure, .notification, .history: show(.timer)
+        default: break  // it would cover something that needs an answer
+        }
+    }
+
+    /// Starts the timer and closes the card: from then on what is left shows in the ears of the notch.
+    func startTimer(_ seconds: Int) {
+        timerSilence?.cancel()
+        countdown.start(seconds: seconds) { [weak self] in self?.timerWentOff() }
+        show(.idle)
+    }
+
+    /// Cancels the timer, or silences it on the Mac and the phone once it went off.
+    func stopTimer() {
+        timerSilence?.cancel()
+        if countdown.ringing, let phone, let client {
+            Task { try? await client.command(NotchLinkMessage(command: "stopring"), to: phone) }
+        }
+        countdown.stop()
+        if case .timer = island { show(.idle) }
+    }
+
+    /// Rings on the Mac and on the phone, if it is connected, so it is heard away from the desk. Goes quiet by itself after
+    /// five minutes, in case nobody is around.
+    private func timerWentOff() {
+        switch island {
+        case .incoming, .pairing, .call, .transfer, .choose: break  // they need an answer: the sound is enough
+        default: show(.timer)
+        }
+        if let phone, let client {
+            Task { try? await client.command(NotchLinkMessage(command: "ring"), to: phone) }
+        }
+        timerSilence = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(300))
+            if !Task.isCancelled { self?.stopTimer() }
         }
     }
 
@@ -1048,6 +1100,7 @@ final class AppModel {
         case .notification: notifications.items.count > 1 ? 4 : 6
         case .failure, .photo: 7
         case .history: 20
+        case .timer: countdown.ringing ? nil : 20  // once it went off it stays until stopped, at most five minutes
         case .choose: 30
         case .call, .ringing: 60  // in case the phone never says it ended
         case .pairing: 120

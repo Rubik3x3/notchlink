@@ -211,3 +211,10 @@
 "License" = "ライセンス";
 "Privacy Policy" = "プライバシーポリシー";
 "Free software under the AGPL-3.0, without warranty." = "AGPL-3.0 ライセンスの自由ソフトウェアです。無保証で提供されます。";
+
+/* Timer */
+"Timer" = "タイマー";
+"Time's up" = "時間です";
+"Rings at %@" = "%@に鳴ります";
+"1:30, 45 or 2h15" = "1:30、45、2h15 など";
+"Start" = "開始";

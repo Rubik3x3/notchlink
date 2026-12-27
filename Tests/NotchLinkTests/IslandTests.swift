@@ -142,3 +142,17 @@ private func temporaryDefaults() -> UserDefaults { UserDefaults(suiteName: "test
     #expect(throws: (any Error).self) { try Scan.makePDF(from: [photo, broken], to: folder.appending(path: "b.pdf")) }
     #expect(!FileManager.default.fileExists(atPath: folder.appending(path: "b.pdf").path))
 }
+
+/// What can be typed in the timer: plain minutes, hours:minutes and units, with or without spaces.
+@Test func timerReadsWhatIsTyped() {
+    let cases: [String: Int?] = ["25": 1500, "1:30": 5400, "3:25": 12300, "2h": 7200, "1h30": 5400, "2h 15m": 8100,
+                                 "45m": 2700, "5min": 300, "90s": 90, "0": nil, "": nil, "1:75": nil, "abc": nil, "h": nil]
+    for (text, seconds) in cases { #expect(Countdown.seconds(from: text) == seconds, "\(text)") }
+}
+
+@Test func timerWritesWhatIsLeft() {
+    #expect(Countdown.text(12427) == "3:27:07")
+    #expect(Countdown.text(12427, short: true) == "3h27")
+    #expect(Countdown.text(1499, short: true) == "24:59")
+    #expect(Countdown.text(5) == "0:05")
+}

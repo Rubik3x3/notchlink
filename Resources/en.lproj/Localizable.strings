@@ -211,3 +211,10 @@
 "License" = "License";
 "Privacy Policy" = "Privacy Policy";
 "Free software under the AGPL-3.0, without warranty." = "Free software under the AGPL-3.0, without warranty.";
+
+/* Timer */
+"Timer" = "Timer";
+"Time's up" = "Time's up";
+"Rings at %@" = "Rings at %@";
+"1:30, 45 or 2h15" = "1:30, 45 or 2h15";
+"Start" = "Start";
