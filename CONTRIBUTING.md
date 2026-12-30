@@ -8,7 +8,7 @@ Open an issue with:
 
 - What you did, what you expected and what happened instead.
 - Mac model and macOS version, phone model and Android version (and the vendor skin, such as HyperOS or One UI).
-- How the devices were connected: same Wi-Fi, hotspot or USB tethering.
+- How the devices were connected: same Wi-Fi, hotspot, USB tethering or a VPN.
 - Logs, if you can get them (see [Get the logs](docs/GUIDE.md#get-the-logs) in the user guide).
 
 Report security problems privately through [GitHub security advisories](https://github.com/Rubik3x3/notchlink/security/advisories/new), not in a public issue.

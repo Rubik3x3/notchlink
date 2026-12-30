@@ -60,15 +60,15 @@ class NotchLinkService : Service(), Server.Listener {
     }
 
     /**
-     * Announces the phone and also registers directly with the last Mac at its last address. The direct call works on
-     * routers that block multicast, and tells the Mac our new address if it changed.
+     * Announces the phone and also registers directly with the last Mac, at its last address or over the VPN. The direct
+     * call works on routers that block multicast, and tells the Mac our new address if it changed.
      */
     private fun greet() {
         discovery.announce(NotchLink.me(announce = true))
         val mac = NotchLink.trustedMac() ?: return
         // If the Mac isn't there this fails, and its announcement will find us later.
         thread(name = "notchlink-greet") {
-            runCatching { NotchLink.seen(Peer(Client.register(NotchLink.me(), mac), mac.ip)) }
+            Client.find(NotchLink.me(), mac)?.let(NotchLink::seen)
         }
     }
 
@@ -94,6 +94,7 @@ class NotchLinkService : Service(), Server.Listener {
             // Don't require internet: a hotspot's Wi-Fi or USB tethering may lack it and still work.
             val request = NetworkRequest.Builder()
                 .removeCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                .removeCapability(NetworkCapabilities.NET_CAPABILITY_NOT_VPN)  // a VPN also leads to the Mac
                 .build()
             getSystemService(ConnectivityManager::class.java).registerNetworkCallback(request, networkUp)
         }

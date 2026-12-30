@@ -24,5 +24,17 @@
 			<key>LSItemContentTypes</key><array><string>public.item</string></array>
 		</dict>
 	</array>
+	<!-- macOS only allows self-signed certificates on private networks, and Tailscale's addresses (100.64.0.0/10) don't
+	     count as one. LocalSendClient still checks that each certificate is the paired device's. -->
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSExceptionDomains</key>
+		<dict>
+			<key>100.64.0.0/10</key>
+			<dict>
+				<key>NSExceptionAllowsInsecureHTTPLoads</key><true/>
+			</dict>
+		</dict>
+	</dict>
 </dict>
 </plist>

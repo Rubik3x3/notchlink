@@ -49,6 +49,7 @@ Both apps ask for what they need the first time you open them. To change it late
 | Play/pause, volume, lock from the phone | Accessibility | System Settings → Privacy & Security → Accessibility → NotchLink |
 | Wake the Mac from the phone | Wake for network access | System Settings → Battery → Options |
 | See the phone's screen and camera | scrcpy | `brew install scrcpy` |
+| Reach the phone from another network | Tailscale | See [Away from home](#away-from-home) |
 
 NotchLink shows the phone's notifications in the notch, not in Notification Center, so it doesn't ask for macOS's notification permission. You choose what to show on the phone.
 
@@ -63,6 +64,7 @@ The first time you control the Mac, the phone asks for your Mac user name and pa
 | Notifications and calls on the Mac | Notification access | In the app: In your Mac’s notch → Notifications and calls |
 | New photos on the Mac | Access to all photos | In the app: In your Mac’s notch → New photos and screenshots |
 | See the phone's screen over Wi-Fi | `WRITE_SECURE_SETTINGS` permission | Once, from the Mac with the phone on USB (see below) |
+| Reach the Mac from another network | Tailscale | In the app: Settings → Away from home. See [Away from home](#away-from-home) |
 
 **Screen over Wi-Fi.** NotchLink turns on Android's Wireless debugging only while your Mac is on the same network. That needs a permission Android only grants through `adb`, once:
 
@@ -73,6 +75,27 @@ adb shell 'pm grant ar.talarico.notchlink android.permission.WRITE_SECURE_SETTIN
 The second half of the command is for verification codes: Android 15 and later hide them from apps like NotchLink unless you allow it. Turn notification access off and on afterwards.
 
 Then pair the Mac with the phone once: on the phone open Developer options → Wireless debugging → **Pair device with pairing code**, and on the Mac choose your phone in the menu bar → **Pair over Wi-Fi…** and type the code. Over USB none of this is needed.
+
+### Away from home
+
+With [Tailscale](https://tailscale.com), a VPN with a free plan, the phone and the Mac find each other from any network: the phone on mobile data, or each one on a different Wi-Fi.
+
+1. Install Tailscale on the [Mac](https://tailscale.com/download/mac) and on the [phone](https://tailscale.com/download/android), sign in to both with the same account and turn it on.
+2. Pair the phone and the Mac, if they aren't yet. The code in the notch also works from another network.
+3. If they were already paired, leave them on the same network for a minute, with NotchLink open on both. They tell each other their VPN address by themselves.
+
+There is nothing to type in NotchLink. When the phone is connected this way, the notch shows **VPN** next to its battery. Back on the same network, they use the direct connection again.
+
+To keep it working:
+
+- **On the phone,** open Android's Settings, search for *VPN* and turn on **Always-on VPN** for Tailscale. Otherwise the phone can turn it off, and other VPN apps replace it. Set Tailscale's battery use to **Unrestricted** too and, on Xiaomi, turn on its **Autostart**: there, swiping it away from recents also turns the VPN off.
+- **On the Mac,** let Tailscale open at login and keep the Mac awake. Wake-on-LAN doesn't cross a VPN, so the phone can't wake it from another network.
+
+Everything works except the phone's screen and camera on the Mac, which need the same Wi-Fi or a USB cable. It uses mobile data, so mind large files.
+
+Only Tailscale has been tested. Other VPNs should work if they give each device a private address the other one can reach, as WireGuard can. VPNs made to hide your location usually can't do that.
+
+If your Tailscale network has access rules, allow TCP port 53317 between the two devices, and 5900 to the Mac to control its screen.
 
 ## How to use it
 
@@ -112,6 +135,10 @@ The pointer moves to the next display when it crosses the edge of the current on
 ### The Mac shows the phone as "Not connected"
 
 Hover the notch and NotchLink looks for it again. If the phone's system closed the app, the Mac restarts it through `adb` without opening anything on the phone; that needs `adb` (installed with `scrcpy`) and the phone on USB or [paired over Wi-Fi](#on-the-phone). Without `adb`, Android checks every 15 minutes and restarts it. On Xiaomi, turn on **Autostart** in the app's settings so it comes back right away.
+
+### They don't connect from different networks
+
+Check that Tailscale is on and shows both devices as connected, on the phone and on the Mac. Then put them on the same network for a minute with NotchLink open, or pair them again: that is when they learn each other's VPN address. See [Away from home](#away-from-home).
 
 ### The Mac says "Open NotchLink on your phone" but the phone is on
 

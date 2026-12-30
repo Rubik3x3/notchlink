@@ -212,10 +212,11 @@ final class AppModel {
                               fingerprint: identity?.fingerprint ?? "", port: Int(defaultPort), protocol: "https")
         info.screens = Self.screenLayout()
         info.wake = RemoteControl.wakeAddress()
+        info.vpn = MulticastDiscovery.vpnAddresses()
         return info
     }
 
-    /// What the server returns on /register; refreshed when displays are connected or disconnected.
+    /// What the server returns on /register; refreshed when displays change and on each announcement.
     private let published = OSAllocatedUnfairLock<DeviceInfo?>(initialState: nil)
 
     /// Marketing name and chip, such as "MacBook Air M4", shown under this Mac's name on the phone. Read once from
@@ -338,6 +339,8 @@ final class AppModel {
     }
 
     func announce() {
+        let me = self.me
+        published.withLock { $0 = me }  // the VPN may have been turned on or off
         var info = announcement
         info.announce = true
         discovery.announce(info)
@@ -385,12 +388,17 @@ final class AppModel {
     /// A search for `missingPhone` is in progress.
     private(set) var reconnecting = false
 
-    /// Calls `peer` directly over HTTPS. true if it answered, in which case its details are now up to date.
+    /// Calls `peer` directly over HTTPS, at its last address and then over its VPN. true if it answered, in which case
+    /// its details are now up to date.
     /// Unlike multicast, this reaches a phone in the background: it doesn't listen for announcements there.
     private func call(_ peer: Peer) async -> Bool {
-        guard let client, let full = try? await client.register(me, with: peer) else { return false }
-        seen(Peer(info: full, ip: peer.ip))
-        return true
+        guard let client else { return false }
+        for candidate in peer.everywhere {
+            guard let full = try? await client.register(me, with: candidate) else { continue }
+            seen(Peer(info: full, ip: candidate.ip))
+            return true
+        }
+        return false
     }
 
     /// Looks for the last phone: announces, calls it at its last address and, if the app was closed by the system,
@@ -764,7 +772,8 @@ final class AppModel {
         let icon = isScreen ? "rectangle.on.rectangle" : "camera.fill"
         let title = isScreen ? peer.info.alias : String(localized: "\(peer.info.alias) camera")
         show(.notice(icon: icon, title: String(localized: "Opening…"), detail: title))
-        Task.detached { [ip = peer.ip] in
+        // adb finds the phone through the local network: its VPN address is of no use there.
+        Task.detached { [ip = peer.isNearby ? peer.ip : nil] in
             do {
                 let process = try PhoneTools.open(ip: ip, title: title, camera: camera)
                 process.terminationHandler = { _ in

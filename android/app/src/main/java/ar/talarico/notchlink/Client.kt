@@ -146,6 +146,11 @@ object Client {
         return DeviceInfo.from(JSONObject(body)).copy(fingerprint = peer.id)  // the TLS pin already verified this certificate
     }
 
+    /** Looks for a known device at each of its addresses. Returns it with the one that answered, or null. */
+    fun find(me: DeviceInfo, peer: Peer): Peer? = peer.everywhere().firstNotNullOfOrNull { candidate ->
+        runCatching { candidate.copy(info = register(me, candidate)) }.getOrNull()
+    }
+
     /**
      * Sends files or text, blocking the thread. `progress` receives 0..1. If `cancelled()` turns true it stops and
      * calls /cancel on the other side. Throws SendException with a message ready to show the user.

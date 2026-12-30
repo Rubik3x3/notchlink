@@ -218,3 +218,6 @@
 "Rings at %@" = "Klingelt um %@";
 "1:30, 45 or 2h15" = "1:30, 45 oder 2h15";
 "Start" = "Starten";
+"Away from Home" = "Unterwegs";
+"Reach your phone from any network with Tailscale. Install it on both, with the same account." = "Erreiche dein Smartphone mit Tailscale aus jedem Netzwerk. Installiere es auf beiden Geräten mit demselben Konto.";
+"Get Tailscale" = "Tailscale laden";

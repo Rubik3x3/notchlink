@@ -29,6 +29,8 @@ public struct DeviceInfo: Codable, Hashable, Sendable {
     public var screens: [[Double]]?
     /// NotchLink extension: the Mac's Wi-Fi MAC address, to wake it with Wake-on-LAN.
     public var wake: String?
+    /// NotchLink extension: its addresses on a VPN such as Tailscale, where it can be reached from another network.
+    public var vpn: [String]?
 
     public init(alias: String, version: String = protocolVersion, deviceModel: String?, deviceType: String?,
                 fingerprint: String, port: Int?, protocol: String?, download: Bool? = false, announce: Bool? = nil) {
@@ -100,6 +102,16 @@ public struct Peer: Identifiable, Hashable, Sendable {
 
     public var id: String { info.fingerprint }
     public var isMobile: Bool { info.deviceType == "mobile" }
+
+    /// false if we reach it through a VPN: it may be far away.
+    public var isNearby: Bool { !(info.vpn ?? []).contains(ip) }
+
+    /// The same device at each address it may answer at: where it was last seen, then its VPN.
+    public var everywhere: [Peer] {
+        // Only a few: each one that doesn't answer costs a wait.
+        let others = (info.vpn ?? []).filter { $0 != ip && inet_addr($0) != INADDR_NONE }.prefix(4)
+        return [self] + others.map { Peer(info: info, ip: $0) }
+    }
 
     /// URL of an endpoint of this device's v2 API, e.g. `url("prepare-upload")`.
     public func url(_ endpoint: String, query: [String: String] = [:]) -> URL {

@@ -41,7 +41,7 @@
 3. **Install it on the phone.** The same window shows a code to download the Android app. You can also [download it here](https://github.com/Rubik3x3/notchlink/releases/latest/download/NotchLink.apk).
 4. **Pair them.** On the phone, tap **Pair** and point it at the code in the Mac's notch.
 
-From then on they connect by themselves whenever they're on the same network.
+From then on they connect by themselves whenever they're on the same network. With [Tailscale](docs/GUIDE.md#away-from-home) on both, they also do it from different ones.
 
 | | You need |
 |---|---|

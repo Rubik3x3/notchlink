@@ -2,6 +2,7 @@
 // which settings are on. Reads the output of system tools. Used by AppModel.
 import ApplicationServices
 import Foundation
+import LocalSendKit
 
 /// What is enabled on the Mac. SetupView shows each one with a button to turn it on.
 struct Setup: Equatable {
@@ -13,6 +14,8 @@ struct Setup: Equatable {
     var wakeOnLAN = true
     /// Homebrew's scrcpy: window with the phone's screen and camera.
     var scrcpy = true
+    /// Tailscale is connected: the phone and the Mac find each other from different networks.
+    var tailscale = true
 }
 
 enum SystemStatus {
@@ -25,7 +28,15 @@ enum SystemStatus {
             $0.split(separator: " ") == ["womp", "1"]
         }
         return Setup(accessibility: AXIsProcessTrusted(), screenSharing: isListeningOnVNCPort,
-                     wakeOnLAN: isWakeForNetworkOn, scrcpy: PhoneTools.path("scrcpy") != nil)
+                     wakeOnLAN: isWakeForNetworkOn, scrcpy: PhoneTools.path("scrcpy") != nil,
+                     tailscale: MulticastDiscovery.vpnAddresses()?.contains(where: isTailscale) == true)
+    }
+
+    /// Tailscale gives out addresses from 100.64.0.0 to 100.127.255.255. Other VPNs work too, but many can't reach
+    /// the phone, so only this one counts as set up.
+    static func isTailscale(_ address: String) -> Bool {
+        let parts = address.split(separator: ".").compactMap { Int($0) }
+        return parts.count == 4 && parts[0] == 100 && (64...127).contains(parts[1])
     }
 
     /// IPs viewing this Mac through Screen Sharing. Cheap when there are none, which is nearly always: macOS only runs

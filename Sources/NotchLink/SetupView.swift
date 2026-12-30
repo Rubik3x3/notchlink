@@ -161,6 +161,11 @@ struct SetupView: View {
                                isOn: model.setup.wakeOnLAN, action: "Turn On…") {
                         openSettings("com.apple.Battery-Settings.extension")
                     }
+                    SettingRow(icon: "network", title: "Away from Home",
+                               detail: "Reach your phone from any network with Tailscale. Install it on both, with the same account.",
+                               isOn: model.setup.tailscale, action: "Get Tailscale") {
+                        NSWorkspace.shared.open(URL(string: "https://tailscale.com/download/mac")!)
+                    }
                     SettingRow(icon: "smartphone", title: "scrcpy",
                                detail: "See your phone's screen and camera here. Paste the command in Terminal. It needs Homebrew.",
                                isOn: model.setup.scrcpy, action: commandCopied ? "Copied" : "Copy Command") {

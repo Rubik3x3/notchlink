@@ -122,8 +122,14 @@ public final class MulticastDiscovery: @unchecked Sendable {
         interfaces().map { String(cString: inet_ntoa($0)) }
     }
 
-    /// IPv4 addresses of active multicast-capable interfaces (no loopback).
-    static func interfaces() -> [in_addr] {
+    /// This Mac's addresses on a VPN such as Tailscale, which macOS shows as a "utun" interface; nil if there is none.
+    public static func vpnAddresses() -> [String]? {
+        let addresses = interfaces(named: "utun").map { String(cString: inet_ntoa($0)) }
+        return addresses.isEmpty ? nil : addresses
+    }
+
+    /// IPv4 addresses of active multicast-capable interfaces (no loopback) whose name starts with `prefix`.
+    static func interfaces(named prefix: String = "") -> [in_addr] {
         var list: UnsafeMutablePointer<ifaddrs>?
         guard getifaddrs(&list) == 0 else { return [] }
         defer { freeifaddrs(list) }
@@ -132,7 +138,8 @@ public final class MulticastDiscovery: @unchecked Sendable {
         while let entry = cursor {
             let flags = Int32(entry.pointee.ifa_flags)
             let isUsable = flags & IFF_UP != 0 && flags & IFF_MULTICAST != 0 && flags & IFF_LOOPBACK == 0
-            if isUsable, let address = entry.pointee.ifa_addr, address.pointee.sa_family == sa_family_t(AF_INET) {
+            if isUsable, String(cString: entry.pointee.ifa_name).hasPrefix(prefix),
+               let address = entry.pointee.ifa_addr, address.pointee.sa_family == sa_family_t(AF_INET) {
                 out.append(address.withMemoryRebound(to: sockaddr_in.self, capacity: 1) { $0.pointee.sin_addr })
             }
             cursor = entry.pointee.ifa_next

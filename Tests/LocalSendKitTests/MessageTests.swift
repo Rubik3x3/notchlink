@@ -21,3 +21,21 @@ import Testing
     #expect(link.key.count == 32)
     #expect(link.key != PairLink(addresses: [], fingerprint: "").key)
 }
+
+@Test func phoneIsAlsoLookedForOnItsVPN() throws {
+    let json = #"{"alias":"Pixel","version":"2.2","deviceType":"mobile","fingerprint":"AB12","vpn":["100.64.0.7","not an ip"]}"#
+    let info = try JSONDecoder().decode(DeviceInfo.self, from: Data(json.utf8))
+    let atHome = Peer(info: info, ip: "192.168.0.5")
+    #expect(atHome.everywhere.map(\.ip) == ["192.168.0.5", "100.64.0.7"])
+    #expect(atHome.isNearby)
+    let away = Peer(info: info, ip: "100.64.0.7")
+    #expect(away.everywhere.map(\.ip) == ["100.64.0.7"])
+    #expect(!away.isNearby)
+}
+
+@Test func deviceWithoutVPNDecodes() throws {
+    let json = #"{"alias":"Pixel","version":"2.2","deviceType":"mobile","fingerprint":"AB12"}"#
+    let peer = Peer(info: try JSONDecoder().decode(DeviceInfo.self, from: Data(json.utf8)), ip: "192.168.0.5")
+    #expect(peer.everywhere == [peer])
+    #expect(peer.isNearby)
+}

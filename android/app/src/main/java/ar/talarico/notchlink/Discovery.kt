@@ -83,4 +83,12 @@ class Discovery(context: Context, private val onMessage: (DeviceInfo, String) ->
             val hasIpv4 = networkInterface.inetAddresses.toList().any { it is Inet4Address }
             networkInterface.isUp && !networkInterface.isLoopback && networkInterface.supportsMulticast() && hasIpv4
         }
+
+    companion object {
+        /** This phone's addresses on a VPN such as Tailscale, which Android shows as a "tun" interface without multicast. */
+        fun vpnAddresses(): List<String> = runCatching {
+            NetworkInterface.getNetworkInterfaces().toList().filter { it.isUp && it.name.startsWith("tun") }
+                .flatMap { it.inetAddresses.toList() }.filterIsInstance<Inet4Address>().mapNotNull { it.hostAddress }
+        }.getOrDefault(emptyList())  // the interface can vanish while it is being read
+    }
 }

@@ -218,3 +218,6 @@
 "Rings at %@" = "%@に鳴ります";
 "1:30, 45 or 2h15" = "1:30、45、2h15 など";
 "Start" = "開始";
+"Away from Home" = "外出先で使う";
+"Reach your phone from any network with Tailscale. Install it on both, with the same account." = "Tailscale を使うと、どのネットワークからでもスマホに接続できます。両方に同じアカウントでインストールしてください。";
+"Get Tailscale" = "Tailscale を入手";

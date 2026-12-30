@@ -25,6 +25,7 @@ import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.PhotoLibrary
 import androidx.compose.material.icons.rounded.RestartAlt
 import androidx.compose.material.icons.rounded.SwapVert
+import androidx.compose.material.icons.rounded.VpnLock
 import androidx.compose.material.icons.rounded.Wifi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -46,6 +47,7 @@ data class Setup(
     val battery: Boolean = true,
     val autostart: Boolean = true,
     val wirelessAdb: Boolean = true,
+    val tailscale: Boolean = true,
 ) {
     companion object {
         /** Current state. Screens redraw when it changes. */
@@ -61,6 +63,7 @@ data class Setup(
                     .isIgnoringBatteryOptimizations(context.packageName),
                 autostart = Autostart.allowed(context),
                 wirelessAdb = WirelessAdb.available(context),
+                tailscale = Discovery.vpnAddresses().any(::isTailscale),
             )
         }
     }
@@ -121,11 +124,30 @@ fun BackgroundRows() {
 fun WirelessScreenRow() {
     val context = LocalContext.current
     if (!context.declares(Manifest.permission.WRITE_SECURE_SETTINGS)) return
-    SetupRow(R.string.row_screen_wifi, R.string.setup_screen_wifi, Icons.Rounded.Wifi, Setup.current.wirelessAdb, divider = false) {
+    SetupRow(R.string.row_screen_wifi, R.string.setup_screen_wifi, Icons.Rounded.Wifi, Setup.current.wirelessAdb) {
         context.getSystemService(ClipboardManager::class.java)
             .setPrimaryClip(ClipData.newPlainText("adb", WirelessAdb.GRANT_COMMAND))
         NotchLink.banner = context.getString(R.string.banner_command_copied)
     }
+}
+
+/** Reaching the Mac from another network. Opens Tailscale, or where to get it. */
+@Composable
+fun AwayRow() {
+    val context = LocalContext.current
+    SetupRow(R.string.row_away, R.string.setup_away, Icons.Rounded.VpnLock, Setup.current.tailscale, divider = false) {
+        context.open(context.packageManager.getLaunchIntentForPackage("com.tailscale.ipn")
+            ?: web("https://tailscale.com/download/android"))
+    }
+}
+
+/**
+ * Tailscale gives out addresses from 100.64.0.0 to 100.127.255.255. Other VPNs work too, but many can't reach the Mac,
+ * so only this one counts as set up.
+ */
+fun isTailscale(address: String): Boolean {
+    val parts = address.split('.').map { it.toIntOrNull() }
+    return parts.size == 4 && parts[0] == 100 && parts[1] in 64..127
 }
 
 /** A setting with its state: a check when it's on; the reason to turn it on and "Turn On" when it isn't. */

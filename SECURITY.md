@@ -14,7 +14,7 @@ Only the [latest release](https://github.com/Rubik3x3/notchlink/releases/latest)
 - **Private by default.** With private mode on, only trusted devices can connect, and the multicast announcement carries no name, model or battery level.
 - **Pairing by code.** The QR code carries the Mac's fingerprint and a random 128-bit key that only works once, while the code is on screen. The phone checks the fingerprint before sending anything.
 - **Remote commands only from trusted devices.** Notifications, media keys, lock and sleep are ignored unless they come from a device you trusted.
-- **Screen over Wi-Fi uses Android's Wireless debugging**, which is TLS-encrypted and only accepts computers paired with a code. NotchLink turns it on only while your Mac is around. The unencrypted `adb tcpip` mode is never used.
+- **Screen over Wi-Fi uses Android's Wireless debugging**, which is TLS-encrypted and only accepts computers paired with a code. NotchLink turns it on only while your Mac is on the same network, not when it is reached over a VPN. The unencrypted `adb tcpip` mode is never used.
 - **Notification history stays on the Mac**, in a file only your user can read, for 7 days. Turning the history off deletes it.
 - **Someone watching?** While anyone is viewing the Mac through Screen Sharing, a red dot pulses in the notch.
 

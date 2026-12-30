@@ -156,3 +156,9 @@ private func temporaryDefaults() -> UserDefaults { UserDefaults(suiteName: "test
     #expect(Countdown.text(1499, short: true) == "24:59")
     #expect(Countdown.text(5) == "0:05")
 }
+
+@Test func recognizesTailscale() {
+    #expect(SystemStatus.isTailscale("100.64.0.7"))
+    #expect(!SystemStatus.isTailscale("100.128.0.1"))
+    #expect(!SystemStatus.isTailscale("10.8.0.2"))
+}

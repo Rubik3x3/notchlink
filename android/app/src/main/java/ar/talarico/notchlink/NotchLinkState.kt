@@ -128,6 +128,7 @@ object NotchLink {
             announce = announce,
             battery = battery.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY),
             charging = battery.isCharging,
+            vpn = Discovery.vpnAddresses(),
         )
     }
 
@@ -146,8 +147,9 @@ object NotchLink {
                 peers.add(peer)
                 peers.sortBy { it.info.alias.lowercase() }
             }
-            // Wireless debugging stays on while a computer running NotchLink is nearby (see WirelessAdb).
-            if (!peer.info.isMobile) WirelessAdb.set(app, true)
+            // Wireless debugging stays on while a computer running NotchLink is nearby (see WirelessAdb). One reached
+            // over a VPN doesn't count: the phone may be on someone else's Wi-Fi.
+            if (!peer.info.isMobile) WirelessAdb.set(app, peer.isNearby)
         }
         // Remember the last Mac so it can be controlled or woken even if it isn't visible now (asleep, or app closed).
         // A private-mode announcement has no model: don't overwrite the real details saved earlier with it.

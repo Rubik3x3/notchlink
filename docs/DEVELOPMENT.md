@@ -50,7 +50,7 @@ Only one app can use port 53317. Quit the installed NotchLink and LocalSend befo
 | Receiving files | `Server.swift` | `Server.kt` |
 | Sending files | `Client.swift` | `Client.kt` |
 | Message fields | `Models.swift`, `NotchLinkMessages.swift` | `Protocol.kt` |
-| Finding the other device | `Discovery.swift` | `Discovery.kt` |
+| Finding the other device, also over a VPN | `Discovery.swift`, `Peer.everywhere` | `Discovery.kt`, `Peer.everywhere` |
 | The first launch and the permissions | `SetupView.swift` | `Onboarding.kt`, `Setup.kt` |
 | Pairing | `PairingView.swift` | `PairActivity.kt`, `PairLink.kt` |
 | Notifications and calls | `NotificationQueue.swift`, `PhoneCards.swift` | `NotificationForwarder.kt` |

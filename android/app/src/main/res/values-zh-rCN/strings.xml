@@ -98,12 +98,14 @@
     <string name="row_background_receive">应用关闭时接收</string>
     <string name="row_autostart">自启动</string>
     <string name="row_screen_wifi">通过 Wi-Fi 查看屏幕</string>
+    <string name="row_away">外出时使用</string>
     <string name="setup_on">开</string>
     <string name="setup_turn_on">开启</string>
     <string name="setup_notifications">没有通知权限，应用关闭时将无法看到传入请求。</string>
     <string name="setup_battery">要在应用关闭时接收，请将“电池”设为“无限制”，并在小米设备上允许自启动。</string>
     <string name="setup_autostart">手机会关闭 NotchLink 以释放内存。开启自启动后，它会自动恢复。</string>
     <string name="setup_screen_wifi">要通过 Wi-Fi 查看手机屏幕，请先用 USB 将手机连接到 Mac 一次，然后运行点按时复制的命令。</string>
+    <string name="setup_away">借助 Tailscale，可通过移动数据或任何 Wi-Fi 连接 Mac。请在两台设备上安装并登录同一账户。</string>
     <string name="banner_command_copied">已复制命令：请在 Mac 的“终端”中粘贴运行</string>
 
     <!-- Security -->

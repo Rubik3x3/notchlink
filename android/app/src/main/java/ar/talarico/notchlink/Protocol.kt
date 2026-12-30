@@ -9,6 +9,7 @@ import java.security.MessageDigest
 const val PORT = 53317
 const val MULTICAST_GROUP = "224.0.0.167"
 const val PROTOCOL_VERSION = "2.2"
+val IPV4 = Regex("""\d{1,3}(\.\d{1,3}){3}""")
 
 /** How a device introduces itself. `fingerprint` = SHA-256 of its TLS certificate (uppercase hex). */
 data class DeviceInfo(
@@ -26,6 +27,8 @@ data class DeviceInfo(
     val screens: List<List<Float>>? = null,
     /** NotchLink extension: the Mac's Wi-Fi hardware address, used to wake it (see WakeOnLan). */
     val wake: String? = null,
+    /** NotchLink extension: its addresses on a VPN such as Tailscale, where it can be reached from another network. */
+    val vpn: List<String> = emptyList(),
 ) {
     val isMobile get() = deviceType == "mobile"
 
@@ -43,6 +46,7 @@ data class DeviceInfo(
         if (charging != null) put("charging", charging)
         if (screens != null) put("screens", org.json.JSONArray(screens.map { org.json.JSONArray(it) }))
         if (wake != null) put("wake", wake)
+        if (vpn.isNotEmpty()) put("vpn", org.json.JSONArray(vpn))
     }
 
     companion object {
@@ -61,6 +65,10 @@ data class DeviceInfo(
                 }
             },
             wake = o.optStringOrNull("wake"),
+            // Only a few: each one that doesn't answer costs a wait.
+            vpn = o.optJSONArray("vpn")?.let { list ->
+                (0 until list.length()).map(list::optString).filter(IPV4::matches).take(4)
+            }.orEmpty(),
         )
     }
 }
@@ -102,6 +110,12 @@ data class FileInfo(
 /** A discovered device, with the IP we saw it on. */
 data class Peer(val info: DeviceInfo, val ip: String) {
     val id get() = info.fingerprint
+
+    /** false if we reach it through a VPN: it may be far away. */
+    val isNearby get() = ip !in info.vpn
+
+    /** The same device at each address it may answer at: where it was last seen, then its VPN. */
+    fun everywhere() = (listOf(ip) + info.vpn).distinct().map { copy(ip = it) }
 
     /** URL of a v2 API endpoint, e.g. `url("prepare-upload")`. */
     fun url(endpoint: String, query: Map<String, String> = emptyMap()): String {

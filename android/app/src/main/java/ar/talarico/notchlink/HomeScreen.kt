@@ -170,6 +170,7 @@ fun HomeScreen() {
                         context.startActivity(Intent(Settings.ACTION_DEVICE_INFO_SETTINGS))
                     }
                     WirelessScreenRow()
+                    AwayRow()
                 }
                 Section(stringResource(R.string.section_notch), index = 5) { MacContentRows() }
                 Section(stringResource(R.string.section_background), index = 5) { BackgroundRows() }

@@ -1,8 +1,8 @@
 # NotchLink privacy policy
 
-Last updated: December 26, 2026
+Last updated: December 29, 2026
 
-NotchLink connects your Android phone to your own Mac over your local network. It has no accounts, no ads, no analytics and no servers. The developer doesn't receive any of your data.
+NotchLink connects your Android phone to your own Mac over your local network, or over your own VPN if you use one. It has no accounts, no ads, no analytics and no servers. The developer doesn't receive any of your data.
 
 This policy covers the Android app and the Mac app. Both are made by Franco Salvador Talarico (ux.ar).
 
@@ -16,7 +16,7 @@ Everything here goes directly from one of your devices to the other, encrypted, 
 | Notifications: app, title, text (including messages and verification codes) and caller name | Showing them on your Mac so you can answer, dismiss or silence them. Off until you agree and turn on notification access | Macs you paired. The Mac keeps up to 7 days of history, without verification codes. You can clear it or turn it off |
 | Camera | Scanning the pairing code and photographing documents. Asked for the first time you do either | Code images aren't stored. Document photos go to your Mac |
 | New photos and screenshots | Showing the latest one on your Mac. Off until you turn it on. Not included in the Google Play version | Macs you paired |
-| Device name, model, battery level and network address | Finding your other device and showing its state | Devices you paired. With private mode off, any device on the same network can see them |
+| Device name, model, battery level and network addresses, including the VPN one | Finding your other device and showing its state | Devices you paired. With private mode off, any device on the same network can see them |
 | Your Mac's user name and password | Controlling the Mac's screen from the phone, if you use that feature | Stored encrypted on the phone and sent only to your Mac |
 
 ## What is shared with others

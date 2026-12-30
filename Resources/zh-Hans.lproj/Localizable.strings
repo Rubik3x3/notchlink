@@ -218,3 +218,6 @@
 "Rings at %@" = "%@ 响铃";
 "1:30, 45 or 2h15" = "1:30、45 或 2h15";
 "Start" = "开始";
+"Away from Home" = "外出时使用";
+"Reach your phone from any network with Tailscale. Install it on both, with the same account." = "借助 Tailscale，可从任何网络连接手机。请在两台设备上安装并登录同一账户。";
+"Get Tailscale" = "获取 Tailscale";

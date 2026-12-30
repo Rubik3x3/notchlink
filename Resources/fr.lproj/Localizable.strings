@@ -218,3 +218,6 @@
 "Rings at %@" = "Sonne à %@";
 "1:30, 45 or 2h15" = "1:30, 45 ou 2h15";
 "Start" = "Démarrer";
+"Away from Home" = "Hors de chez vous";
+"Reach your phone from any network with Tailscale. Install it on both, with the same account." = "Accédez à votre téléphone depuis n’importe quel réseau avec Tailscale. Installez-le sur les deux, avec le même compte.";
+"Get Tailscale" = "Obtenir Tailscale";

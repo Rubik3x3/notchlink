@@ -98,12 +98,14 @@
     <string name="row_background_receive">Receber com o app fechado</string>
     <string name="row_autostart">Início automático</string>
     <string name="row_screen_wifi">Tela pelo Wi-Fi</string>
+    <string name="row_away">Fora de casa</string>
     <string name="setup_on">Ativado</string>
     <string name="setup_turn_on">Ativar</string>
     <string name="setup_notifications">Sem notificações, você não verá as solicitações que chegam com o app fechado.</string>
     <string name="setup_battery">Para receber com o app fechado, defina Bateria como \"Sem restrições\" e, no Xiaomi, permita o início automático.</string>
     <string name="setup_autostart">O celular fecha o NotchLink para liberar memória. Com o início automático ativado, ele volta sozinho.</string>
     <string name="setup_screen_wifi">Para ver a tela do celular pelo Wi-Fi, conecte-o ao Mac por USB uma vez e execute o comando copiado ao tocar.</string>
+    <string name="setup_away">Acesse o Mac por dados móveis ou qualquer Wi-Fi com o Tailscale. Instale nos dois, com a mesma conta.</string>
     <string name="banner_command_copied">Comando copiado: cole no Terminal do seu Mac</string>
 
     <!-- Security -->

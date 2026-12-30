@@ -23,9 +23,11 @@
     <!-- Turn on wireless debugging while the Mac is nearby. Granted once over adb (see WirelessAdb). -->
     <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" tools:ignore="ProtectedPermissions" />
 
-    <!-- Lets Autostart find Xiaomi's settings screen. -->
     <queries>
+        <!-- Lets Autostart find Xiaomi's settings screen. -->
         <package android:name="com.miui.securitycenter" />
+        <!-- Lets AwayRow open Tailscale. -->
+        <package android:name="com.tailscale.ipn" />
     </queries>
 
     <!-- No backup: the key of this phone's identity can't leave it, so on another phone the pairings are useless. -->

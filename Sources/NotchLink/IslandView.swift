@@ -375,6 +375,9 @@ struct IslandView: View {
                                 .font(.system(size: 11).monospacedDigit())
                                 .foregroundStyle(.white.opacity(0.55))
                                 .contentTransition(.numericText(value: Double(level)))
+                            if !peer.isNearby {
+                                Text(verbatim: "· VPN").font(.system(size: 11)).foregroundStyle(.white.opacity(0.55))
+                            }
                         }
                         .animation(.snappy, value: level)
                     } else {

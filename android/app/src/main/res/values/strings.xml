@@ -100,12 +100,14 @@
     <string name="row_background_receive">Receive when app is closed</string>
     <string name="row_autostart">Autostart</string>
     <string name="row_screen_wifi">Screen over Wi-Fi</string>
+    <string name="row_away">Away from home</string>
     <string name="setup_on">On</string>
     <string name="setup_turn_on">Turn On</string>
     <string name="setup_notifications">Without notifications you won’t see requests that arrive while the app is closed.</string>
     <string name="setup_battery">To receive while the app is closed, set Battery to “Unrestricted” and, on Xiaomi, allow autostart.</string>
     <string name="setup_autostart">Your phone closes NotchLink to free up memory. With Autostart on, it comes back by itself.</string>
     <string name="setup_screen_wifi">To view your phone’s screen over Wi-Fi, connect it to your Mac by USB once and run the command that’s copied when you tap.</string>
+    <string name="setup_away">Reach your Mac on mobile data or any Wi-Fi with Tailscale. Install it on both, with the same account.</string>
     <string name="banner_command_copied">Command copied: paste it in Terminal on your Mac</string>
 
     <!-- Security -->

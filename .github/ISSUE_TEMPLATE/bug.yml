@@ -28,7 +28,7 @@ body:
     id: network
     attributes:
       label: Connection
-      options: [Same Wi-Fi, Phone hotspot, USB tethering]
+      options: [Same Wi-Fi, Phone hotspot, USB tethering, Tailscale or another VPN]
     validations:
       required: true
   - type: textarea

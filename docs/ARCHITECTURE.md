@@ -31,6 +31,11 @@ Each app is a server and a client at once. To send something, it connects to the
 Each device announces itself over multicast, a message everyone on the network receives, at `224.0.0.167:53317`. The other one
 answers with `POST /register`. In private mode the announcement carries no name, model or battery.
 
+Multicast doesn't cross a VPN. That is why each device also sends its VPN addresses (`vpn`) in the details it gives over HTTPS,
+and the other one saves them. When a known device doesn't answer at its last address, it is called at those: `Peer.everywhere`,
+used by `call` in `AppModel.swift` and `find` in `Client.kt`. An announcement on the local network brings them back to the
+direct address.
+
 ## How they recognize each other
 
 Each device creates its own certificate the first time. The SHA-256 fingerprint of that certificate is its identity.
@@ -54,8 +59,8 @@ Everything goes through `/api/localsend/v2/`. LocalSend's endpoints are `info`, 
 | `POST /photo` | The phone's latest photo | Mac |
 | `GET /resume` | From which byte to continue a file | Both |
 
-LocalSend ignores these, and the fields we add to the device info: the phone's battery, the Mac's displays and its Wi-Fi
-hardware address, used to wake it up.
+LocalSend ignores these, and the fields we add to the device info: the phone's battery, the Mac's displays, its Wi-Fi
+hardware address, used to wake it up, and the VPN addresses of both.
 
 Commands travel in `/notchlink`:
 

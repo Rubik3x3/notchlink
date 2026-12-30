@@ -89,12 +89,14 @@
     <string name="row_background_receive">アプリを閉じていても受信</string>
     <string name="row_autostart">自動起動</string>
     <string name="row_screen_wifi">Wi-Fi で画面を表示</string>
+    <string name="row_away">外出先で使う</string>
     <string name="setup_on">オン</string>
     <string name="setup_turn_on">オンにする</string>
     <string name="setup_notifications">通知をオフにすると、アプリを閉じている間に届いたリクエストに気づけません。</string>
     <string name="setup_battery">アプリを閉じている間も受信するには、バッテリーを「制限なし」にし、Xiaomi では自動起動を許可してください。</string>
     <string name="setup_autostart">スマホはメモリを空けるために NotchLink を終了します。自動起動をオンにすると、自動で再開します。</string>
     <string name="setup_screen_wifi">Wi-Fi でスマホの画面を表示するには、一度 USB で Mac に接続し、タップ時にコピーされるコマンドを実行してください。</string>
+    <string name="setup_away">Tailscale を使うと、モバイルデータやどの Wi-Fi からでも Mac に接続できます。両方に同じアカウントでインストールしてください。</string>
     <string name="banner_command_copied">コマンドをコピーしました。Mac のターミナルに貼り付けてください</string>
 
     <string name="section_security">セキュリティ</string>
