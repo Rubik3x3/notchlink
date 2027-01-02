@@ -198,7 +198,7 @@
 "Copy Command" = "コマンドをコピー";
 "On" = "オン";
 "Get the Android App" = "Android アプリを入手";
-"Point your phone's camera at the code to download it. The phone will ask for permission to install apps from the browser." = "スマホのカメラをコードに向けてダウンロードします。ブラウザからのアプリのインストールを許可するか、スマホに確認が表示されます。";
+"Point your phone's camera at the code to open it in Google Play." = "スマホのカメラをコードに向けると、Google Play で開きます。";
 "The code is in the notch, at the top of the screen. On the phone, open NotchLink, tap Pair and point it at the code." = "コードは画面上部のノッチに表示されています。スマホで NotchLink を開き、「ペアリング」をタップしてコードに向けてください。";
 "Show Code" = "コードを表示";
 "Paired with %@" = "%@ とペアリングしました";

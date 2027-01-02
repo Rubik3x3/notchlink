@@ -54,7 +54,7 @@ struct SetupView: View {
     @State private var openAtLogin = LoginItem.isOn
     @State private var commandCopied = false
 
-    private static let androidApp = "https://github.com/Rubik3x3/notchlink/releases/latest/download/NotchLink.apk"
+    private static let androidApp = "https://play.google.com/store/apps/details?id=ar.talarico.notchlink"
     private var step: Step { steps[index] }
     private var isLast: Bool { index == steps.count - 1 }
 
@@ -192,7 +192,7 @@ struct SetupView: View {
         VStack(spacing: 10) {
             QRCode(text: Self.androidApp).frame(width: 200, height: 200).padding(.bottom, 14)
             title("Get the Android App")
-            text("Point your phone's camera at the code to download it. The phone will ask for permission to install apps from the browser.")
+            text("Point your phone's camera at the code to open it in Google Play.")
         }
     }
 

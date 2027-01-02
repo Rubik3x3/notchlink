@@ -13,14 +13,10 @@
 
 <p align="center">
   <a href="https://github.com/Rubik3x3/notchlink/releases/latest/download/NotchLink.zip"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Download_for_Mac-F4F4F6?style=for-the-badge&logo=apple&logoColor=0B0B0F"><img alt="Download for Mac" src="https://img.shields.io/badge/Download_for_Mac-0B0B0F?style=for-the-badge&logo=apple&logoColor=white"></picture></a>
-  &nbsp;
-  <a href="https://github.com/Rubik3x3/notchlink/releases/latest/download/NotchLink.apk"><img alt="Download for Android" src="https://img.shields.io/badge/Download_for_Android-30D158?style=for-the-badge&logo=android&logoColor=white"></a>
 </p>
-<!-- Once the app is on Google Play, take this out of the comment:
 <p align="center">
   <a href="https://play.google.com/store/apps/details?id=ar.talarico.notchlink"><img alt="Get it on Google Play" src="docs/store/google-play-badge.png" height="64"></a>
 </p>
--->
 
 <p align="center">
   <a href="#get-started">Get started</a> ·
@@ -38,7 +34,7 @@
 
 1. **Install it on the Mac.** [Download NotchLink](https://github.com/Rubik3x3/notchlink/releases/latest/download/NotchLink.zip), open the zip, drag NotchLink to Applications and open it.
 2. **Allow it, only this once.** macOS blocks apps that Apple hasn't reviewed. Go to **System Settings → Privacy & Security** and click **Open Anyway** next to NotchLink. A window guides you from there.
-3. **Install it on the phone.** The same window shows a code to download the Android app. You can also [download it here](https://github.com/Rubik3x3/notchlink/releases/latest/download/NotchLink.apk).
+3. **Install it on the phone.** The same window shows a code that opens it in Google Play. You can also [open it here](https://play.google.com/store/apps/details?id=ar.talarico.notchlink).
 4. **Pair them.** On the phone, tap **Pair** and point it at the code in the Mac's notch.
 
 From then on they connect by themselves whenever they're on the same network. With [Tailscale](docs/GUIDE.md#away-from-home) on both, they also do it from different ones.
@@ -138,7 +134,7 @@ export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 adb install -r app/build/outputs/apk/release/app-release.apk
 ```
 
-Your build is signed with your debug key, so it can't update a copy signed with another key: uninstall that one first. On Xiaomi phones, turn on **Install via USB** in Developer options.
+Your build is signed with your debug key, so it can't update the one from Google Play: uninstall that one first. It also has the [few features Google Play doesn't allow](docs/GUIDE.md#only-when-you-build-it). On Xiaomi phones, turn on **Install via USB** in Developer options.
 
 ## Contributing
 

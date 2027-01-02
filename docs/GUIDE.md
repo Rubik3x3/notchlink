@@ -23,7 +23,7 @@ Everything NotchLink does, what each feature needs and what to do when something
 
 - **Notifications you can answer.** Phone notifications appear in the notch, one after another. Reply to messages from there, or dismiss them on both devices. If the Mac isn't reachable, they wait up to five minutes. Verification codes are copied to the Mac clipboard, ready to paste.
 - **Calls.** See who is calling and silence the phone without touching it. The ringer goes back to how it was when the call ends.
-- **Latest photo.** Take a photo or a screenshot on the phone and it shows up in the notch: drag it into any app, copy it, or copy the text in it. Off until you turn it on. Not in the Google Play version.
+- **Latest photo.** Take a photo or a screenshot on the phone and it shows up in the notch: drag it into any app, copy it, or copy the text in it. Off until you turn it on. [Only when you build it](#only-when-you-build-it).
 - **Scan a document.** Photograph the pages with the phone and get a PDF on the Mac, with each sheet cropped, straightened and cleaned up. Start it from the phone or from the camera button in the notch. The PDF is made on the Mac.
 - **Voice notes.** On the phone, open **Voice notes** and record as many as you need: hold the button and let go, or tap it to record hands-free and tap again to finish. Slide left while holding to throw one away. Listen to them, delete the bad ones and send the rest together: they arrive in Downloads, in one folder, as numbered .m4a files without the noise filters of a call. They stay on the phone until the Mac has them.
 - **Notification history.** What the phone received in the last 7 days, in the notch's clock button. Verification codes are never saved, and you can turn it off in the settings.
@@ -63,8 +63,8 @@ The first time you control the Mac, the phone asks for your Mac user name and pa
 | Get transfer requests with the app closed | Notifications | In the app: In the background → Transfer notifications |
 | Receive with the app closed | Unrestricted battery | In the app: In the background → Receive when app is closed. On Xiaomi, also **Autostart** |
 | Notifications and calls on the Mac | Notification access | In the app: In your Mac’s notch → Notifications and calls |
-| New photos on the Mac | Access to all photos | In the app: In your Mac’s notch → New photos and screenshots |
-| See the phone's screen over Wi-Fi | `WRITE_SECURE_SETTINGS` permission | Once, from the Mac with the phone on USB (see below) |
+| New photos on the Mac | Access to all photos | In the app: In your Mac’s notch → New photos and screenshots. [Only when you build it](#only-when-you-build-it) |
+| See the phone's screen over Wi-Fi | `WRITE_SECURE_SETTINGS` permission | Once, from the Mac with the phone on USB (see below). [Only when you build it](#only-when-you-build-it) |
 | Reach the Mac from another network | Tailscale | In the app: Settings → Away from home. See [Away from home](#away-from-home) |
 
 **Screen over Wi-Fi.** NotchLink turns on Android's Wireless debugging only while your Mac is on the same network. That needs a permission Android only grants through `adb`, once:
@@ -76,6 +76,10 @@ adb shell 'pm grant ar.talarico.notchlink android.permission.WRITE_SECURE_SETTIN
 The second half of the command is for verification codes: Android 15 and later hide them from apps like NotchLink unless you allow it. Turn notification access off and on afterwards.
 
 Then pair the Mac with the phone once: on the phone open Developer options → Wireless debugging → **Pair device with pairing code**, and on the Mac choose your phone in the menu bar → **Pair over Wi-Fi…** and type the code. Over USB none of this is needed.
+
+### Only when you build it
+
+The Android app is on Google Play, which doesn't allow every permission. The latest photo and turning on the screen over Wi-Fi by itself are only in an app you [build yourself](../README.md#build-from-source). With the Google Play one, turn on Wireless debugging by hand to see the screen over Wi-Fi, or use USB.
 
 ### Away from home
 

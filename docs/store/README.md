@@ -2,18 +2,19 @@
 
 Everything to copy into Play Console. The pictures are in this folder; `export.sh` makes them again after a design change.
 
-## What is ready and what is missing
+The app is [on Google Play](https://play.google.com/store/apps/details?id=ar.talarico.notchlink), the only
+place that distributes it: GitHub has the code and the Mac app.
 
-- [x] Texts, icon, feature graphic and screenshots
-- [x] Play build, without the permissions Google restricts
-- [x] Privacy policy, linked from the app
-- [x] Answers for the forms
-- [x] Privacy policy page online at ux.ar
-- [x] Repository public, so the Mac download opens without an account
-- [ ] Contact e-mail for the listing
-- [x] [Video of the foreground service](#foreground-service), uploaded to YouTube as unlisted
-- [ ] Decide [which key signs the app](#the-signing-key) before the first upload
-- [ ] [12 testers for 14 days](#before-production), if the account needs it
+## Uploading an update
+
+1. Raise `versionCode` and `versionName` in `android/app/build.gradle.kts`. Play rejects a `versionCode` it has already seen.
+2. In `android/`, run `./gradlew testDebugUnitTest lintDebug bundlePlay`.
+3. If `docs/PRIVACY.md` changed, update [the page](https://ux.ar/apps/privacy/notchlink/) first. If the permissions changed, review the
+   forms in **Policy and programs → App content** with the answers below.
+4. In [Play Console](https://play.google.com/console), **Test and release → Production → Create new release**: upload
+   `app-play.aab` and write [what's new](#texts).
+
+The console renames its menus now and then. If one isn't there, search for it at the top.
 
 ## Pictures and build
 
@@ -148,39 +149,11 @@ The video has to show it inside the app, not in the system settings:
 | Network, Wi-Fi and multicast | Finding the Mac and talking to it | Not asked |
 | Foreground service, start at boot | Staying reachable | Not asked |
 
-The Play version leaves out `READ_MEDIA_IMAGES`, `USE_FULL_SCREEN_INTENT` and `WRITE_SECURE_SETTINGS`, which Play restricts or which need `adb`. The reasons are in `android/app/src/play/AndroidManifest.xml`. The GitHub version keeps them.
+The Play version leaves out `READ_MEDIA_IMAGES`, `USE_FULL_SCREEN_INTENT` and `WRITE_SECURE_SETTINGS`, which Play restricts or which need `adb`. The reasons are in `android/app/src/play/AndroidManifest.xml`. A build from source keeps them.
 
 ## The signing key
 
-Google signs what Play installs, and by default it makes a new key for that. The APK on GitHub is signed with ours, so someone who
-installed that one would have to uninstall it to move to the Play version. To avoid it, choose to use your own key in **Play App
-Signing** when you create the first release, and give it the one that signs the GitHub APK. It can't be changed freely
-afterwards.
+The key that signs what is uploaded, and its password, aren't in the repository. `android/key.properties`, which git ignores, says
+where they are. Keep a copy of both somewhere else: without them, Google has to reset the key before the next update.
 
-That key and its password aren't in the repository. `android/key.properties`, which git ignores, says where they are. Keep a copy
-of both somewhere else: without them there are no more updates for the GitHub version.
-
-Both versions have the same `applicationId`, so a phone can only have one of them.
-
-## Android developer verification
-
-Since September 30, 2026, Android [checks who made an app](https://developer.android.com/developer-verification) in Brazil,
-Indonesia, Singapore and Thailand, and the rest of the world follows from 2027. Google Play registers most of its apps by itself.
-Check in Play Console that `ar.talarico.notchlink` is registered with the key of the GitHub APK too.
-
-## Uploading it, step by step
-
-1. In [Play Console](https://play.google.com/console), **Create app**: the name above, English (United States), App, Free.
-2. **Grow users → Store presence → Main store listing**: copy the texts and upload the pictures.
-3. **Policy and programs → App content**: fill in each form with the answers above.
-4. **Test and release → Testing → Closed testing → Create release**. Choose [the signing key](#the-signing-key) and upload `app-play.aab`.
-5. Add the testers' Google accounts and send them the link the console gives you.
-6. After the 14 days, **Dashboard → Apply for production**.
-
-The console renames its menus now and then. If one isn't there, search for it at the top.
-
-## Before production
-
-Personal accounts created after November 13, 2023 need a [closed test with at least 12 testers for 14 days in a row](https://support.google.com/googleplay/android-developer/answer/14151465) before the app can be published for everyone.
-
-Each upload needs a higher `versionCode` in `android/app/build.gradle.kts`.
+A build of your own and the Google Play one have the same `applicationId`, so a phone can only have one of them.

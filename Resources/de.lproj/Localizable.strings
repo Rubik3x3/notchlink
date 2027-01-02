@@ -198,7 +198,7 @@
 "Copy Command" = "Befehl kopieren";
 "On" = "Ein";
 "Get the Android App" = "Android-App installieren";
-"Point your phone's camera at the code to download it. The phone will ask for permission to install apps from the browser." = "Richte die Kamera deines Smartphones auf den Code, um sie zu laden. Das Smartphone fragt, ob der Browser Apps installieren darf.";
+"Point your phone's camera at the code to open it in Google Play." = "Richte die Kamera deines Smartphones auf den Code, um sie bei Google Play zu öffnen.";
 "The code is in the notch, at the top of the screen. On the phone, open NotchLink, tap Pair and point it at the code." = "Der Code ist in der Notch oben auf dem Bildschirm. Öffne NotchLink auf dem Smartphone, tippe auf „Koppeln“ und richte es auf den Code.";
 "Show Code" = "Code anzeigen";
 "Paired with %@" = "Gekoppelt mit %@";

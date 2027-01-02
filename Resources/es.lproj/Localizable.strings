@@ -198,7 +198,7 @@
 "Copy Command" = "Copiar comando";
 "On" = "Activado";
 "Get the Android App" = "Instala la app de Android";
-"Point your phone's camera at the code to download it. The phone will ask for permission to install apps from the browser." = "Apunta la cámara del celular al código para descargarla. El celular te pedirá permiso para instalar apps desde el navegador.";
+"Point your phone's camera at the code to open it in Google Play." = "Apunta la cámara del celular al código para abrirla en Google Play.";
 "The code is in the notch, at the top of the screen. On the phone, open NotchLink, tap Pair and point it at the code." = "El código está en el notch, arriba en la pantalla. En el celular, abre NotchLink, toca Vincular y apunta al código.";
 "Show Code" = "Mostrar código";
 "Paired with %@" = "Vinculado con %@";

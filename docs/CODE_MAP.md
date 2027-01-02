@@ -237,6 +237,7 @@ Android icon is separate, in `android/app/src/main/res/drawable/`.
 1. Raise `CFBundleShortVersionString` and `CFBundleVersion` in `Info.plist`.
 2. Run `./build-app.sh release`. It builds for both processors and leaves `build/NotchLink.zip`.
 3. Download it with a browser in a new user account, so macOS treats it like any download, and go through the setup window.
-4. Upload it to the GitHub release as `NotchLink.zip`. The README links to that name.
+4. Upload it to the GitHub release as `NotchLink.zip`. The README links to that name. Don't add an APK: the Android app is only on
+   Google Play.
 
 **Risk:** MEDIUM. A mistake here stops new users from installing it.

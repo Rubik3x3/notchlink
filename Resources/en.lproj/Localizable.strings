@@ -198,7 +198,7 @@
 "Copy Command" = "Copy Command";
 "On" = "On";
 "Get the Android App" = "Get the Android App";
-"Point your phone's camera at the code to download it. The phone will ask for permission to install apps from the browser." = "Point your phone's camera at the code to download it. The phone will ask for permission to install apps from the browser.";
+"Point your phone's camera at the code to open it in Google Play." = "Point your phone's camera at the code to open it in Google Play.";
 "The code is in the notch, at the top of the screen. On the phone, open NotchLink, tap Pair and point it at the code." = "The code is in the notch, at the top of the screen. On the phone, open NotchLink, tap Pair and point it at the code.";
 "Show Code" = "Show Code";
 "Paired with %@" = "Paired with %@";

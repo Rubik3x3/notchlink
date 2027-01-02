@@ -198,7 +198,7 @@
 "Copy Command" = "拷贝命令";
 "On" = "已打开";
 "Get the Android App" = "获取 Android App";
-"Point your phone's camera at the code to download it. The phone will ask for permission to install apps from the browser." = "用手机相机对准二维码即可下载。手机会询问是否允许通过浏览器安装 App。";
+"Point your phone's camera at the code to open it in Google Play." = "用手机相机对准二维码，即可在 Google Play 中打开。";
 "The code is in the notch, at the top of the screen. On the phone, open NotchLink, tap Pair and point it at the code." = "二维码在屏幕顶部的刘海中。在手机上打开 NotchLink，轻点“配对”，然后对准二维码。";
 "Show Code" = "显示二维码";
 "Paired with %@" = "已与 %@ 配对";

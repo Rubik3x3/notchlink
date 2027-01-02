@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Google Play version: takes out the permissions that Play only allows to other kinds of apps. The app hides the rows
-     of the features that need them (Context.declares in Setup.kt). Everything else is the same as the GitHub version. -->
+     of the features that need them (Context.declares in Setup.kt). Everything else is the same as a build of your own. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
