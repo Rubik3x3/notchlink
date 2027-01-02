@@ -60,6 +60,7 @@ CONTROL YOUR MAC
 
 AND ALSO
 • Scan documents with the phone and get a PDF on the Mac
+• Record voice notes and send them to the Mac together
 • Make a lost phone ring from the Mac
 • Quick Settings tiles to send the clipboard and control the Mac
 
@@ -71,7 +72,7 @@ PRIVATE
 
 WHAT YOU NEED
 • A Mac with macOS 14 or later, with or without a notch
-• Both devices on the same Wi-Fi, the phone's hotspot or USB tethering
+• Both devices on the same Wi-Fi, the phone's hotspot or USB tethering. From different networks, with Tailscale on both
 
 NotchLink uses the LocalSend protocol, so it can also exchange files with the LocalSend apps. It is not affiliated with LocalSend, Google or Apple. Mac is a trademark of Apple Inc.
 ```
@@ -83,6 +84,11 @@ NotchLink uses the LocalSend protocol, so it can also exchange files with the Lo
 For 1.1:
 
 > The About section now shows the version, the author and the license, with links to rate the app and to contribute.
+
+For 1.2:
+
+> • Voice notes: record as many as you need and send them to your Mac together
+> • Use NotchLink from different networks with Tailscale on both devices
 
 **Alt text of the screenshots** (140 at most each)
 

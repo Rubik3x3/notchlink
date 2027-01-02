@@ -1,6 +1,6 @@
 # NotchLink privacy policy
 
-Last updated: December 31, 2026
+Last updated: January 2, 2027
 
 NotchLink connects your Android phone to your own Mac over your local network, or over your own VPN if you use one. It has no accounts, no ads, no analytics and no servers. The developer doesn't receive any of your data.
 
@@ -29,7 +29,7 @@ Nothing. The apps don't send data to the developer or to third parties. If you s
 - Received files stay on your device until you delete them.
 - **Forget Trusted Devices** in either app removes the pairing.
 - **Clear History…** in the Mac settings deletes the notification history.
-- Uninstalling the Android app deletes its settings, pairings and stored password.
+- Uninstalling the Android app deletes its settings, pairings, stored password and the voice notes you didn't send.
 
 ## Children
 
