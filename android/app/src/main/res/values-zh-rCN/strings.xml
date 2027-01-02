@@ -198,6 +198,24 @@
     <string name="scan_send">发送到 Mac</string>
     <string name="scan_remove_page">移除页面</string>
 
+    <!-- Voice notes -->
+    <string name="row_voice">语音备忘</string>
+    <string name="voice_empty">可以录制任意多条，发送前会保存在手机上。</string>
+    <string name="voice_hint">按住录音，或点按免手持录音</string>
+    <string name="voice_cancel">松开保存，向左滑动删除</string>
+    <string name="voice_stop_hint">点按保存</string>
+    <string name="voice_record">录音</string>
+    <string name="voice_stop">结束录音</string>
+    <string name="voice_number">备忘 %1$d</string>
+    <string name="voice_delete">删除</string>
+    <string name="voice_delete_title">删除备忘 %1$d？</string>
+    <string name="voice_delete_message">它还没有发送到你的 Mac。</string>
+    <string name="voice_sent">已保存到 Mac 的“下载”文件夹</string>
+    <string name="voice_permission">NotchLink 无法使用麦克风</string>
+    <plurals name="voice_send">
+        <item quantity="other">发送 %d 条到 Mac</item>
+    </plurals>
+
     <!-- Before asking for notification access, and the About section -->
     <string name="consent_title">在 Mac 上显示通知？</string>
     <string name="consent_text">NotchLink 将读取此手机的通知：应用、标题、正文（包括消息和验证码）以及来电者。用途是在你的 Mac 上显示，方便你回复或清除。\n\n通知经加密后通过本地网络发送，且只发送到你已配对的 Mac。除验证码外，Mac 最多保存 7 天，你也可以关闭保存。其他任何人都不会收到，包括我们。</string>

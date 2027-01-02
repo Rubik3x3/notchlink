@@ -15,6 +15,9 @@
     <!-- Read the pairing code on the Mac's screen and scan documents. Asked for the first time it is needed. -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <!-- Voice notes for the Mac. Asked for the first time one is recorded. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
     <!-- Show new photos and screenshots in the Mac's notch. Only asked for if the user turns that on. -->
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
@@ -60,6 +63,13 @@
             android:name=".ScanActivity"
             android:exported="false"
             android:launchMode="singleTop" />
+
+        <!-- Records voice notes for the Mac. Portrait only: turning the phone would end the recording. -->
+        <activity
+            android:name=".VoiceActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait" />
 
         <!-- Lets the camera app write the photos of a scan, and nothing else. -->
         <provider

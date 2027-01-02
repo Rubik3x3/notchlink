@@ -93,6 +93,7 @@ NotchLink draws a small one at the top of the screen. At rest it shows the phone
 | **Control the Mac** | The phone becomes a trackpad, or a remote for music, volume, lock and sleep |
 | **Shared clipboard** | Send text, links and images to the other device's clipboard |
 | **Document scanner** | Photograph the pages and get a clean PDF on the Mac |
+| **Voice notes** | Record several on the phone and send them to a folder on the Mac together |
 | **Transfers that resume** | If the connection drops, the file continues where it stopped |
 | **Find the phone** | Make it ring from the notch, even on silent |
 | **Notification history** | The last 7 days, kept only on your Mac |

@@ -202,6 +202,25 @@
     <string name="scan_send">An den Mac senden</string>
     <string name="scan_remove_page">Seite entfernen</string>
 
+    <!-- Voice notes -->
+    <string name="row_voice">Sprachnotizen</string>
+    <string name="voice_empty">Nimm so viele auf, wie du brauchst. Sie bleiben auf dem Telefon, bis du sie sendest.</string>
+    <string name="voice_hint">Zum Aufnehmen halten oder für freihändiges Aufnehmen tippen</string>
+    <string name="voice_cancel">Zum Sichern loslassen. Zum Löschen nach links wischen</string>
+    <string name="voice_stop_hint">Zum Sichern tippen</string>
+    <string name="voice_record">Aufnehmen</string>
+    <string name="voice_stop">Aufnahme beenden</string>
+    <string name="voice_number">Notiz %1$d</string>
+    <string name="voice_delete">Löschen</string>
+    <string name="voice_delete_title">Notiz %1$d löschen?</string>
+    <string name="voice_delete_message">Sie wurde noch nicht an deinen Mac gesendet.</string>
+    <string name="voice_sent">Sie sind auf deinem Mac, unter „Downloads“</string>
+    <string name="voice_permission">NotchLink kann das Mikrofon nicht verwenden</string>
+    <plurals name="voice_send">
+        <item quantity="one">%d an den Mac senden</item>
+        <item quantity="other">%d an den Mac senden</item>
+    </plurals>
+
     <!-- Before asking for notification access, and the About section -->
     <string name="consent_title">Benachrichtigungen auf dem Mac anzeigen?</string>
     <string name="consent_text">NotchLink liest die Benachrichtigungen dieses Smartphones: App, Titel, Text (auch Nachrichten und Bestätigungscodes) und wer anruft. So erscheinen sie auf deinem Mac, wo du sie beantworten oder verwerfen kannst.\n\nSie werden verschlüsselt über dein lokales Netzwerk übertragen, nur an die Macs, die du gekoppelt hast. Der Mac bewahrt sie bis zu 7 Tage auf, außer Bestätigungscodes, und das lässt sich ausschalten. Niemand sonst erhält sie, auch wir nicht.</string>

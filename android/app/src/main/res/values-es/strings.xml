@@ -202,6 +202,25 @@
     <string name="scan_send">Enviar a la Mac</string>
     <string name="scan_remove_page">Quitar página</string>
 
+    <!-- Voice notes -->
+    <string name="row_voice">Notas de voz</string>
+    <string name="voice_empty">Graba todas las que necesites. Se guardan en el celular hasta que las envíes.</string>
+    <string name="voice_hint">Mantén pulsado para grabar, o toca para grabar sin usar la mano</string>
+    <string name="voice_cancel">Suelta para guardarla. Desliza a la izquierda para borrarla</string>
+    <string name="voice_stop_hint">Toca para guardarla</string>
+    <string name="voice_record">Grabar</string>
+    <string name="voice_stop">Terminar de grabar</string>
+    <string name="voice_number">Nota %1$d</string>
+    <string name="voice_delete">Borrar</string>
+    <string name="voice_delete_title">¿Borrar la nota %1$d?</string>
+    <string name="voice_delete_message">Todavía no se envió a tu Mac.</string>
+    <string name="voice_sent">Ya están en tu Mac, en Descargas</string>
+    <string name="voice_permission">NotchLink no puede usar el micrófono</string>
+    <plurals name="voice_send">
+        <item quantity="one">Enviar %d a la Mac</item>
+        <item quantity="other">Enviar %d a la Mac</item>
+    </plurals>
+
     <!-- Before asking for notification access, and the About section -->
     <string name="consent_title">¿Mostrar las notificaciones en tu Mac?</string>
     <string name="consent_text">NotchLink va a leer las notificaciones de este celular: la app, el título, el texto (incluidos los mensajes y los códigos de verificación) y quién llama. Las usa para mostrarlas en tu Mac, donde puedes responderlas o descartarlas.\n\nViajan cifradas por tu red local y solo a las Mac que vinculaste. La Mac las guarda hasta 7 días, salvo los códigos de verificación, y puedes desactivarlo. Nadie más las recibe, tampoco nosotros.</string>

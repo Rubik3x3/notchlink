@@ -206,6 +206,26 @@
     <string name="scan_send">Envoyer au Mac</string>
     <string name="scan_remove_page">Supprimer la page</string>
 
+    <!-- Voice notes -->
+    <string name="row_voice">Notes vocales</string>
+    <string name="voice_empty">Enregistrez-en autant que nécessaire. Elles restent sur le téléphone jusqu’à l’envoi.</string>
+    <string name="voice_hint">Maintenez pour enregistrer, ou touchez pour garder les mains libres</string>
+    <string name="voice_cancel">Relâchez pour la garder. Glissez à gauche pour la supprimer</string>
+    <string name="voice_stop_hint">Touchez pour la garder</string>
+    <string name="voice_record">Enregistrer</string>
+    <string name="voice_stop">Arrêter l’enregistrement</string>
+    <string name="voice_number">Note %1$d</string>
+    <string name="voice_delete">Supprimer</string>
+    <string name="voice_delete_title">Supprimer la note %1$d ?</string>
+    <string name="voice_delete_message">Elle n’a pas encore été envoyée à votre Mac.</string>
+    <string name="voice_sent">Elles sont sur votre Mac, dans Téléchargements</string>
+    <string name="voice_permission">NotchLink ne peut pas utiliser le micro</string>
+    <plurals name="voice_send">
+        <item quantity="one">Envoyer %d au Mac</item>
+        <item quantity="many">Envoyer %d au Mac</item>
+        <item quantity="other">Envoyer %d au Mac</item>
+    </plurals>
+
     <!-- Before asking for notification access, and the About section -->
     <string name="consent_title">Afficher les notifications sur votre Mac ?</string>
     <string name="consent_text">NotchLink lira les notifications de ce téléphone : l’app, le titre, le texte (y compris les messages et les codes de vérification) et qui appelle. Elles s’affichent sur votre Mac, où vous pouvez y répondre ou les ignorer.\n\nElles sont chiffrées et passent par votre réseau local, uniquement vers les Mac que vous avez associés. Le Mac les garde 7 jours au maximum, sauf les codes de vérification, et vous pouvez désactiver cela. Personne d’autre ne les reçoit, pas même nous.</string>

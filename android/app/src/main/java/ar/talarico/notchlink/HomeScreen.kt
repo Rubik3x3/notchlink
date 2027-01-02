@@ -35,6 +35,7 @@ import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.PhotoLibrary
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Policy
@@ -124,6 +125,9 @@ fun HomeScreen() {
                     ListRow(stringResource(R.string.row_files), Icons.Rounded.Folder) { pickFiles.launch("*/*") }
                     ListRow(stringResource(R.string.row_scan), Icons.Rounded.DocumentScanner) {
                         context.startActivity(Intent(context, ScanActivity::class.java))
+                    }
+                    ListRow(stringResource(R.string.row_voice), Icons.Rounded.Mic) {
+                        context.startActivity(Intent(context, VoiceActivity::class.java))
                     }
                     ListRow(stringResource(R.string.row_clipboard), Icons.Rounded.ContentPaste, divider = false) {
                         val clip = context.getSystemService(ClipboardManager::class.java).primaryClip

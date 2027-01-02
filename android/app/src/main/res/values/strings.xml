@@ -202,6 +202,25 @@
     <string name="scan_send">Send to Mac</string>
     <string name="scan_remove_page">Remove page</string>
 
+    <!-- Voice notes -->
+    <string name="row_voice">Voice notes</string>
+    <string name="voice_empty">Record as many as you need. They stay on the phone until you send them.</string>
+    <string name="voice_hint">Hold to record, or tap to record hands-free</string>
+    <string name="voice_cancel">Let go to save it. Slide left to delete it</string>
+    <string name="voice_stop_hint">Tap to save it</string>
+    <string name="voice_record">Record</string>
+    <string name="voice_stop">Stop recording</string>
+    <string name="voice_number">Note %1$d</string>
+    <string name="voice_delete">Delete</string>
+    <string name="voice_delete_title">Delete note %1$d?</string>
+    <string name="voice_delete_message">It hasn’t been sent to your Mac.</string>
+    <string name="voice_sent">They’re on your Mac, in Downloads</string>
+    <string name="voice_permission">NotchLink can’t use the microphone</string>
+    <plurals name="voice_send">
+        <item quantity="one">Send %d to Mac</item>
+        <item quantity="other">Send %d to Mac</item>
+    </plurals>
+
     <!-- Before asking for notification access, and the About section -->
     <string name="consent_title">Show notifications on your Mac?</string>
     <string name="consent_text">NotchLink will read this phone’s notifications: the app, the title, the text (including messages and verification codes) and who is calling. It uses them to show them on your Mac, where you can answer or dismiss them.\n\nThey go encrypted over your local network, only to the Macs you paired. The Mac keeps them for up to 7 days, except verification codes, and you can turn that off. Nobody else receives them, not even us.</string>

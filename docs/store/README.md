@@ -144,6 +144,7 @@ The video has to show it inside the app, not in the system settings:
 | Notifications | Transfer requests with the app closed | When the user turns it on |
 | Notification access | Showing notifications on the Mac | After an explanation with Agree and Not now |
 | Camera | Scanning the pairing code and documents | The first time either is used |
+| Microphone | Recording voice notes for the Mac | The first time one is recorded |
 | Network, Wi-Fi and multicast | Finding the Mac and talking to it | Not asked |
 | Foreground service, start at boot | Staying reachable | Not asked |
 

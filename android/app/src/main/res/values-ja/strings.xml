@@ -185,6 +185,24 @@
     <string name="scan_send">Mac に送信</string>
     <string name="scan_remove_page">ページを削除</string>
 
+    <!-- Voice notes -->
+    <string name="row_voice">ボイスメモ</string>
+    <string name="voice_empty">必要なだけ録音できます。送信するまで電話に保存されます。</string>
+    <string name="voice_hint">長押しで録音、タップでハンズフリー録音</string>
+    <string name="voice_cancel">離すと保存、左にスライドで削除</string>
+    <string name="voice_stop_hint">タップして保存</string>
+    <string name="voice_record">録音</string>
+    <string name="voice_stop">録音を終了</string>
+    <string name="voice_number">メモ %1$d</string>
+    <string name="voice_delete">削除</string>
+    <string name="voice_delete_title">メモ %1$d を削除しますか？</string>
+    <string name="voice_delete_message">まだ Mac に送信されていません。</string>
+    <string name="voice_sent">Mac の「ダウンロード」に保存しました</string>
+    <string name="voice_permission">マイクを使用できません</string>
+    <plurals name="voice_send">
+        <item quantity="other">%d 件を Mac に送信</item>
+    </plurals>
+
     <!-- Before asking for notification access, and the About section -->
     <string name="consent_title">通知を Mac に表示しますか？</string>
     <string name="consent_text">NotchLink はこのスマホの通知（アプリ名、タイトル、メッセージや確認コードを含む本文、電話の発信者）を読み取ります。Mac に表示し、そこで返信したり消去したりできるようにするためです。\n\n通知は暗号化され、ローカルネットワーク経由で、ペアリングした Mac にのみ送られます。Mac には確認コードを除いて最長7日間保存され、保存はオフにできます。開発者を含め、ほかの誰にも送信されません。</string>
